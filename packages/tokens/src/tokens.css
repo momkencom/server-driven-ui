@@ -47,7 +47,8 @@
   --sdui-color-info-surface: oklch(0.96 0.025 245);
 
   /* Typography. */
-  --sdui-font-sans: Inter, "Noto Sans Arabic", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --sdui-font-sans:
+    Inter, "Noto Sans Arabic", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
   --sdui-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --sdui-font-size-xs: 0.75rem;
   --sdui-font-size-sm: 0.875rem;

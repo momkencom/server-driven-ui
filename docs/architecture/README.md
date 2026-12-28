@@ -1,0 +1,59 @@
+# Architecture
+
+## System boundaries
+
+```text
+Server / Backend
+  ├─ UI definition and metadata API
+  ├─ Data queries and mutations
+  ├─ Authentication, tenant isolation, record/field authorization
+  └─ Action authorization and audit
+           │ JSON protocol
+           ▼
+@momken/sdui-core (framework-agnostic)
+  ├─ Protocol types and Zod schemas
+  ├─ Versioning and compatibility
+  └─ Document validation
+           │
+           ▼
+Runtime adapter (React first)
+  ├─ Explicit component registry
+  ├─ Renderer and state lifecycle
+  └─ Accessible interaction primitives
+           │
+           ▼
+Design system
+  ├─ Tokens and themes
+  ├─ Primitives and enterprise components
+  └─ RTL/LTR, density, brand configuration
+```
+
+## Architectural invariants
+
+- Core is framework-agnostic and has no React or DOM dependency.
+- Server payloads are data, never executable code.
+- A component can render only if it is registered by the application.
+- A client-side hidden/disabled control is not an authorization boundary.
+- The server authorizes every read, mutation, and action independently.
+- Protocol versions are explicit and compatibility is tested.
+- Tenant, record, and field authorization remain server-side responsibilities.
+
+## Initial package boundaries
+
+| Package | Responsibility | Depends on |
+|---|---|---|
+| `@momken/sdui-core` | Protocol schema, types, parsing | Zod |
+| `@momken/sdui-react` | React renderer and registry | Core, React |
+| `@momken/sdui-tokens` | Design tokens and semantic variables | None |
+| `@momken/sdui-primitives` | Accessible low-level UI | React, Radix |
+| `@momken/sdui-components` | Shared enterprise components | Primitives, tokens |
+| `@momken/sdui-forms` | Dynamic form runtime | Core, React |
+| `@momken/sdui-tables` | Data-grid runtime | Core, React |
+| `@momken/sdui-lov` | List-of-values and reference picker | Core, React |
+| `@momken/sdui-adapter-nestjs` | NestJS integration | Server contracts, NestJS |
+
+These are target boundaries, not a claim that every package already exists.
+
+## UI document safety
+
+The protocol permits a finite set of node types, component identifiers, JSON-compatible props, and declarative actions. It explicitly excludes JavaScript source, function bodies, arbitrary URLs as module imports, raw event handlers, and executable templates. All action identifiers are resolved against server-owned handlers and authorized per request.

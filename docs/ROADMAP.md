@@ -6,7 +6,7 @@
 - [x] Establish pnpm workspace and Turborepo conventions.
 - [x] Establish strict TypeScript baseline and contribution rules.
 - [x] Document architecture and security invariants.
-- [ ] Verify GitHub Actions CI: pnpm setup and frozen-lockfile installation pass; latest formatting validation is pending.
+- [x] Verify GitHub Actions CI: pnpm setup, frozen-lockfile install, formatting, typecheck, tests, and build pass (run #32).
 
 ## P1 — Core protocol
 

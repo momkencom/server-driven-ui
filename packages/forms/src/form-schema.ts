@@ -130,6 +130,7 @@ const SelectFieldSchema = z
       )
       .min(1),
   })
+  .strict()
   .superRefine((field, context) => {
     const values = field.options.map((option) => option.value);
     if (new Set(values).size !== values.length) {

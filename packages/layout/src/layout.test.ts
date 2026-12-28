@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  LayoutDocumentSchema,
   DashboardDefinitionSchema,
   LayoutPreferencesSchema,
   parseLayoutDocument,
@@ -220,7 +219,7 @@ describe("layout preference persistence", () => {
     expect(() =>
       parseDashboardDefinition(dashboard),
     ).not.toThrow();
-    expect(() =>
+    await expect(
       saveLayoutPreferences(
         { get: vi.fn(), set: vi.fn() },
         "layout-key",
@@ -229,7 +228,7 @@ describe("layout preference persistence", () => {
         dashboard,
       ),
     ).rejects.toThrow();
-    expect(() =>
+    await expect(
       saveLayoutPreferences(
         { get: vi.fn(), set: vi.fn() },
         "layout-key",

@@ -43,6 +43,13 @@
 
 ## P5 — Accessible primitives and component catalog
 
+- [x] Add `@momken/sdui-primitives` with an application-provided React adapter and Radix primitive bindings.
+- [x] Add semantic Button and TextField controls with safe defaults and token-based variants.
+- [x] Add Radix Label, Checkbox, Switch, Dialog, Select, DropdownMenu, and Tabs component parts.
+- [x] Add semantic token styling with CSS logical properties, focus-visible states, and RTL inheritance.
+- [x] Add contract tests for semantic controls, controlled state, Radix binding completeness, and composition.
+- [ ] Add browser-level keyboard, screen-reader, contrast, and responsive verification before claiming WCAG conformance.
+
 ## P6 — Dynamic forms and validation
 
 ## P7 — Server-side data grids and pagination

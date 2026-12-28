@@ -1,9 +1,11 @@
 import type {
   ComponentRegistry,
   JsonValue,
+  UiAction,
   UiDocument,
   UiNode,
 } from "@momken/sdui-core";
+import type { ActionDispatchContext } from "./action-dispatcher.js";
 
 export interface ReactElementFactory<TComponent, TElement> {
   readonly Fragment: TComponent;
@@ -27,6 +29,11 @@ export interface ReactRendererOptions<TElement> {
   ) => TElement;
   /** Receive the already validated document context before rendering. */
   onDocument?: (document: UiDocument) => void;
+  /** Application-owned allow-listed dispatcher for node-declared actions. */
+  onAction?: (
+    action: UiAction,
+    context: ActionDispatchContext,
+  ) => void | Promise<void>;
 }
 
 const RESERVED_REACT_PROPS = new Set([
@@ -39,6 +46,8 @@ const RESERVED_REACT_PROPS = new Set([
   "dangerouslySetInnerHTML",
   "suppressContentEditableWarning",
   "suppressHydrationWarning",
+  "actions",
+  "dispatchAction",
 ]);
 
 function isBlockedProp(name: string): boolean {
@@ -75,8 +84,8 @@ export function createReactRenderer<TComponent, TElement>(
   registry: ComponentRegistry<TComponent>,
   options: ReactRendererOptions<TElement> = {},
 ): (document: UiDocument) => TElement {
-  const renderNode = (node: UiNode): TElement => {
-    const children = (node.children ?? []).map(renderNode);
+  const renderNode = (node: UiNode, document: UiDocument): TElement => {
+    const children = (node.children ?? []).map((child) => renderNode(child, document));
     const component = registry.resolve(node.component);
 
     if (component === undefined) {
@@ -91,15 +100,34 @@ export function createReactRenderer<TComponent, TElement>(
       return react.createElement(react.Fragment, { key: node.id }, ...children);
     }
 
-    return react.createElement(
-      component,
-      { ...sanitizeProps(node.props), key: node.id },
-      ...children,
-    );
+    const props = { ...sanitizeProps(node.props), key: node.id };
+    const actions = node.actions ?? [];
+
+    if (actions.length > 0) {
+      props.actions = actions;
+
+      if (options.onAction) {
+        props.dispatchAction = async (actionId: string): Promise<void> => {
+          const matches = actions.filter((action) => action.id === actionId);
+
+          if (matches.length !== 1) {
+            throw new Error("Unknown action ID or ambiguous action ID.");
+          }
+
+          await options.onAction?.(matches[0] as UiAction, {
+            documentId: document.id,
+            nodeId: node.id,
+            locale: document.locale,
+          });
+        };
+      }
+    }
+
+    return react.createElement(component, props, ...children);
   };
 
   return (document: UiDocument): TElement => {
     options.onDocument?.(document);
-    return renderNode(document.root);
+    return renderNode(document.root, document);
   };
 }

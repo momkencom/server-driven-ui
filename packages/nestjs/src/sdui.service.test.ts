@@ -27,13 +27,12 @@ function createService(overrides: Partial<ConstructorParameters<typeof NestSduiS
   const getDocument = vi.fn().mockResolvedValue(document);
   const audit = vi.fn().mockResolvedValue(undefined);
   const service = new NestSduiService({
-    documents: { get: getDocument },
-    actions: [{ definition: action, execute }],
-    createContext: (request) => ({ principal: request }),
-    authorizeDocument,
-    authorizeAction,
-    audit,
-    ...overrides,
+    documents: overrides.documents ?? { get: getDocument },
+    actions: overrides.actions ?? [{ definition: action, execute }],
+    createContext: overrides.createContext ?? ((request) => ({ principal: request })),
+    authorizeDocument: overrides.authorizeDocument ?? authorizeDocument,
+    authorizeAction: overrides.authorizeAction ?? authorizeAction,
+    audit: overrides.audit ?? audit,
   });
   return { service, execute, authorizeDocument, authorizeAction, getDocument, audit };
 }

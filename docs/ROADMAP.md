@@ -36,10 +36,10 @@
 
 ## P4 — Theme engine
 
-- [ ] Resolve light/dark/system preferences.
-- [ ] Add scoped multi-brand and tenant theme configuration.
-- [ ] Add runtime density and direction configuration.
-- [ ] Define safe persistence and SSR hydration behavior.
+- [x] Resolve light/dark/system preferences with deterministic SSR fallback.
+- [x] Add scoped multi-brand and tenant theme configuration with tenant > brand > app precedence.
+- [x] Add runtime density and direction configuration through fixed root attributes.
+- [x] Define versioned safe persistence and SSR hydration behavior through injected adapters.
 
 ## P5 — Accessible primitives and component catalog
 

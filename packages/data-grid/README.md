@@ -10,6 +10,7 @@ Framework-agnostic schema and query engine for server-driven enterprise data gri
 - Multi-column sorting (up to three sort keys).
 - Typed filters constrained by column type and declared filterability.
 - Search query normalization with a bounded input length.
+- A declared stable row-key field and row ID extraction with duplicate/missing ID rejection.
 - Row selection helpers that preserve selections across pages.
 - Declarative row and bulk action descriptors compatible with the core action contract.
 
@@ -21,6 +22,7 @@ import {
   normalizeGridQuery,
   parseDataGridSchema,
   validateGridResponse,
+  getGridRowIds,
 } from "@momken/sdui-data-grid";
 
 const grid = parseDataGridSchema(serverGridDefinition);
@@ -34,6 +36,7 @@ const query = normalizeGridQuery(grid, {
 
 // Send query to the application API. Validate the returned page at the boundary.
 const page = validateGridResponse(await api.listEmployees(query));
+const rowIds = getGridRowIds(grid, page);
 ```
 
 ## Query contract

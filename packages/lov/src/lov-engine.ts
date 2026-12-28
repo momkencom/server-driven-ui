@@ -24,15 +24,17 @@ export function filterStaticOptions(
   return options.filter((option) => {
     const label = option.label[locale].toLocaleLowerCase(locale);
     const description = option.description?.[locale].toLocaleLowerCase(locale);
-    return label.includes(normalized) || (description?.includes(normalized) ?? false);
+    return (
+      label.includes(normalized) || (description?.includes(normalized) ?? false)
+    );
   });
 }
 
 export function validateLovSelection(
-  field: Pick<
-    LovField,
-    "selection" | "required" | "minSelections" | "maxSelections"
-  > & { options?: LovOption[] },
+  field: Pick<LovField, "selection"> &
+    Partial<Pick<LovField, "required" | "minSelections" | "maxSelections">> & {
+      options?: LovOption[];
+    },
   input: unknown,
 ): LovSelectionResult {
   let values: string[];
@@ -42,7 +44,10 @@ export function validateLovSelection(
     else return { valid: false, values: [], reason: "cardinality" };
   } else {
     if (input === undefined || input === null) values = [];
-    else if (Array.isArray(input) && input.every((value) => typeof value === "string")) {
+    else if (
+      Array.isArray(input) &&
+      input.every((value) => typeof value === "string")
+    ) {
       values = input;
     } else {
       return { valid: false, values: [], reason: "cardinality" };
@@ -64,7 +69,9 @@ export function validateLovSelection(
   }
   if (
     field.options &&
-    values.some((value) => !field.options?.some((option) => option.value === value))
+    values.some(
+      (value) => !field.options?.some((option) => option.value === value),
+    )
   ) {
     return { valid: false, values, reason: "unknown-option" };
   }

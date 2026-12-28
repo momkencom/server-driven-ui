@@ -171,6 +171,7 @@ export const FormSchema = z
     fields: z.array(FormFieldSchema).min(1),
     submitAction: FormSubmitActionSchema,
   })
+  .strict()
   .superRefine((form, context) => {
     const ids = new Set<string>();
     const names = new Set<string>();

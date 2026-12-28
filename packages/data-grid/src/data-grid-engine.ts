@@ -1,8 +1,28 @@
-import type { DataGrid, GridFilter, GridQuery, GridResponse } from "./data-grid-schema.js";
+import type {
+  DataGrid,
+  GridFilter,
+  GridQuery,
+  GridResponse,
+} from "./data-grid-schema.js";
 import { GridQuerySchema } from "./data-grid-schema.js";
 
-const textOperators = new Set(["eq", "contains", "startsWith", "endsWith", "isEmpty", "isNotEmpty"]);
-const numericOperators = new Set(["eq", "gt", "gte", "lt", "lte", "isEmpty", "isNotEmpty"]);
+const textOperators = new Set([
+  "eq",
+  "contains",
+  "startsWith",
+  "endsWith",
+  "isEmpty",
+  "isNotEmpty",
+]);
+const numericOperators = new Set([
+  "eq",
+  "gt",
+  "gte",
+  "lt",
+  "lte",
+  "isEmpty",
+  "isNotEmpty",
+]);
 const booleanOperators = new Set(["eq", "isEmpty", "isNotEmpty"]);
 const selectOperators = new Set(["eq", "in", "isEmpty", "isNotEmpty"]);
 
@@ -21,9 +41,12 @@ function operatorsFor(type: DataGrid["columns"][number]["type"]): Set<string> {
 }
 
 function isIsoDate(value: unknown): value is string {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
+    return false;
   const date = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
 }
 
 function isValueCompatible(
@@ -31,18 +54,27 @@ function isValueCompatible(
   operator: GridFilter["operator"],
   value: unknown,
 ): boolean {
-  if (operator === "isEmpty" || operator === "isNotEmpty") return value === undefined;
+  if (operator === "isEmpty" || operator === "isNotEmpty")
+    return value === undefined;
   if (operator === "in") {
-    if (!Array.isArray(value) || value.length === 0 || value.length > 100) return false;
+    if (!Array.isArray(value) || value.length === 0 || value.length > 100)
+      return false;
     return value.every((item) => isScalarCompatible(type, item));
   }
-  if (operator === "contains" || operator === "startsWith" || operator === "endsWith") {
+  if (
+    operator === "contains" ||
+    operator === "startsWith" ||
+    operator === "endsWith"
+  ) {
     return typeof value === "string" && value.length <= 200;
   }
   return isScalarCompatible(type, value);
 }
 
-function isScalarCompatible(type: DataGrid["columns"][number]["type"], value: unknown): boolean {
+function isScalarCompatible(
+  type: DataGrid["columns"][number]["type"],
+  value: unknown,
+): boolean {
   switch (type) {
     case "text":
     case "select":
@@ -80,7 +112,9 @@ export function normalizeGridQuery(grid: DataGrid, input: unknown): GridQuery {
       ? input
       : {}),
     pageSize:
-      typeof input === "object" && input !== null && !Array.isArray(input) &&
+      typeof input === "object" &&
+      input !== null &&
+      !Array.isArray(input) &&
       "pageSize" in input
         ? input.pageSize
         : grid.defaultPageSize,
@@ -94,27 +128,39 @@ export function normalizeGridQuery(grid: DataGrid, input: unknown): GridQuery {
   const sortedFields = new Set<string>();
   for (const sort of query.sort) {
     const column = columns.get(sort.field);
-    if (!column?.sortable) throw new Error(`Column is not sortable: ${sort.field}`);
-    if (sortedFields.has(sort.field)) throw new Error(`Duplicate sort field: ${sort.field}`);
+    if (!column?.sortable)
+      throw new Error(`Column is not sortable: ${sort.field}`);
+    if (sortedFields.has(sort.field))
+      throw new Error(`Duplicate sort field: ${sort.field}`);
     sortedFields.add(sort.field);
   }
 
   for (const filter of query.filters) {
     const column = columns.get(filter.field);
-    if (!column?.filterable) throw new Error(`Column is not filterable: ${filter.field}`);
+    if (!column?.filterable)
+      throw new Error(`Column is not filterable: ${filter.field}`);
     if (!operatorsFor(column.type).has(filter.operator)) {
-      throw new Error(`Unsupported filter operator for column: ${filter.field}`);
+      throw new Error(
+        `Unsupported filter operator for column: ${filter.field}`,
+      );
     }
     if (!isValueCompatible(column.type, filter.operator, filter.value)) {
       throw new Error(`Invalid filter value for column: ${filter.field}`);
     }
-    if (column.type === "select" && filter.operator === "eq" &&
-      !column.options?.some((option) => option.value === filter.value)) {
+    if (
+      column.type === "select" &&
+      filter.operator === "eq" &&
+      !column.options?.some((option) => option.value === filter.value)
+    ) {
       throw new Error(`Unknown select option for column: ${filter.field}`);
     }
-    if (column.type === "select" && filter.operator === "in" &&
-      (filter.value as unknown[]).some((value) =>
-        !column.options?.some((option) => option.value === value))) {
+    if (
+      column.type === "select" &&
+      filter.operator === "in" &&
+      (filter.value as unknown[]).some(
+        (value) => !column.options?.some((option) => option.value === value),
+      )
+    ) {
       throw new Error(`Unknown select option for column: ${filter.field}`);
     }
   }

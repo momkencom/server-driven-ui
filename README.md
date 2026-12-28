@@ -1,2 +1,43 @@
-# server-driven-ui
-Reusable framework for secure, accessible, server-driven enterprise user interfaces.
+# Server-Driven UI
+
+A reusable, framework-agnostic protocol and runtime for secure, accessible, server-driven enterprise interfaces.
+
+## Goals
+
+- Keep the UI protocol independent from React and any server framework.
+- Render only components registered by the client; never execute server-supplied JavaScript.
+- Validate every document at runtime and authorize every data/action request on the server.
+- Support enterprise forms, data grids, LOV, master-detail, dashboards, RTL/LTR, theming, and multi-brand configuration.
+
+## Technology
+
+- TypeScript with strict compiler settings.
+- React as the first runtime adapter (not a Core dependency).
+- Zod for runtime protocol validation.
+- Tailwind CSS 4 and accessible Radix primitives for the design-system implementation.
+- Vitest for unit tests; Storybook and Playwright are planned for component documentation and browser-level verification.
+- pnpm workspaces and Turborepo for the monorepo.
+
+## Repository status
+
+The repository is in its foundation phase. See [Architecture](docs/architecture/README.md) and [Roadmap](docs/ROADMAP.md).
+
+## Development
+
+Requirements: Node.js 22+ and pnpm 10+.
+
+```bash
+corepack enable
+pnpm install
+pnpm test
+pnpm typecheck
+pnpm build
+```
+
+## Security model
+
+The server sends declarative, schema-validated UI documents. The client resolves component names through an explicit registry. Server payloads must not contain executable JavaScript, arbitrary imports, raw event handlers, or untrusted HTML. The server remains authoritative for tenant isolation, record access, field access, and action authorization.
+
+## License
+
+License selection is intentionally pending maintainer approval. No license grant is implied by this repository.

@@ -1,0 +1,45 @@
+{
+  "protocolVersion": "1.0",
+  "id": "employees.create",
+  "locale": "ar",
+  "direction": "rtl",
+  "theme": { "mode": "system", "density": "comfortable" },
+  "root": {
+    "id": "employee-page",
+    "component": "Page",
+    "props": { "title": "إنشاء موظف", "description": "أدخل بيانات الموظف الأساسية" },
+    "children": [
+      {
+        "id": "employee-form",
+        "component": "Form",
+        "props": { "layout": "vertical", "labelPlacement": "top" },
+        "children": [
+          {
+            "id": "employee-name-field",
+            "component": "TextField",
+            "props": { "name": "fullName", "label": "الاسم الكامل", "required": true, "placeholder": "أدخل الاسم الكامل" }
+          },
+          {
+            "id": "employee-code-field",
+            "component": "TextField",
+            "props": { "name": "employeeCode", "label": "الرقم الوظيفي", "required": true, "maxLength": 30 }
+          },
+          {
+            "id": "employee-submit",
+            "component": "Button",
+            "props": { "variant": "primary", "type": "submit", "label": "حفظ الموظف" },
+            "actions": [
+              {
+                "id": "employees.create.submit",
+                "type": "submit",
+                "label": "حفظ الموظف",
+                "target": "employees.create",
+                "payload": { "source": "employee-form" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

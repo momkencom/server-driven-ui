@@ -27,8 +27,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec prettier . --write
-      - run: git --no-pager diff --no-ext-diff --unified=2
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

@@ -54,6 +54,7 @@ Design system (framework-agnostic tokens, React components)
 | @momken/sdui-forms          | Dynamic form runtime                                 | Core, React              |
 | @momken/sdui-tables         | Data-grid runtime                                    | Core, React              |
 | @momken/sdui-lov            | List-of-values and reference picker                  | Core, React              |
+| @momken/sdui-nestjs          | Optional NestJS controllers, service and action adapter | Core, Actions, host NestJS decorators |
 | @momken/sdui-adapter-nestjs | NestJS integration                                   | Server contracts, NestJS |
 
 The token package exists as an initial implementation. Other listed packages are target boundaries, not a claim that they already exist.

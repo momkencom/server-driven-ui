@@ -20,7 +20,7 @@ A reusable, framework-agnostic protocol and runtime for secure, accessible, serv
 
 ## Repository status
 
-The repository contains the protocol foundation, design tokens, React renderer, allow-listed action dispatcher, and framework-agnostic theme engine. See [Architecture](docs/architecture/README.md), [Design Tokens](docs/design-system/design-tokens.md), [React Runtime](packages/react-runtime/README.md), [Theme Engine](packages/theme/README.md), and [Roadmap](docs/ROADMAP.md).
+The repository contains the protocol foundation, React renderer, allow-listed action dispatcher, design tokens, theme engine, and accessible Radix-backed component catalog. See [Architecture](docs/architecture/README.md), [Design Tokens](docs/design-system/design-tokens.md), [React Runtime](packages/react-runtime/README.md), [Primitives](packages/primitives/README.md), [Theme Engine](packages/theme/README.md), and [Roadmap](docs/ROADMAP.md).
 
 ## Development
 

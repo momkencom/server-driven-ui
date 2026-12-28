@@ -133,4 +133,46 @@ describe("createReactRenderer", () => {
       expect.objectContaining({ direction: "ltr", locale: "en" }),
     );
   });
+  it("binds node actions only to the application-owned dispatcher", async () => {
+    const Page = Symbol("Page");
+    const onAction = vi.fn();
+    const action = {
+      id: "save",
+      type: "submit" as const,
+      target: "student.save",
+      payload: { source: "profile" },
+    };
+    const render = createReactRenderer(
+      ReactAdapter,
+      createComponentRegistry({ Page }),
+      { onAction },
+    );
+
+    const result = render(
+      document({
+        id: "page",
+        component: "Page",
+        props: { actions: ["forged"], dispatchAction: "forged" },
+        actions: [action],
+      }),
+    ) as ElementNode;
+    const dispatchAction = result.props?.dispatchAction as (
+      actionId: string,
+    ) => Promise<void>;
+
+    expect(result.props?.actions).toEqual([action]);
+    expect(typeof dispatchAction).toBe("function");
+
+    await dispatchAction("save");
+
+    expect(onAction).toHaveBeenCalledWith(action, {
+      documentId: "test-document",
+      nodeId: "page",
+      locale: "en",
+    });
+    await expect(dispatchAction("unlisted")).rejects.toThrow(
+      "Unknown action ID",
+    );
+  });
+
 });

@@ -67,6 +67,7 @@ export const DataGridSchema = z
   .object({
     gridVersion: z.literal("1.0"),
     id: z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,63}$/),
+    rowIdField: z.string().regex(/^[A-Za-z][A-Za-z0-9_]{0,63}$/),
     title: GridLocalizedTextSchema,
     columns: z.array(GridColumnSchema).min(1).max(100),
     defaultPageSize: z.number().int().min(1).max(200),

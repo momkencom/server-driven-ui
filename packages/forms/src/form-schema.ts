@@ -107,10 +107,12 @@ const NumberFieldSchema = z
     }
   });
 
-const DateFieldSchema = z.object({
-  ...FieldBase,
-  type: z.literal("date"),
-});
+const DateFieldSchema = z
+  .object({
+    ...FieldBase,
+    type: z.literal("date"),
+  })
+  .strict();
 
 const SelectFieldSchema = z
   .object({

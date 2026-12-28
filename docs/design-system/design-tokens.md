@@ -10,16 +10,16 @@
 
 ## Token groups
 
-| Group | Examples |
-| --- | --- |
+| Group          | Examples                                                                           |
+| -------------- | ---------------------------------------------------------------------------------- |
 | Semantic color | canvas, surface, text, border, primary, success, warning, danger, info, focus ring |
-| Palette | neutral 50–900, white, black |
-| Typography | font families, font sizes, line heights |
-| Spacing | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16 |
-| Shape | sm, md, lg, xl, full |
-| Elevation | shadow sm, md, lg |
-| Interaction | control heights, motion durations, easing |
-| Layering | dropdown, sticky, overlay, modal, toast |
+| Palette        | neutral 50–900, white, black                                                       |
+| Typography     | font families, font sizes, line heights                                            |
+| Spacing        | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16                                                 |
+| Shape          | sm, md, lg, xl, full                                                               |
+| Elevation      | shadow sm, md, lg                                                                  |
+| Interaction    | control heights, motion durations, easing                                          |
+| Layering       | dropdown, sticky, overlay, modal, toast                                            |
 
 ## Theme contract
 

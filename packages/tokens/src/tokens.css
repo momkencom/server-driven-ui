@@ -1,0 +1,165 @@
+/*
+ * Server-Driven UI design tokens.
+ * Components should consume semantic tokens; palette tokens are for theme authoring only.
+ */
+
+:root,
+[data-sdui-theme="light"] {
+  color-scheme: light;
+
+  /* Brand palette: applications may override these per tenant/brand scope. */
+  --sdui-brand-primary: oklch(0.52 0.19 255);
+  --sdui-brand-primary-foreground: oklch(0.99 0.002 255);
+
+  /* Neutral palette. */
+  --sdui-palette-white: oklch(1 0 0);
+  --sdui-palette-black: oklch(0.18 0.01 260);
+  --sdui-palette-neutral-50: oklch(0.985 0.003 260);
+  --sdui-palette-neutral-100: oklch(0.97 0.004 260);
+  --sdui-palette-neutral-200: oklch(0.92 0.006 260);
+  --sdui-palette-neutral-300: oklch(0.86 0.008 260);
+  --sdui-palette-neutral-500: oklch(0.57 0.012 260);
+  --sdui-palette-neutral-600: oklch(0.47 0.012 260);
+  --sdui-palette-neutral-700: oklch(0.38 0.012 260);
+  --sdui-palette-neutral-800: oklch(0.29 0.012 260);
+  --sdui-palette-neutral-900: oklch(0.22 0.012 260);
+
+  /* Semantic colors. */
+  --sdui-color-canvas: var(--sdui-palette-neutral-50);
+  --sdui-color-surface: var(--sdui-palette-white);
+  --sdui-color-surface-raised: var(--sdui-palette-white);
+  --sdui-color-surface-muted: var(--sdui-palette-neutral-100);
+  --sdui-color-text: var(--sdui-palette-neutral-900);
+  --sdui-color-text-muted: var(--sdui-palette-neutral-600);
+  --sdui-color-text-subtle: var(--sdui-palette-neutral-500);
+  --sdui-color-border: var(--sdui-palette-neutral-200);
+  --sdui-color-border-strong: var(--sdui-palette-neutral-300);
+  --sdui-color-primary: var(--sdui-brand-primary);
+  --sdui-color-primary-foreground: var(--sdui-brand-primary-foreground);
+  --sdui-color-focus-ring: oklch(0.58 0.17 255);
+  --sdui-color-success: oklch(0.53 0.14 150);
+  --sdui-color-success-surface: oklch(0.96 0.035 150);
+  --sdui-color-warning: oklch(0.68 0.14 75);
+  --sdui-color-warning-surface: oklch(0.97 0.04 85);
+  --sdui-color-danger: oklch(0.56 0.2 25);
+  --sdui-color-danger-surface: oklch(0.96 0.035 25);
+  --sdui-color-info: oklch(0.56 0.14 245);
+  --sdui-color-info-surface: oklch(0.96 0.025 245);
+
+  /* Typography. */
+  --sdui-font-sans: Inter, "Noto Sans Arabic", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --sdui-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sdui-font-size-xs: 0.75rem;
+  --sdui-font-size-sm: 0.875rem;
+  --sdui-font-size-md: 1rem;
+  --sdui-font-size-lg: 1.125rem;
+  --sdui-font-size-xl: 1.25rem;
+  --sdui-font-size-2xl: 1.5rem;
+  --sdui-line-height-tight: 1.25;
+  --sdui-line-height-normal: 1.5;
+  --sdui-line-height-relaxed: 1.7;
+
+  /* Spacing scale. */
+  --sdui-space-0: 0;
+  --sdui-space-1: 0.25rem;
+  --sdui-space-2: 0.5rem;
+  --sdui-space-3: 0.75rem;
+  --sdui-space-4: 1rem;
+  --sdui-space-5: 1.25rem;
+  --sdui-space-6: 1.5rem;
+  --sdui-space-8: 2rem;
+  --sdui-space-10: 2.5rem;
+  --sdui-space-12: 3rem;
+  --sdui-space-16: 4rem;
+
+  /* Shape, elevation, and interaction. */
+  --sdui-radius-sm: 0.25rem;
+  --sdui-radius-md: 0.375rem;
+  --sdui-radius-lg: 0.625rem;
+  --sdui-radius-xl: 0.875rem;
+  --sdui-radius-full: 9999px;
+  --sdui-shadow-sm: 0 1px 2px oklch(0.2 0.01 260 / 0.06);
+  --sdui-shadow-md: 0 4px 12px oklch(0.2 0.01 260 / 0.08);
+  --sdui-shadow-lg: 0 12px 32px oklch(0.2 0.01 260 / 0.12);
+  --sdui-control-height: 2.5rem;
+  --sdui-control-height-sm: 2rem;
+  --sdui-control-height-lg: 3rem;
+  --sdui-motion-fast: 120ms;
+  --sdui-motion-normal: 180ms;
+  --sdui-motion-slow: 260ms;
+  --sdui-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --sdui-z-dropdown: 1000;
+  --sdui-z-sticky: 1100;
+  --sdui-z-overlay: 1200;
+  --sdui-z-modal: 1300;
+  --sdui-z-toast: 1400;
+}
+
+[data-sdui-theme="dark"] {
+  color-scheme: dark;
+
+  --sdui-brand-primary: oklch(0.72 0.14 255);
+  --sdui-brand-primary-foreground: oklch(0.2 0.02 255);
+
+  --sdui-palette-white: oklch(0.22 0.012 260);
+  --sdui-palette-neutral-50: oklch(0.16 0.01 260);
+  --sdui-palette-neutral-100: oklch(0.2 0.012 260);
+  --sdui-palette-neutral-200: oklch(0.29 0.012 260);
+  --sdui-palette-neutral-300: oklch(0.38 0.012 260);
+  --sdui-palette-neutral-500: oklch(0.62 0.012 260);
+  --sdui-palette-neutral-600: oklch(0.7 0.012 260);
+  --sdui-palette-neutral-700: oklch(0.78 0.012 260);
+  --sdui-palette-neutral-800: oklch(0.86 0.008 260);
+  --sdui-palette-neutral-900: oklch(0.94 0.004 260);
+
+  --sdui-color-canvas: var(--sdui-palette-neutral-50);
+  --sdui-color-surface: var(--sdui-palette-neutral-100);
+  --sdui-color-surface-raised: oklch(0.24 0.012 260);
+  --sdui-color-surface-muted: var(--sdui-palette-neutral-200);
+  --sdui-color-text: var(--sdui-palette-neutral-900);
+  --sdui-color-text-muted: var(--sdui-palette-neutral-700);
+  --sdui-color-text-subtle: var(--sdui-palette-neutral-600);
+  --sdui-color-border: var(--sdui-palette-neutral-200);
+  --sdui-color-border-strong: var(--sdui-palette-neutral-300);
+  --sdui-color-primary: var(--sdui-brand-primary);
+  --sdui-color-primary-foreground: var(--sdui-brand-primary-foreground);
+  --sdui-color-focus-ring: oklch(0.75 0.13 255);
+  --sdui-color-success: oklch(0.72 0.13 150);
+  --sdui-color-success-surface: oklch(0.28 0.045 150);
+  --sdui-color-warning: oklch(0.8 0.13 80);
+  --sdui-color-warning-surface: oklch(0.3 0.045 80);
+  --sdui-color-danger: oklch(0.72 0.16 25);
+  --sdui-color-danger-surface: oklch(0.3 0.05 25);
+  --sdui-color-info: oklch(0.73 0.12 245);
+  --sdui-color-info-surface: oklch(0.28 0.04 245);
+}
+
+/* Density is scoped so embedded applications can differ from their host. */
+[data-sdui-density="compact"] {
+  --sdui-control-height: 2.125rem;
+  --sdui-control-height-sm: 1.75rem;
+  --sdui-control-height-lg: 2.625rem;
+  --sdui-density-space: 0.75;
+}
+
+[data-sdui-density="comfortable"] {
+  --sdui-control-height: 2.5rem;
+  --sdui-control-height-sm: 2rem;
+  --sdui-control-height-lg: 3rem;
+  --sdui-density-space: 1;
+}
+
+[data-sdui-density="spacious"] {
+  --sdui-control-height: 2.875rem;
+  --sdui-control-height-sm: 2.25rem;
+  --sdui-control-height-lg: 3.25rem;
+  --sdui-density-space: 1.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sdui-motion-fast: 0ms;
+    --sdui-motion-normal: 0ms;
+    --sdui-motion-slow: 0ms;
+  }
+}

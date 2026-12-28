@@ -13,9 +13,9 @@ application-provided fallback, or a Fragment that preserves their children.
 Server props cannot provide event handlers, React keys or refs, children, or
 HTML injection properties. The renderer derives React keys from node IDs.
 
-The renderer does not execute server-provided actions. Declarative action
-descriptors will be connected to application-owned handlers by a separate
-allow-listed dispatcher.
+The renderer does not execute server-provided actions. It exposes declarative
+action descriptors and a host-owned dispatch callback. The exported dispatcher
+matches each target and action type against a closed application allow-list.
 
 ## Usage
 

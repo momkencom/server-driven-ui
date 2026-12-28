@@ -157,7 +157,7 @@ export const FormFieldSchema = z.discriminatedUnion("type", [
   CheckboxFieldSchema,
 ]);
 
-export const FormSubmitActionSchema = UiActionSchema.refine(
+export const FormSubmitActionSchema = UiActionSchema.strict().refine(
   (action) => action.type === "submit",
   { message: "Form submitAction must use the submit action type" },
 );

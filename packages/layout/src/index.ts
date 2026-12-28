@@ -6,7 +6,10 @@ const IdentifierSchema = z
   .max(80)
   .regex(/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/);
 const LocalizedTextSchema = z
-  .object({ en: z.string().trim().min(1).max(160), ar: z.string().trim().min(1).max(160) })
+  .object({
+    en: z.string().trim().min(1).max(160),
+    ar: z.string().trim().min(1).max(160),
+  })
   .strict();
 
 const RegionNodeSchema = z
@@ -20,7 +23,10 @@ const StackNodeSchema = z
   .object({
     type: z.literal("stack"),
     id: IdentifierSchema,
-    children: z.array(z.lazy(() => LayoutNodeSchema)).min(1).max(100),
+    children: z
+      .array(z.lazy(() => LayoutNodeSchema))
+      .min(1)
+      .max(100),
   })
   .strict();
 const GridPlacementSchema = z
@@ -156,7 +162,12 @@ function addTreeIssues(
           path: [...path, "children", index, "colSpan"],
         });
       }
-      addTreeIssues(placement.node, context, options, [...path, "children", index, "node"]);
+      addTreeIssues(placement.node, context, options, [
+        ...path,
+        "children",
+        index,
+        "node",
+      ]);
     }
     const seen = new Set<string>();
     for (const [index, responsive] of (node.responsive ?? []).entries()) {
@@ -178,7 +189,8 @@ function addTreeIssues(
       } else if (maxColumns !== undefined && responsive.columns > maxColumns) {
         context.addIssue({
           code: "custom",
-          message: "Responsive columns cannot exceed the breakpoint column count",
+          message:
+            "Responsive columns cannot exceed the breakpoint column count",
           path: [...path, "responsive", index, "columns"],
         });
       }
@@ -208,7 +220,12 @@ function addTreeIssues(
       });
     }
     node.tabs.forEach((tab, index) =>
-      addTreeIssues(tab.content, context, options, [...path, "tabs", index, "content"]),
+      addTreeIssues(tab.content, context, options, [
+        ...path,
+        "tabs",
+        index,
+        "content",
+      ]),
     );
     return;
   }
@@ -217,7 +234,11 @@ function addTreeIssues(
     addTreeIssues(node.detail, context, options, [...path, "detail"]);
     return;
   }
-  if (node.type === "widget" && options.widgetIds && !options.widgetIds.has(node.widgetId)) {
+  if (
+    node.type === "widget" &&
+    options.widgetIds &&
+    !options.widgetIds.has(node.widgetId)
+  ) {
     context.addIssue({
       code: "custom",
       message: "Widget node must reference a registered dashboard widget",
@@ -226,21 +247,27 @@ function addTreeIssues(
   }
 }
 
-function addUniqueNodeIdIssue(root: LayoutNode, context: z.RefinementCtx): void {
+function addUniqueNodeIdIssue(
+  root: LayoutNode,
+  context: z.RefinementCtx,
+): void {
   const ids = collectNodeIds(root);
   if (new Set(ids).size !== ids.length) {
     context.addIssue({
       code: "custom",
-      message: "Layout node identifiers must be unique across the entire layout tree",
+      message:
+        "Layout node identifiers must be unique across the entire layout tree",
       path: ["root"],
     });
   }
 }
 
-export const LayoutDocumentSchema = LayoutDocumentBaseSchema.superRefine((document, context) => {
-  addUniqueNodeIdIssue(document.root, context);
-  addTreeIssues(document.root, context);
-});
+export const LayoutDocumentSchema = LayoutDocumentBaseSchema.superRefine(
+  (document, context) => {
+    addUniqueNodeIdIssue(document.root, context);
+    addTreeIssues(document.root, context);
+  },
+);
 
 export type LayoutDocument = z.infer<typeof LayoutDocumentSchema>;
 
@@ -270,8 +297,8 @@ const DashboardDefinitionBaseSchema = z
   })
   .strict();
 
-export const DashboardDefinitionSchema = DashboardDefinitionBaseSchema.superRefine(
-  (dashboard, context) => {
+export const DashboardDefinitionSchema =
+  DashboardDefinitionBaseSchema.superRefine((dashboard, context) => {
     const names = dashboard.breakpoints.map((breakpoint) => breakpoint.name);
     const widgetIds = dashboard.widgets.map((widget) => widget.id);
     if (new Set(names).size !== names.length) {
@@ -294,21 +321,24 @@ export const DashboardDefinitionSchema = DashboardDefinitionBaseSchema.superRefi
       if (current && previous && current.minWidth <= previous.minWidth) {
         context.addIssue({
           code: "custom",
-          message: "Dashboard breakpoints must be ordered by strictly increasing minWidth",
+          message:
+            "Dashboard breakpoints must be ordered by strictly increasing minWidth",
           path: ["breakpoints", index, "minWidth"],
         });
       }
     }
     const breakpointColumns = new Map(
-      dashboard.breakpoints.map((breakpoint) => [breakpoint.name, breakpoint.columns]),
+      dashboard.breakpoints.map((breakpoint) => [
+        breakpoint.name,
+        breakpoint.columns,
+      ]),
     );
     addUniqueNodeIdIssue(dashboard.layout, context);
     addTreeIssues(dashboard.layout, context, {
       breakpoints: breakpointColumns,
       widgetIds: new Set(widgetIds),
     });
-  },
-);
+  });
 
 export type DashboardDefinition = z.infer<typeof DashboardDefinitionSchema>;
 
@@ -324,14 +354,19 @@ export const LayoutPreferencesSchema = z
   })
   .strict()
   .superRefine((preferences, context) => {
-    if (new Set(preferences.widgetOrder).size !== preferences.widgetOrder.length) {
+    if (
+      new Set(preferences.widgetOrder).size !== preferences.widgetOrder.length
+    ) {
       context.addIssue({
         code: "custom",
         message: "Widget order cannot contain duplicate identifiers",
         path: ["widgetOrder"],
       });
     }
-    if (new Set(preferences.hiddenWidgetIds).size !== preferences.hiddenWidgetIds.length) {
+    if (
+      new Set(preferences.hiddenWidgetIds).size !==
+      preferences.hiddenWidgetIds.length
+    ) {
       context.addIssue({
         code: "custom",
         message: "Hidden widget identifiers cannot contain duplicates",
@@ -359,7 +394,10 @@ export function parseDashboardDefinition(input: unknown): DashboardDefinition {
   return DashboardDefinitionSchema.parse(input);
 }
 
-export function reorderWidgetIds(availableIds: string[], orderedIds: string[]): string[] {
+export function reorderWidgetIds(
+  availableIds: string[],
+  orderedIds: string[],
+): string[] {
   const available = new Set(availableIds);
   const requested = new Set(orderedIds);
   if (
@@ -368,7 +406,9 @@ export function reorderWidgetIds(availableIds: string[], orderedIds: string[]): 
     available.size !== requested.size ||
     orderedIds.some((id) => !available.has(id))
   ) {
-    throw new Error("Widget order must be a complete permutation of the available widget IDs");
+    throw new Error(
+      "Widget order must be a complete permutation of the available widget IDs",
+    );
   }
   return [...orderedIds];
 }
@@ -385,12 +425,16 @@ function validatePreferences(
     preferences.layoutId !== expected.layoutId ||
     preferences.layoutId !== dashboard.id
   ) {
-    throw new Error("Layout preferences do not match the requested tenant, user, or layout");
+    throw new Error(
+      "Layout preferences do not match the requested tenant, user, or layout",
+    );
   }
   const widgetIds = dashboard.widgets.map((widget) => widget.id);
   reorderWidgetIds(widgetIds, preferences.widgetOrder);
   if (preferences.hiddenWidgetIds.some((id) => !widgetIds.includes(id))) {
-    throw new Error("Hidden widgets must reference widgets declared by the dashboard");
+    throw new Error(
+      "Hidden widgets must reference widgets declared by the dashboard",
+    );
   }
   return preferences;
 }

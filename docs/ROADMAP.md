@@ -94,17 +94,15 @@
 - [x] Document server-owned authentication, authorization, tenant/record checks, audit, and idempotency enforcement.
 - [x] Verify frozen-lockfile install, Prettier, typecheck, tests (93 total, including 11 Actions tests), and build in CI run `52400768576`.
 
-- [x] Add framework-agnostic `@momken/sdui-actions` contracts and pure helpers.
-- [x] Define typed action inputs, permission identifiers, audit and idempotency policies.
-- [x] Validate action requests against action definitions and enforce declared idempotency-key policy.
-- [x] Define action result states and stable failure codes.
-- [x] Define declarative workflow DAGs with unique steps, dependency validation, and approval permission gates.
-- [x] Add workflow readiness helper without treating client state as persisted workflow truth.
-- [x] Add short-lived authorization snapshot schema and fail-closed UI affordance helper.
-- [x] Document server-owned authentication, authorization, tenant/record checks, audit, and idempotency enforcement.
-- [ ] Verify frozen-lockfile install, Prettier, typecheck, tests, and build in GitHub Actions.
-
 ## P10 — Layouts, dashboards, and master-detail
+
+- [x] Add framework-agnostic `@momken/sdui-layout` schemas and pure layout helpers.
+- [x] Define nested region, stack, responsive grid, tab, widget, and master-detail contracts.
+- [x] Validate stable node/widget IDs, active tabs, grid spans, breakpoint order, and widget registry references.
+- [x] Add safe widget reordering with complete-permutation validation.
+- [x] Add versioned tenant/user/layout-scoped preferences with injected persistence adapters.
+- [x] Document RTL/LTR logical layout integration, host theme integration, and server-owned authorization boundaries.
+- [x] Verify frozen-lockfile install, Prettier, typecheck, tests (106 total, including 13 Layout tests), and build in GitHub Actions.
 
 ## P11 — NestJS adapter
 

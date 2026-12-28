@@ -73,9 +73,7 @@ describe("layout document contracts", () => {
               detail: {
                 type: "stack",
                 id: "asset-detail-stack",
-                children: [
-                  { type: "region", id: "asset-form", children: [] },
-                ],
+                children: [{ type: "region", id: "asset-form", children: [] }],
               },
               masterBasis: 35,
             },
@@ -221,7 +219,11 @@ describe("dashboard contracts", () => {
           ...dashboard.layout,
           children: [
             {
-              node: { type: "widget", id: "unknown-node", widgetId: "not-registered" },
+              node: {
+                type: "widget",
+                id: "unknown-node",
+                widgetId: "not-registered",
+              },
             },
           ],
         },

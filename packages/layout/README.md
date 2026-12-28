@@ -37,7 +37,11 @@ const dashboard = parseDashboardDefinition({
     columns: 12,
     children: [
       {
-        node: { type: "widget", id: "asset-count-node", widgetId: "asset-count" },
+        node: {
+          type: "widget",
+          id: "asset-count-node",
+          widgetId: "asset-count",
+        },
         colSpan: 4,
       },
     ],

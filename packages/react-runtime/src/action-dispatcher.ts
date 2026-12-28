@@ -11,9 +11,7 @@ export type ActionHandler = (
   context: ActionDispatchContext,
 ) => void | Promise<void>;
 
-export type ActionHandlerMap = Partial<
-  Record<UiAction["type"], ActionHandler>
->;
+export type ActionHandlerMap = Partial<Record<UiAction["type"], ActionHandler>>;
 
 export type ActionDispatcher = (
   action: UiAction,

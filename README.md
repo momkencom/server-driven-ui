@@ -20,7 +20,7 @@ A reusable, framework-agnostic protocol and runtime for secure, accessible, serv
 
 ## Repository status
 
-The repository contains the protocol foundation, React renderer, allow-listed action dispatcher, design tokens, theme engine, accessible Radix-backed component catalog, and framework-agnostic dynamic forms engine. See [Architecture](docs/architecture/README.md), [Design Tokens](docs/design-system/design-tokens.md), [React Runtime](packages/react-runtime/README.md), [Primitives](packages/primitives/README.md), [Theme Engine](packages/theme/README.md), [Dynamic Forms](packages/forms/README.md), and [Roadmap](docs/ROADMAP.md).
+The repository contains the protocol foundation, React renderer, allow-listed action dispatcher, design tokens, theme engine, accessible Radix-backed component catalog, framework-agnostic dynamic forms engine, and server-driven data grid schema/query engine. See [Architecture](docs/architecture/README.md), [Design Tokens](docs/design-system/design-tokens.md), [React Runtime](packages/react-runtime/README.md), [Primitives](packages/primitives/README.md), [Theme Engine](packages/theme/README.md), [Dynamic Forms](packages/forms/README.md), [Data Grid](packages/data-grid/README.md), and [Roadmap](docs/ROADMAP.md).
 
 ## Development
 

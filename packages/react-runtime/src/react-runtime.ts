@@ -109,10 +109,10 @@ export function createReactRenderer<TComponent, TElement>(
     const actions = node.actions ?? [];
 
     if (actions.length > 0) {
-      props.actions = actions;
+      props["actions"] = actions;
 
       if (options.onAction) {
-        props.dispatchAction = async (actionId: string): Promise<void> => {
+        props["dispatchAction"] = async (actionId: string): Promise<void> => {
           const matches = actions.filter((action) => action.id === actionId);
 
           if (matches.length !== 1) {

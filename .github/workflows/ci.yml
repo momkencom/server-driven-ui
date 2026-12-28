@@ -27,10 +27,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Temporary data-grid formatter preview
-        run: |
-          pnpm exec prettier packages/data-grid/package.json packages/data-grid/README.md packages/data-grid/src/data-grid-engine.ts packages/data-grid/src/data-grid-schema.ts packages/data-grid/src/data-grid.test.ts --write
-          git diff --no-ext-diff -- packages/data-grid
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

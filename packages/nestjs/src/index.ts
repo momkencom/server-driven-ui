@@ -8,10 +8,7 @@ export type {
   NestSduiModuleOptions,
 } from "./nest-adapter.js";
 
-export {
-  NestSduiService,
-  SduiAdapterError,
-} from "./sdui.service.js";
+export { NestSduiService, SduiAdapterError } from "./sdui.service.js";
 
 export type {
   NestSduiServiceOptions,

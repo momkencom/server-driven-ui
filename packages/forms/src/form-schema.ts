@@ -23,6 +23,7 @@ const ConditionSchema = z
     ]),
     value: JsonValueSchema.optional(),
   })
+  .strict()
   .superRefine((condition, context) => {
     const requiresValue = [
       "equals",

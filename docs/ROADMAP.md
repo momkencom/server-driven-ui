@@ -74,6 +74,14 @@
 
 ## P8 — LOV and reference fields
 
+- [x] Add framework-agnostic `@momken/sdui-lov` schema and engine package.
+- [x] Define static and remote source contracts with safe source identifiers (no arbitrary URLs or executable loaders).
+- [x] Add localized options, single/multiple selection, and selection cardinality validation.
+- [x] Add locale-aware static search and declarative cascading dependencies.
+- [x] Add bounded cursor-page validation, tenant-scoped cache keys, injected cache adapters, and stale-request guards.
+- [x] Document form/grid value interoperability and server-owned authorization boundaries.
+- [ ] Verify frozen-lockfile install, Prettier, typecheck, tests, and build in GitHub Actions.
+
 ## P9 — Actions, workflows, and authorization contracts
 
 ## P10 — Layouts, dashboards, and master-detail

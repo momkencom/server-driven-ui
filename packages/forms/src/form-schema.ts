@@ -22,18 +22,23 @@ const ConditionSchema = z
     value: JsonValueSchema.optional(),
   })
   .superRefine((condition, context) => {
-    if (
-      ["equals", "notEquals", "in", "notIn", "greaterThan", "lessThan"].includes(
-        condition.operator,
-      ) &&
-      condition.value === undefined
-    ) {
+    const requiresValue = [
+      "equals",
+      "notEquals",
+      "in",
+      "notIn",
+      "greaterThan",
+      "lessThan",
+    ].includes(condition.operator);
+
+    if (requiresValue && condition.value === undefined) {
       context.addIssue({
         code: "custom",
         message: "This condition operator requires a value",
         path: ["value"],
       });
     }
+
     if (
       ["in", "notIn"].includes(condition.operator) &&
       !Array.isArray(condition.value)
@@ -103,18 +108,29 @@ const DateFieldSchema = z.object({
   type: z.literal("date"),
 });
 
-const SelectFieldSchema = z.object({
-  ...FieldBase,
-  type: z.literal("select"),
-  options: z
-    .array(
-      z.object({
-        value: z.string().min(1),
-        label: LocalizedTextSchema,
-      }),
-    )
-    .min(1),
-});
+const SelectFieldSchema = z
+  .object({
+    ...FieldBase,
+    type: z.literal("select"),
+    options: z
+      .array(
+        z.object({
+          value: z.string().min(1),
+          label: LocalizedTextSchema,
+        }),
+      )
+      .min(1),
+  })
+  .superRefine((field, context) => {
+    const values = field.options.map((option) => option.value);
+    if (new Set(values).size !== values.length) {
+      context.addIssue({
+        code: "custom",
+        message: "Select option values must be unique",
+        path: ["options"],
+      });
+    }
+  });
 
 const CheckboxFieldSchema = z.object({
   ...FieldBase,

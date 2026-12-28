@@ -63,6 +63,15 @@
 
 ## P7 — Server-side data grids and pagination
 
+- [x] Add framework-agnostic `@momken/sdui-data-grid` schema and engine.
+- [x] Define localized columns and safe field identifiers with strict Zod validation.
+- [x] Define one-based server-side pagination and allow-listed page sizes.
+- [x] Add multi-column sorting with sortable-column enforcement.
+- [x] Add type-aware filtering with filterable-column and operator enforcement.
+- [x] Validate paged row responses and calculate page counts.
+- [x] Add page-independent row selection and visible-row bulk selection helpers.
+- [ ] Verify package and full workspace checks in GitHub Actions.
+
 ## P8 — LOV and reference fields
 
 ## P9 — Actions, workflows, and authorization contracts

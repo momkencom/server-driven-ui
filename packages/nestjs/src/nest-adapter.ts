@@ -7,6 +7,8 @@ type ClassDecoratorFactory = (path?: string) => ClassDecorator;
 type MethodDecoratorFactory = (path?: string) => MethodDecorator;
 type ParameterDecoratorFactory = (name?: string) => ParameterDecorator;
 
+type NestClass = new (...args: any[]) => any;
+
 export interface NestCommonAdapter {
   Controller: ClassDecoratorFactory;
   Get: MethodDecoratorFactory;
@@ -16,7 +18,7 @@ export interface NestCommonAdapter {
   Body: ParameterDecoratorFactory;
   Inject(token: unknown): ParameterDecorator;
   Module(metadata: {
-    controllers?: Function[];
+    controllers?: NestClass[];
     providers?: unknown[];
     exports?: unknown[];
   }): ClassDecorator;

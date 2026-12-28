@@ -21,9 +21,6 @@
     "@momken/sdui-actions": "workspace:*",
     "@momken/sdui-core": "workspace:*"
   },
-  "peerDependencies": {
-    "@nestjs/common": "^10.0.0 || ^11.0.0"
-  },
   "devDependencies": {
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"

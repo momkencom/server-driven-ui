@@ -1,121 +1,60 @@
 # Roadmap
 
 ## P0 — Repository foundation
-
-- [x] Create public GitHub repository.
-- [x] Establish pnpm workspace and Turborepo conventions.
-- [x] Establish strict TypeScript baseline and contribution rules.
-- [x] Document architecture and security invariants.
-- [x] Verify GitHub Actions CI: pnpm setup, frozen-lockfile install, formatting, typecheck, tests, and build pass (run #32).
+- [x] Public repository, pnpm workspace, Turborepo, strict TypeScript, architecture/security docs, and verified GitHub Actions CI.
 
 ## P1 — Core protocol
-
-- [x] Define the versioned UI document contract (protocol v1.0).
-- [x] Add Zod schemas and inferred TypeScript types.
-- [x] Validate recursive nodes and declarative action descriptors.
-- [x] Restrict props and action payloads to JSON-compatible values.
-- [x] Add tests for valid documents, defaults, unsupported versions, and executable values.
+- [x] Versioned protocol v1.0, Zod schemas, recursive nodes, declarative actions, and JSON-only payload validation.
 - [ ] Add protocol compatibility fixtures and explicit unknown-field policy.
 
 ## P2 — React runtime registry and renderer
+- [x] Immutable application-owned component registry, recursive React-compatible renderer, safe unknown-component fallback, and allow-listed action dispatcher with tests.
 
-- [x] Add an immutable application-owned component registry with safe identifier validation.
-- [x] Test explicit registration, inherited-property exclusion, reserved identifiers, and immutable metadata.
-- [x] Add the React-compatible runtime package and recursive renderer.
-- [x] Add safe unknown-component fallback that preserves nested children.
-- [x] Define allow-listed action dispatch contracts with target/type validation and app-owned handlers.
-- [x] Add renderer and dispatcher tests for recursive rendering, unknown components, reserved props, document context, allow-listed targets, and action types.
-
-## P3 — Design token package
-
-- [x] Add framework-agnostic `@momken/sdui-tokens` package.
-- [x] Define semantic color, typography, spacing, radius, shadow, motion, and z-index tokens.
-- [x] Add light/dark token scopes and compact/comfortable/spacious density tokens.
-- [x] Document RTL/LTR logical-property and multi-brand override contracts.
+## P3 — Design tokens
+- [x] Framework-agnostic semantic CSS tokens, light/dark scopes, density scales, RTL/LTR logical-property guidance.
 - [ ] Add automated CSS validation and visual token previews.
 
 ## P4 — Theme engine
+- [x] Theme resolution, tenant > brand > app precedence, density/direction attributes, and injected versioned persistence.
 
-- [x] Resolve light/dark/system preferences with deterministic SSR fallback.
-- [x] Add scoped multi-brand and tenant theme configuration with tenant > brand > app precedence.
-- [x] Add runtime density and direction configuration through fixed root attributes.
-- [x] Define versioned safe persistence and SSR hydration behavior through injected adapters.
-
-## P5 — Accessible primitives and component catalog
-
-- [x] Add `@momken/sdui-primitives` with an application-provided React adapter and Radix primitive bindings.
-- [x] Add semantic Button and TextField controls with safe defaults and token-based variants.
-- [x] Add Radix Label, Checkbox, Switch, Dialog, Select, DropdownMenu, and Tabs component parts.
-- [x] Add semantic token styling with CSS logical properties, focus-visible states, and RTL inheritance.
-- [x] Add contract tests for semantic controls, controlled state, Radix binding completeness, and composition.
+## P5 — Accessible primitives
+- [x] React-adapter-based semantic controls and Radix component parts with token styling and contract tests.
 - [ ] Add browser-level keyboard, screen-reader, contrast, and responsive verification before claiming WCAG conformance.
 
-## P6 — Dynamic forms and validation
+## P6 — Dynamic forms
+- [x] Framework-agnostic form schema/validation, Arabic/English labels, conditional visibility, normalized values, and trusted host action submission.
+- [x] CI verification: 53 workspace tests, typecheck, formatting, and builds.
 
-- [x] Add framework-agnostic `@momken/sdui-forms` package with versioned Zod form schema.
-- [x] Support localized Arabic/English labels and descriptions.
-- [x] Support Text, Number, Date, Select, and Checkbox field contracts.
-- [x] Add declarative conditional visibility with allow-listed comparison operators.
-- [x] Add locale-aware validation, normalized values, defaults, and hidden-field exclusion.
-- [x] Route valid submissions through the host application's trusted action dispatcher.
-- [x] Add schema and engine tests plus package integration documentation.
-- [x] Verify frozen-lockfile install, Prettier, typecheck, tests (53 total), and build in CI run `52393463170`.
-
-## P7 — Server-side data grids and pagination
-
-- [x] Add framework-agnostic `@momken/sdui-data-grid` schema and engine.
-- [x] Define localized columns and safe field identifiers with strict Zod validation.
-- [x] Define one-based server-side pagination and allow-listed page sizes.
-- [x] Add multi-column sorting with sortable-column enforcement.
-- [x] Add type-aware filtering with filterable-column and operator enforcement.
-- [x] Validate paged row responses and calculate page counts.
-- [x] Add page-independent row selection and visible-row bulk selection helpers.
-- [x] Verify frozen-lockfile install, Prettier, typecheck, tests (69 total), and build in CI run `52394807822`.
+## P7 — Data grids
+- [x] Server-side pagination, sorting, filtering, row validation, stable row keys, and selection helpers.
+- [x] CI verification: 69 workspace tests, typecheck, formatting, and builds.
 
 ## P8 — LOV and reference fields
+- [x] Static/remote source contracts, localized options, cascading dependencies, bounded cursor pages, tenant-scoped cache contracts, and stale-request guards.
+- [x] CI verification: 82 workspace tests, typecheck, formatting, and builds.
 
-- [x] Add framework-agnostic `@momken/sdui-lov` schema and engine package.
-- [x] Define static and remote source contracts with safe source identifiers (no arbitrary URLs or executable loaders).
-- [x] Add localized options, single/multiple selection, and selection cardinality validation.
-- [x] Add locale-aware static search and declarative cascading dependencies.
-- [x] Add bounded cursor-page validation, tenant-scoped cache keys, injected cache adapters, and stale-request guards.
-- [x] Document form/grid value interoperability and server-owned authorization boundaries.
-- [x] Verify frozen-lockfile install, Prettier, typecheck, tests (82 total, including 13 LOV tests), and build in CI run `52398062748`.
-
-## P9 — Actions, workflows, and authorization contracts
-
-- [x] Add framework-agnostic `@momken/sdui-actions` contracts and pure helpers.
-- [x] Define typed action inputs, permission identifiers, audit and idempotency policies.
-- [x] Validate action requests against action definitions and enforce declared idempotency-key policy.
-- [x] Define action result states and stable failure codes.
-- [x] Define declarative workflow DAGs with unique steps, dependency validation, and approval permission gates.
-- [x] Add workflow readiness helper without treating client state as persisted workflow truth.
-- [x] Add short-lived authorization snapshot schema and fail-closed UI affordance helper.
-- [x] Document server-owned authentication, authorization, tenant/record checks, audit, and idempotency enforcement.
-- [x] Verify frozen-lockfile install, Prettier, typecheck, tests (93 total, including 11 Actions tests), and build in CI run `52400768576`.
+## P9 — Actions, workflows, and authorization
+- [x] Typed action contracts, idempotency policies, workflow DAGs, approval gates, and fail-closed authorization affordances.
+- [x] CI verification: 93 workspace tests, typecheck, formatting, and builds.
 
 ## P10 — Layouts, dashboards, and master-detail
-
-- [x] Add framework-agnostic `@momken/sdui-layout` schemas and pure layout helpers.
-- [x] Define nested region, stack, responsive grid, tab, widget, and master-detail contracts.
-- [x] Validate stable node/widget IDs, active tabs, grid spans, breakpoint order, and widget registry references.
-- [x] Add safe widget reordering with complete-permutation validation.
-- [x] Add versioned tenant/user/layout-scoped preferences with injected persistence adapters.
-- [x] Document RTL/LTR logical layout integration, host theme integration, and server-owned authorization boundaries.
-- [x] Verify frozen-lockfile install, Prettier, typecheck, tests (106 total, including 13 Layout tests), and build in GitHub Actions.
+- [x] Validated regions, stacks, grids, tabs, widgets, master-detail contracts, and scoped preferences.
+- [x] CI verification: 106 workspace tests, typecheck, formatting, and builds.
 
 ## P11 — NestJS adapter
-
-- [x] Add optional `@momken/sdui-nestjs` workspace package without introducing a NestJS runtime dependency into Core.
-- [x] Add a NestJS controller factory and ready-to-import module factory with host-provided decorators and guards.
-- [x] Add validated UI document and action endpoints using the shared Core and Actions contracts.
-- [x] Require host-owned document and action authorization callbacks; fail closed at the service API boundary.
-- [x] Add action input validation, idempotency contract validation, trusted handler registration, and successful-action audit hooks.
-- [x] Add unit tests for document validation, authorization ordering, action execution, and NestJS route/module registration.
-- [x] Verify frozen-lockfile install, format check, typecheck, all tests (118 total; 12 NestJS adapter tests), and package builds in GitHub Actions run `52410064294`.
+- [x] Optional NestJS controller/module factories, validated document/action endpoints, host-owned context and authorization, idempotency validation, and audit hooks.
+- [x] CI run 52410064294: 118 tests, typecheck, formatting, and all package builds.
 - [ ] Add a real NestJS application integration test against supported NestJS versions.
 
 ## P12 — Storybook, playground, and documentation
+- [x] Define the playground workflow, security requirements, and acceptance criteria.
+- [x] Add protocol v1.0 JSON examples for an Arabic RTL employee form, English LTR data grid, and Arabic RTL dashboard.
+- [ ] Add a runnable browser-based JSON editor with live schema validation.
+- [ ] Add safe preview backed by a trusted application component registry.
+- [ ] Add Arabic RTL and English LTR preview controls.
+- [ ] Add browser tests for editing, invalid JSON, schema errors, and preview isolation.
+- [ ] Add Storybook with component catalog stories and accessibility interaction examples.
+- [ ] Verify frozen-lockfile install, formatting, typecheck, tests, and builds after the app additions.
 
 ## P13 — Security, accessibility, and performance hardening
 
@@ -123,4 +62,4 @@
 
 ## P15 — Versioning and stable release
 
-A phase is complete only when its acceptance criteria, tests, documentation, and CI checks are verified. Items marked as partial or blocked must not be represented as complete.
+A phase is complete only when its acceptance criteria, tests, documentation, and CI checks are verified. Partial or blocked items must not be represented as complete.

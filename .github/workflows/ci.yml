@@ -27,8 +27,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Temporary Prettier output for theme sources
-        run: pnpm exec prettier packages/theme/src/theme-engine.test.ts packages/theme/src/theme-engine.ts
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

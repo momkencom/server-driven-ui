@@ -164,22 +164,22 @@ describe("LOV engine", () => {
   it(
     "creates stable cache keys independent of dependency insertion order",
     () => {
-    const common = {
-      tenantId: "tenant-a",
-      sourceId: "branches",
-      locale: "ar" as const,
-    };
-    expect(
-      createLovCacheKey({
-        ...common,
-        dependencies: { city: "sanaa", country: "ye" },
-      }),
-    ).toBe(
-      createLovCacheKey({
-        ...common,
-        dependencies: { country: "ye", city: "sanaa" },
-      }),
-    );
+      const common = {
+        tenantId: "tenant-a",
+        sourceId: "branches",
+        locale: "ar" as const,
+      };
+      expect(
+        createLovCacheKey({
+          ...common,
+          dependencies: { city: "sanaa", country: "ye" },
+        }),
+      ).toBe(
+        createLovCacheKey({
+          ...common,
+          dependencies: { country: "ye", city: "sanaa" },
+        }),
+      );
     },
   );
 

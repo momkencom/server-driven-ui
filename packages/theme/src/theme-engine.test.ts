@@ -65,9 +65,9 @@ describe("resolveTheme", () => {
     expect(() => resolveTheme({ brand: { id: "__proto__" } })).toThrow(
       TypeError,
     );
-    expect(() =>
-      resolveTheme({ tenant: { id: "unsafe scope" } }),
-    ).toThrow(TypeError);
+    expect(() => resolveTheme({ tenant: { id: "unsafe scope" } })).toThrow(
+      TypeError,
+    );
   });
 });
 

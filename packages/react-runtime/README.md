@@ -27,7 +27,11 @@ installed by your application.
 const registry = createComponentRegistry({ Page, Heading, Button });
 const renderDocument = createReactRenderer(reactAdapter, registry, {
   renderUnknownComponent: ({ componentId, children }) =>
-    React.createElement("div", { role: "status", "data-component": componentId }, ...children),
+    React.createElement(
+      "div",
+      { role: "status", "data-component": componentId },
+      ...children,
+    ),
 });
 
 const document = parseUiDocument(serverResponse);

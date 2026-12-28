@@ -25,10 +25,12 @@ describe("createComponentRegistry", () => {
   });
 
   it("rejects blank or untrimmed component identifiers", () => {
-    expect(() => createComponentRegistry({ "": () => null })).toThrow(TypeError);
-    expect(() =>
-      createComponentRegistry({ " Page ": () => null }),
-    ).toThrow(TypeError);
+    expect(() => createComponentRegistry({ "": () => null })).toThrow(
+      TypeError,
+    );
+    expect(() => createComponentRegistry({ " Page ": () => null })).toThrow(
+      TypeError,
+    );
   });
 
   it("rejects prototype-related component identifiers", () => {

@@ -15,9 +15,7 @@ export interface LovSelectionResult {
 }
 
 type LovSelectionField = Pick<LovField, "selection"> &
-  Partial<
-    Pick<LovField, "required" | "minSelections" | "maxSelections">
-  > & {
+  Partial<Pick<LovField, "required" | "minSelections" | "maxSelections">> & {
     options?: LovOption[];
   };
 
@@ -30,8 +28,7 @@ export function filterStaticOptions(
   if (!normalized) return options;
   return options.filter((option) => {
     const label = option.label[locale].toLocaleLowerCase(locale);
-    const description =
-      option.description?.[locale].toLocaleLowerCase(locale);
+    const description = option.description?.[locale].toLocaleLowerCase(locale);
     return (
       label.includes(normalized) || (description?.includes(normalized) ?? false)
     );
@@ -67,7 +64,8 @@ export function validateLovSelection(
   }
   if (
     values.length < (field.minSelections ?? 0) ||
-    (field.maxSelections !== undefined && values.length > field.maxSelections) ||
+    (field.maxSelections !== undefined &&
+      values.length > field.maxSelections) ||
     (field.selection === "single" && values.length > 1)
   ) {
     return { valid: false, values, reason: "cardinality" };

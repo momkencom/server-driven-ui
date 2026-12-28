@@ -8,7 +8,6 @@ import {
 import { parseUiDocument, type UiDocument } from "@momken/sdui-core";
 
 export interface SduiRequestContext {
-  readonly request: unknown;
   readonly principal?: unknown;
   readonly tenantId?: string;
   readonly [key: string]: unknown;

@@ -121,10 +121,12 @@ const SelectFieldSchema = z
     type: z.literal("select"),
     options: z
       .array(
-        z.object({
-          value: z.string().min(1),
-          label: LocalizedTextSchema,
-        }),
+        z
+          .object({
+            value: z.string().min(1),
+            label: LocalizedTextSchema,
+          })
+          .strict(),
       )
       .min(1),
   })

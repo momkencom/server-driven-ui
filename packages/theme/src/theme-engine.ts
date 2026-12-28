@@ -47,17 +47,9 @@ export interface ThemePreferenceStore {
 
 const PREFERENCES = new Set<ThemePreference>(["light", "dark", "system"]);
 const MODES = new Set<ThemeMode>(["light", "dark"]);
-const DENSITIES = new Set<ThemeDensity>([
-  "compact",
-  "comfortable",
-  "spacious",
-]);
+const DENSITIES = new Set<ThemeDensity>(["compact", "comfortable", "spacious"]);
 const DIRECTIONS = new Set<ThemeDirection>(["ltr", "rtl"]);
-const RESERVED_SCOPE_IDS = new Set([
-  "__proto__",
-  "prototype",
-  "constructor",
-]);
+const RESERVED_SCOPE_IDS = new Set(["__proto__", "prototype", "constructor"]);
 
 function isThemePreference(value: unknown): value is ThemePreference {
   return typeof value === "string" && PREFERENCES.has(value as ThemePreference);
@@ -75,7 +67,10 @@ function isThemeDirection(value: unknown): value is ThemeDirection {
   return typeof value === "string" && DIRECTIONS.has(value as ThemeDirection);
 }
 
-function assertScopeId(scope: ThemeScopeConfiguration, kind: "brand" | "tenant") {
+function assertScopeId(
+  scope: ThemeScopeConfiguration,
+  kind: "brand" | "tenant",
+) {
   if (
     !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/.test(scope.id) ||
     RESERVED_SCOPE_IDS.has(scope.id)

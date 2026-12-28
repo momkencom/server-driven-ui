@@ -55,8 +55,17 @@ describe("createReactRenderer", () => {
 
   it("uses the safe fallback for unknown components and keeps rendering children", () => {
     const Page = Symbol("Page");
-    const fallback = vi.fn((context: { componentId: string; nodeId: string; children: readonly ElementNode[] }) =>
-      ReactAdapter.createElement("unknown", { componentId, nodeId }),
+    const fallback = vi.fn(
+      (context: {
+        componentId: string;
+        nodeId: string;
+        children: readonly ElementNode[];
+      }) =>
+        ReactAdapter.createElement("unknown", {
+          componentId: context.componentId,
+          nodeId: context.nodeId,
+        }),
+      ),
     );
     const render = createReactRenderer(
       ReactAdapter,
@@ -113,9 +122,11 @@ describe("createReactRenderer", () => {
   it("exposes document direction and locale through renderer context", () => {
     const Page = Symbol("Page");
     const onDocument = vi.fn();
-    const render = createReactRenderer(ReactAdapter, createComponentRegistry({ Page }), {
-      onDocument,
-    });
+    const render = createReactRenderer(
+      ReactAdapter,
+      createComponentRegistry({ Page }),
+      { onDocument },
+    );
 
     render(document({ id: "root", component: "Page" }));
 

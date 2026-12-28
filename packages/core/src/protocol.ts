@@ -1,36 +1,55 @@
 import { z } from "zod";
 
 /**
- * Protocol version is explicit so clients can negotiate compatibility.
- * The server payload is declarative data and must never contain executable code.
+ * JSON-only values keep protocol payloads declarative and serializable.
+ * Functions, symbols, bigint, and other executable/runtime values are rejected.
  */
+export type JsonValue =
+  | string
+  | number
+  | boolean
+  | null
+  | JsonValue[]
+  | { [key: string]: JsonValue };
+
+export const JsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
+  z.union([
+    z.string(),
+    z.number().finite(),
+    z.boolean(),
+    z.null(),
+    z.array(JsonValueSchema),
+    z.record(z.string(), JsonValueSchema),
+  ]),
+);
+
+export interface UiNode {
+  id: string;
+  component: string;
+  props?: Record<string, JsonValue>;
+  children?: UiNode[];
+  actions?: UiAction[];
+}
+
 export const UiActionSchema = z.object({
   id: z.string().min(1),
   type: z.enum(["submit", "navigate", "refresh", "invoke"]),
   label: z.string().optional(),
   target: z.string().optional(),
-  payload: z.record(z.string(), z.unknown()).optional(),
+  payload: z.record(z.string(), JsonValueSchema).optional(),
 });
 
 export type UiAction = z.infer<typeof UiActionSchema>;
 
-export const UiNodeSchema: z.ZodType<{
-  id: string;
-  component: string;
-  props?: Record<string, unknown>;
-  children?: UiNode[];
-  actions?: UiAction[];
-}> = z.lazy(() =>
+export const UiNodeSchema: z.ZodType<UiNode> = z.lazy(() =>
   z.object({
     id: z.string().min(1),
     component: z.string().min(1),
-    props: z.record(z.string(), z.unknown()).optional(),
+    props: z.record(z.string(), JsonValueSchema).optional(),
     children: z.array(UiNodeSchema).optional(),
     actions: z.array(UiActionSchema).optional(),
   }),
 );
-
-export type UiNode = z.infer<typeof UiNodeSchema>;
 
 export const UiDocumentSchema = z.object({
   protocolVersion: z.literal("1.0"),

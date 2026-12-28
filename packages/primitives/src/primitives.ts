@@ -112,7 +112,7 @@ export function createAccessiblePrimitives<TComponent, TElement>(
       "data-sdui-primitive": marker,
     };
     const classes = [extraClass, className].filter(Boolean).join(" ");
-    if (classes) safeProps.className = classes;
+    if (classes) safeProps["className"] = classes;
     return react.createElement(
       type as TComponent,
       safeProps,
@@ -126,6 +126,9 @@ export function createAccessiblePrimitives<TComponent, TElement>(
     className?: string,
   ): PrimitiveComponent<TElement> => {
     const component = radix[name];
+    if (component === undefined) {
+      throw new Error(`Missing required Radix primitive: ${name}`);
+    }
     return (props) => element(component, props, marker, className);
   };
 

@@ -3,6 +3,7 @@ import {
   getAuthorizationAffordance,
   getReadyWorkflowSteps,
   parseActionDefinition,
+  parseActionRequest,
   parseWorkflowDefinition,
   validateActionInput,
 } from "./index.js";
@@ -99,7 +100,7 @@ describe("action contracts", () => {
   it("requires an idempotency key when the action definition requires one", () => {
     const action = parseActionDefinition(definition);
     expect(() =>
-      action.requestSchema.parse({
+      parseActionRequest(action, {
         requestId: "req-1",
         actionId: action.id,
         input: {},

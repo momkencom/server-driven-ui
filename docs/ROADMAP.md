@@ -24,7 +24,7 @@
 - [x] Add the React-compatible runtime package and recursive renderer.
 - [x] Add safe unknown-component fallback that preserves nested children.
 - [x] Define allow-listed action dispatch contracts with target/type validation and app-owned handlers.
-- [x] Add renderer tests for recursive rendering, unknown components, reserved props, and document context.
+- [x] Add renderer and dispatcher tests for recursive rendering, unknown components, reserved props, document context, allow-listed targets, and action types.
 
 ## P3 — Design token package
 

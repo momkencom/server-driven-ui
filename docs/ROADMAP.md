@@ -2,11 +2,11 @@
 
 ## P0 — Repository foundation
 
-- [x] Create private GitHub repository.
+- [x] Create public GitHub repository.
 - [x] Establish pnpm workspace and Turborepo conventions.
 - [x] Establish strict TypeScript baseline and contribution rules.
 - [x] Document architecture and security invariants.
-- [ ] Verify GitHub Actions CI: current jobs fail before runner assignment (runner ID 0; no steps/logs available).
+- [ ] Verify GitHub Actions CI: pnpm setup and frozen-lockfile installation pass; latest formatting validation is pending.
 
 ## P1 — Core protocol
 
@@ -19,10 +19,12 @@
 
 ## P2 — React runtime registry and renderer
 
-- [ ] Explicit allow-listed component registry.
-- [ ] Safe renderer with unknown-component fallback.
-- [ ] Runtime state and action dispatch contracts.
-- [ ] Renderer tests for malformed and unknown component references.
+- [x] Add an immutable application-owned component registry with safe identifier validation.
+- [x] Test explicit registration, inherited-property exclusion, reserved identifiers, and immutable metadata.
+- [ ] Add the React runtime package and recursive renderer.
+- [ ] Add safe unknown-component fallback.
+- [ ] Define runtime state and allow-listed action dispatch contracts.
+- [ ] Add renderer tests for malformed and unknown component references.
 
 ## P3 — Design token package
 

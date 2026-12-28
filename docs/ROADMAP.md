@@ -52,6 +52,15 @@
 
 ## P6 — Dynamic forms and validation
 
+- [x] Add framework-agnostic `@momken/sdui-forms` package with versioned Zod form schema.
+- [x] Support localized Arabic/English labels and descriptions.
+- [x] Support Text, Number, Date, Select, and Checkbox field contracts.
+- [x] Add declarative conditional visibility with allow-listed comparison operators.
+- [x] Add locale-aware validation, normalized values, defaults, and hidden-field exclusion.
+- [x] Route valid submissions through the host application's trusted action dispatcher.
+- [x] Add schema and engine tests plus package integration documentation.
+- [ ] Verify package and full workspace checks in GitHub Actions before marking P6 complete.
+
 ## P7 — Server-side data grids and pagination
 
 ## P8 — LOV and reference fields

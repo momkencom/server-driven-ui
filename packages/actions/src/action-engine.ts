@@ -54,10 +54,16 @@ function validateField(
         return;
       }
       if (field.minLength !== undefined && value.length < field.minLength) {
-        addError(field.name, `Must contain at least ${field.minLength} characters.`);
+        addError(
+          field.name,
+          `Must contain at least ${field.minLength} characters.`,
+        );
       }
       if (field.maxLength !== undefined && value.length > field.maxLength) {
-        addError(field.name, `Must contain no more than ${field.maxLength} characters.`);
+        addError(
+          field.name,
+          `Must contain no more than ${field.maxLength} characters.`,
+        );
       }
       values[field.name] = value;
       return;

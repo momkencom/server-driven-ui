@@ -38,11 +38,8 @@ const messages = {
 } as const;
 
 function isEmpty(value: unknown): boolean {
-  return (
-    value === undefined ||
-    value === null ||
-    (typeof value === "string" && value.trim() === "")
-  );
+  if (value === undefined || value === null) return true;
+  return typeof value === "string" && value.trim() === "";
 }
 
 function conditionMatches(
@@ -57,26 +54,24 @@ function conditionMatches(
       return actual === expected;
     case "notEquals":
       return actual !== expected;
-    case "in":
-      return (
-        Array.isArray(expected) && expected.some((item) => item === actual)
-      );
-    case "notIn":
-      return (
-        Array.isArray(expected) && !expected.some((item) => item === actual)
-      );
+    case "in": {
+      const matches =
+        Array.isArray(expected) && expected.some((item) => item === actual);
+      return matches;
+    }
+    case "notIn": {
+      const matches =
+        Array.isArray(expected) && expected.some((item) => item === actual);
+      return !matches;
+    }
     case "isEmpty":
       return isEmpty(actual);
     case "isNotEmpty":
       return !isEmpty(actual);
     case "greaterThan":
-      return typeof actual === "number"
-        ? actual > Number(expected)
-        : Number(actual) > Number(expected);
+      return Number(actual) > Number(expected);
     case "lessThan":
-      return typeof actual === "number"
-        ? actual < Number(expected)
-        : Number(actual) < Number(expected);
+      return Number(actual) < Number(expected);
   }
 }
 
@@ -84,10 +79,10 @@ export function getVisibleFields(
   schema: FormSchema,
   values: FormValues,
 ): FormField[] {
-  return schema.fields.filter(
-    (field) =>
-      !field.visibleWhen || conditionMatches(field.visibleWhen, values),
-  );
+  return schema.fields.filter((field) => {
+    if (!field.visibleWhen) return true;
+    return conditionMatches(field.visibleWhen, values);
+  });
 }
 
 export function createInitialFormValues(schema: FormSchema): FormValues {
@@ -101,12 +96,10 @@ export function createInitialFormValues(schema: FormSchema): FormValues {
 }
 
 function isValidIsoDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00.000Z`);
-  return (
-    !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0, 10) === value
-  );
+  if (Number.isNaN(date.getTime())) return false;
+  return date.toISOString().slice(0, 10) === value;
 }
 
 export function validateForm(
@@ -127,18 +120,14 @@ export function validateForm(
     const value = input[field.name];
     const empty = isEmpty(value);
 
-    if (
-      field.required &&
-      (empty || (field.type === "checkbox" && value !== true))
-    ) {
-      const message =
-        field.type === "checkbox"
-          ? localized.invalidCheckbox
-          : localized.required;
-      addError(field.name, message);
+    if (field.required && empty) {
+      addError(field.name, localized.required);
       continue;
     }
-
+    if (field.required && field.type === "checkbox" && value !== true) {
+      addError(field.name, localized.invalidCheckbox);
+      continue;
+    }
     if (empty) continue;
 
     switch (field.type) {
@@ -157,12 +146,12 @@ export function validateForm(
         break;
       }
       case "number": {
-        const parsed = typeof value === "number" ? value : Number(value);
-        if (
-          (typeof value !== "number" && typeof value !== "string") ||
-          value === "" ||
-          !Number.isFinite(parsed)
-        ) {
+        if (typeof value !== "number" && typeof value !== "string") {
+          addError(field.name, localized.invalidNumber);
+          break;
+        }
+        const parsed = Number(value);
+        if (!Number.isFinite(parsed)) {
           addError(field.name, localized.invalidNumber);
           break;
         }
@@ -184,10 +173,14 @@ export function validateForm(
         break;
       }
       case "select": {
-        if (
-          typeof value !== "string" ||
-          !field.options.some((option) => option.value === value)
-        ) {
+        if (typeof value !== "string") {
+          addError(field.name, localized.invalidOption);
+          break;
+        }
+        const isAllowed = field.options.some(
+          (option) => option.value === value,
+        );
+        if (!isAllowed) {
           addError(field.name, localized.invalidOption);
           break;
         }
@@ -217,9 +210,21 @@ export type FormActionDispatcher<TResult = unknown> = (
   values: FormValues,
 ) => TResult | Promise<TResult>;
 
+export interface FormSubmitSuccess<TResult> {
+  submitted: true;
+  values: FormValues;
+  result: TResult;
+}
+
+export interface FormSubmitFailure {
+  submitted: false;
+  values: FormValues;
+  errors: Record<string, string[]>;
+}
+
 export type FormSubmitResult<TResult> =
-  | { submitted: true; values: FormValues; result: TResult }
-  | { submitted: false; values: FormValues; errors: Record<string, string[]> };
+  | FormSubmitSuccess<TResult>
+  | FormSubmitFailure;
 
 export async function submitForm<TResult>(
   schema: FormSchema,

@@ -1,4 +1,5 @@
 import {
+  parseActionDefinition,
   parseActionRequest,
   validateActionInput,
   type ActionDefinition,
@@ -66,10 +67,10 @@ export class NestSduiService {
   private readonly actions: ReadonlyMap<string, SduiActionRegistration>;
 
   constructor(private readonly options: NestSduiServiceOptions) {
-    const entries = options.actions.map((registration) => [
-      registration.definition.id,
-      registration,
-    ] as const);
+    const entries = options.actions.map((registration) => {
+      const definition = parseActionDefinition(registration.definition);
+      return [definition.id, { ...registration, definition }] as const;
+    });
     if (new Set(entries.map(([id]) => id)).size !== entries.length) {
       throw new TypeError("Action identifiers must be unique.");
     }

@@ -173,7 +173,16 @@ export const GridResponseSchema = z
     page: z.number().int().min(1).max(1_000_000),
     pageSize: z.number().int().min(1).max(200),
   })
-  .strict();
+  .strict()
+  .superRefine((response, context) => {
+    if (response.rows.length > response.pageSize) {
+      context.addIssue({
+        code: "custom",
+        path: ["rows"],
+        message: "A page cannot contain more rows than its page size.",
+      });
+    }
+  });
 
 export type GridSort = z.infer<typeof GridSortSchema>;
 export type GridFilter = z.infer<typeof GridFilterSchema>;

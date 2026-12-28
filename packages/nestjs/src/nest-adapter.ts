@@ -38,7 +38,7 @@ export function createNestSduiController(
   guards: readonly unknown[] = [],
 ) {
   class SduiController {
-    constructor(private readonly service: NestSduiService) {}
+    constructor(readonly service: NestSduiService) {}
 
     async getDocument(documentId: string, request: unknown) {
       try {

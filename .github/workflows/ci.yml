@@ -27,6 +27,10 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Temporary LOV formatter preview
+        run: |
+          pnpm exec prettier packages/lov/src/lov-engine.ts packages/lov/src/lov.test.ts --write
+          git diff -- packages/lov/src/lov-engine.ts packages/lov/src/lov.test.ts
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

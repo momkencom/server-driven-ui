@@ -23,7 +23,7 @@
 - [x] Test explicit registration, inherited-property exclusion, reserved identifiers, and immutable metadata.
 - [x] Add the React-compatible runtime package and recursive renderer.
 - [x] Add safe unknown-component fallback that preserves nested children.
-- [ ] Define runtime state and allow-listed action dispatch contracts.
+- [x] Define allow-listed action dispatch contracts with target/type validation and app-owned handlers.
 - [x] Add renderer tests for recursive rendering, unknown components, reserved props, and document context.
 
 ## P3 — Design token package

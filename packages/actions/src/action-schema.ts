@@ -135,7 +135,10 @@ export const ActionResultSchema = z
       "failed",
     ]),
     result: z.unknown().optional(),
-    errorCode: z.string().regex(/^[A-Z][A-Z0-9_]{1,63}$/).optional(),
+    errorCode: z
+      .string()
+      .regex(/^[A-Z][A-Z0-9_]{1,63}$/)
+      .optional(),
   })
   .strict()
   .superRefine((result, context) => {
@@ -166,7 +169,10 @@ export const WorkflowStepSchema = z
   .object({
     id: z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,63}$/),
     actionId: IdentifierSchema,
-    dependsOn: z.array(z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,63}$/)).max(50).default([]),
+    dependsOn: z
+      .array(z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,63}$/))
+      .max(50)
+      .default([]),
     approval: WorkflowApprovalSchema.optional(),
   })
   .strict()
@@ -277,9 +283,7 @@ export type ActionRequest = z.infer<typeof ActionRequestSchema>;
 export type ActionResult = z.infer<typeof ActionResultSchema>;
 export type WorkflowStep = z.infer<typeof WorkflowStepSchema>;
 export type WorkflowDefinition = z.infer<typeof WorkflowDefinitionSchema>;
-export type AuthorizationSnapshot = z.infer<
-  typeof AuthorizationSnapshotSchema
->;
+export type AuthorizationSnapshot = z.infer<typeof AuthorizationSnapshotSchema>;
 
 export function parseActionDefinition(input: unknown): ActionDefinition {
   return ActionDefinitionSchema.parse(input);

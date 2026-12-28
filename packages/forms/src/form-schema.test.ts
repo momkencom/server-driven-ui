@@ -71,20 +71,41 @@ describe("parseFormSchema", () => {
     expect(() =>
       parseFormSchema({
         ...validSchema,
-        fields: [{ id: "x", name: "x", type: "script", label: { en: "X", ar: "س" } }],
+        fields: [
+          {
+            id: "x",
+            name: "x",
+            type: "script",
+            label: { en: "X", ar: "س" },
+          },
+        ],
       }),
     ).toThrow();
 
     expect(() =>
       parseFormSchema({
         ...validSchema,
-        fields: [{ id: "x", name: "x", type: "number", label: { en: "X", ar: "س" }, min: 10, max: 1 }],
+        fields: [
+          {
+            id: "x",
+            name: "x",
+            type: "number",
+            label: { en: "X", ar: "س" },
+            min: 10,
+            max: 1,
+          },
+        ],
       }),
     ).toThrow();
   });
 
   it("requires a submit action descriptor", () => {
-    expect(() => parseFormSchema({ ...validSchema, submitAction: { id: "save", type: "invoke" } })).toThrow();
+    expect(() =>
+      parseFormSchema({
+        ...validSchema,
+        submitAction: { id: "save", type: "invoke" },
+      }),
+    ).toThrow();
   });
 
   it("rejects duplicate field names and unsafe executable properties", () => {
@@ -92,15 +113,33 @@ describe("parseFormSchema", () => {
       parseFormSchema({
         ...validSchema,
         fields: [
-          { id: "one", name: "same", type: "text", label: { en: "One", ar: "واحد" } },
-          { id: "two", name: "same", type: "text", label: { en: "Two", ar: "اثنان" } },
+          {
+            id: "one",
+            name: "same",
+            type: "text",
+            label: { en: "One", ar: "واحد" },
+          },
+          {
+            id: "two",
+            name: "same",
+            type: "text",
+            label: { en: "Two", ar: "اثنان" },
+          },
         ],
       }),
     ).toThrow();
     expect(() =>
       parseFormSchema({
         ...validSchema,
-        fields: [{ id: "x", name: "x", type: "text", label: { en: "X", ar: "س" }, onChange: () => undefined }],
+        fields: [
+          {
+            id: "x",
+            name: "x",
+            type: "text",
+            label: { en: "X", ar: "س" },
+            onChange: () => undefined,
+          },
+        ],
       }),
     ).toThrow();
   });

@@ -89,7 +89,9 @@ export function createNestSduiController(
 
   if (guards.length > 0) {
     if (!common.UseGuards) {
-      throw new TypeError("The supplied NestJS adapter does not support guards.");
+      throw new TypeError(
+        "The supplied NestJS adapter does not support guards.",
+      );
     }
     common.UseGuards(...guards)(SduiController);
   }

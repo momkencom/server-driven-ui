@@ -14,10 +14,7 @@ Pass the decorators exported by `@nestjs/common`. Authentication and tenant guar
 
 ```ts
 import * as nest from "@nestjs/common";
-import {
-  createNestSduiModule,
-  NestSduiService,
-} from "@momken/sdui-nestjs";
+import { createNestSduiModule, NestSduiService } from "@momken/sdui-nestjs";
 
 const service = new NestSduiService({
   documents: {
@@ -70,10 +67,10 @@ The example is illustrative: replace the repository, user, authorization, audit,
 
 ## Built-in endpoints
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/sdui/documents/:documentId` | Authorize and return a validated protocol v1.0 document. |
-| POST | `/sdui/actions/:actionId` | Validate a registered action request, authorize it, execute the trusted handler, and audit successful completion. |
+| Method | Path                          | Purpose                                                                                                           |
+| ------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| GET    | `/sdui/documents/:documentId` | Authorize and return a validated protocol v1.0 document.                                                          |
+| POST   | `/sdui/actions/:actionId`     | Validate a registered action request, authorize it, execute the trusted handler, and audit successful completion. |
 
 Use `createNestSduiController(common, guards)` directly when the application wants to register the controller in its own module. The service can also be used without the generated controller.
 

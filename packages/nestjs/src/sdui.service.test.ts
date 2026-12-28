@@ -73,9 +73,7 @@ describe("NestSduiService.getDocument", () => {
         get: async () => ({ ...document, protocolVersion: "99.0" }),
       },
     });
-    await expect(
-      service.getDocument("employee-list", {}),
-    ).rejects.toThrow();
+    await expect(service.getDocument("employee-list", {})).rejects.toThrow();
   });
 
   it("does not load a document when authorization fails", async () => {
@@ -86,9 +84,9 @@ describe("NestSduiService.getDocument", () => {
         throw new Error("forbidden");
       },
     });
-    await expect(
-      service.getDocument("employee-list", {}),
-    ).rejects.toThrow("forbidden");
+    await expect(service.getDocument("employee-list", {})).rejects.toThrow(
+      "forbidden",
+    );
     expect(getDocument).not.toHaveBeenCalled();
   });
 });

@@ -14,7 +14,10 @@ export interface SduiRequestContext {
 }
 
 export interface SduiDocumentProvider {
-  get(documentId: string, context: SduiRequestContext): unknown | Promise<unknown>;
+  get(
+    documentId: string,
+    context: SduiRequestContext,
+  ): unknown | Promise<unknown>;
 }
 
 export interface SduiActionRegistration {
@@ -35,7 +38,9 @@ export interface SduiAuditEvent {
 export interface NestSduiServiceOptions {
   documents: SduiDocumentProvider;
   actions: readonly SduiActionRegistration[];
-  createContext(request: unknown): SduiRequestContext | Promise<SduiRequestContext>;
+  createContext(
+    request: unknown,
+  ): SduiRequestContext | Promise<SduiRequestContext>;
   authorizeDocument(
     context: SduiRequestContext,
     documentId: string,
@@ -45,7 +50,10 @@ export interface NestSduiServiceOptions {
     definition: ActionDefinition,
     request: ActionRequest,
   ): void | Promise<void>;
-  audit?(event: SduiAuditEvent, context: SduiRequestContext): void | Promise<void>;
+  audit?(
+    event: SduiAuditEvent,
+    context: SduiRequestContext,
+  ): void | Promise<void>;
 }
 
 export class SduiAdapterError extends Error {
@@ -98,10 +106,7 @@ export class NestSduiService {
     const context = await this.options.createContext(requestContext);
     let request: ActionRequest;
     try {
-      request = parseActionRequest(
-        this.getActionDefinition(actionId),
-        input,
-      );
+      request = parseActionRequest(this.getActionDefinition(actionId), input);
     } catch (error) {
       if (error instanceof SduiAdapterError) throw error;
       throw new SduiAdapterError("Action request is invalid.", 400);

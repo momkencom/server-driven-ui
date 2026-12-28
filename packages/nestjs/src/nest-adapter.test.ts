@@ -17,21 +17,15 @@ function createCommon() {
     Controller: vi.fn(() => (target: Function) => {
       Object.defineProperty(target, "controllerPath", { value: "sdui" });
     }),
-    Get: vi.fn(
-      (path: string) => (target: object, key: string | symbol) => {
-        routes.push({ method: String(key), path: `GET ${path}` });
-      },
-    ),
-    Post: vi.fn(
-      (path: string) => (target: object, key: string | symbol) => {
-        routes.push({ method: String(key), path: `POST ${path}` });
-      },
-    ),
-    Req: vi.fn(
-      () => (_target: object, key: string | symbol, index: number) => {
-        parameters.push({ method: String(key), kind: "request", index });
-      },
-    ),
+    Get: vi.fn((path: string) => (target: object, key: string | symbol) => {
+      routes.push({ method: String(key), path: `GET ${path}` });
+    }),
+    Post: vi.fn((path: string) => (target: object, key: string | symbol) => {
+      routes.push({ method: String(key), path: `POST ${path}` });
+    }),
+    Req: vi.fn(() => (_target: object, key: string | symbol, index: number) => {
+      parameters.push({ method: String(key), kind: "request", index });
+    }),
     Param: vi.fn(
       (name: string) =>
         (_target: object, key: string | symbol, index: number) => {
@@ -48,11 +42,9 @@ function createCommon() {
       },
     ),
     Inject: vi.fn(() => () => undefined),
-    Module: vi.fn(
-      (metadata: unknown) => (target: Function) => {
-        modules.push({ target, metadata });
-      },
-    ),
+    Module: vi.fn((metadata: unknown) => (target: Function) => {
+      modules.push({ target, metadata });
+    }),
     UseGuards: vi.fn(() => () => undefined),
   };
   return { common, routes, parameters, modules };

@@ -120,11 +120,14 @@ describe("createThemePreferenceStore", () => {
     const values = new Map<string, string>([
       ["theme", '{"version":2,"preference":"dark"}'],
     ]);
-    const store = createThemePreferenceStore({
-      getItem: (key) => values.get(key) ?? null,
-      setItem: (key, value) => values.set(key, value),
-      removeItem: (key) => values.delete(key),
-    }, "theme");
+    const store = createThemePreferenceStore(
+      {
+        getItem: (key) => values.get(key) ?? null,
+        setItem: (key, value) => values.set(key, value),
+        removeItem: (key) => values.delete(key),
+      },
+      "theme",
+    );
 
     expect(store.load()).toBeNull();
     values.set("theme", "not-json");

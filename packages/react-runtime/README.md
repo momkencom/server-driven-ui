@@ -21,11 +21,16 @@ allow-listed dispatcher.
 
 Validate untrusted data with `parseUiDocument` from `@momken/sdui-core`.
 Create a `ReactElementFactory` adapter using the React version already
-installed by your application.
+installed by your application. Register action handlers in application code;
+the server can select only an explicitly allowed target and action type.
 
 ```tsx
 const registry = createComponentRegistry({ Page, Heading, Button });
+const dispatch = createActionDispatcher({
+  "student.save": { submit: saveStudent },
+});
 const renderDocument = createReactRenderer(reactAdapter, registry, {
+  onAction: dispatch,
   renderUnknownComponent: ({ componentId, children }) =>
     React.createElement(
       "div",

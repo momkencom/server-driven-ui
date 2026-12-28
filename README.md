@@ -14,13 +14,13 @@ A reusable, framework-agnostic protocol and runtime for secure, accessible, serv
 - TypeScript with strict compiler settings.
 - React as the first runtime adapter (not a Core dependency).
 - Zod for runtime protocol validation.
-- Tailwind CSS 4 and accessible Radix primitives for the design-system implementation.
+- Framework-agnostic CSS design tokens; Tailwind CSS 4 and accessible Radix primitives for React components.
 - Vitest for unit tests; Storybook and Playwright are planned for component documentation and browser-level verification.
 - pnpm workspaces and Turborepo for the monorepo.
 
 ## Repository status
 
-The repository is in its foundation phase. See [Architecture](docs/architecture/README.md) and [Roadmap](docs/ROADMAP.md).
+The repository is in its foundation phase. The first protocol contract and initial design-token package are under development. See [Architecture](docs/architecture/README.md), [Design Tokens](docs/design-system/design-tokens.md), and [Roadmap](docs/ROADMAP.md).
 
 ## Development
 

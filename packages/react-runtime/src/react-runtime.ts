@@ -100,7 +100,10 @@ export function createReactRenderer<TComponent, TElement>(
       return react.createElement(react.Fragment, { key: node.id }, ...children);
     }
 
-    const props = { ...sanitizeProps(node.props), key: node.id };
+    const props: Record<string, unknown> = {
+      ...sanitizeProps(node.props),
+      key: node.id,
+    };
     const actions = node.actions ?? [];
 
     if (actions.length > 0) {

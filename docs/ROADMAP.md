@@ -84,6 +84,16 @@
 
 ## P9 — Actions, workflows, and authorization contracts
 
+- [x] Add framework-agnostic `@momken/sdui-actions` contracts and pure helpers.
+- [x] Define typed action inputs, permission identifiers, audit and idempotency policies.
+- [x] Validate action requests against action definitions and enforce declared idempotency-key policy.
+- [x] Define action result states and stable failure codes.
+- [x] Define declarative workflow DAGs with unique steps, dependency validation, and approval permission gates.
+- [x] Add workflow readiness helper without treating client state as persisted workflow truth.
+- [x] Add short-lived authorization snapshot schema and fail-closed UI affordance helper.
+- [x] Document server-owned authentication, authorization, tenant/record checks, audit, and idempotency enforcement.
+- [ ] Verify frozen-lockfile install, Prettier, typecheck, tests, and build in GitHub Actions.
+
 ## P10 — Layouts, dashboards, and master-detail
 
 ## P11 — NestJS adapter

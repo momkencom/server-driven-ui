@@ -59,7 +59,7 @@
 - [x] Add locale-aware validation, normalized values, defaults, and hidden-field exclusion.
 - [x] Route valid submissions through the host application's trusted action dispatcher.
 - [x] Add schema and engine tests plus package integration documentation.
-- [ ] Verify package and full workspace checks in GitHub Actions before marking P6 complete.
+- [x] Verify frozen-lockfile install, Prettier, typecheck, tests (53 total), and build in CI run `52393463170`.
 
 ## P7 — Server-side data grids and pagination
 

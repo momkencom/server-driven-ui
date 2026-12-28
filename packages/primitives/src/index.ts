@@ -1,6 +1,4 @@
-export {
-  createAccessiblePrimitives,
-} from "./primitives.js";
+export { createAccessiblePrimitives } from "./primitives.js";
 
 export type {
   AccessiblePrimitiveProps,

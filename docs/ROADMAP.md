@@ -21,10 +21,10 @@
 
 - [x] Add an immutable application-owned component registry with safe identifier validation.
 - [x] Test explicit registration, inherited-property exclusion, reserved identifiers, and immutable metadata.
-- [ ] Add the React runtime package and recursive renderer.
-- [ ] Add safe unknown-component fallback.
+- [x] Add the React-compatible runtime package and recursive renderer.
+- [x] Add safe unknown-component fallback that preserves nested children.
 - [ ] Define runtime state and allow-listed action dispatch contracts.
-- [ ] Add renderer tests for malformed and unknown component references.
+- [x] Add renderer tests for recursive rendering, unknown components, reserved props, and document context.
 
 ## P3 — Design token package
 

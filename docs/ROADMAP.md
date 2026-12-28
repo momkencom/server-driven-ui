@@ -112,7 +112,7 @@
 - [x] Require host-owned document and action authorization callbacks; fail closed at the service API boundary.
 - [x] Add action input validation, idempotency contract validation, trusted handler registration, and successful-action audit hooks.
 - [x] Add unit tests for document validation, authorization ordering, action execution, and NestJS route/module registration.
-- [ ] Verify frozen-lockfile install, format check, typecheck, all tests, and package builds in GitHub Actions.
+- [x] Verify frozen-lockfile install, format check, typecheck, all tests (118 total; 12 NestJS adapter tests), and package builds in GitHub Actions run `52410064294`.
 - [ ] Add a real NestJS application integration test against supported NestJS versions.
 
 ## P12 — Storybook, playground, and documentation

@@ -72,9 +72,9 @@ describe("createInitialFormValues", () => {
 
 describe("getVisibleFields", () => {
   it("evaluates declarative conditions against current values", () => {
-    expect(getVisibleFields(schema, { age: 30 }).map((field) => field.name)).toContain(
-      "manager",
-    );
+    expect(
+      getVisibleFields(schema, { age: 30 }).map((field) => field.name),
+    ).toContain("manager");
     expect(
       getVisibleFields(schema, { age: 20 }).map((field) => field.name),
     ).not.toContain("manager");

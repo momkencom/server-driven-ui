@@ -12,6 +12,67 @@ const LocalizedTextSchema = z
   })
   .strict();
 
+export interface RegionNode {
+  type: "region";
+  id: string;
+  children: LayoutNode[];
+}
+
+export interface StackNode {
+  type: "stack";
+  id: string;
+  children: LayoutNode[];
+}
+
+export interface GridPlacement {
+  node: LayoutNode;
+  colSpan: number;
+  rowSpan: number;
+}
+
+export interface GridNode {
+  type: "grid";
+  id: string;
+  columns: number;
+  gap: number;
+  responsive?: { breakpoint: string; columns: number; gap?: number }[];
+  children: GridPlacement[];
+}
+
+export interface TabsNode {
+  type: "tabs";
+  id: string;
+  activeTabId: string;
+  tabs: { id: string; label: { en: string; ar: string }; content: LayoutNode }[];
+}
+
+export interface MasterDetailNode {
+  type: "master-detail";
+  id: string;
+  orientation: "inline" | "block";
+  masterBasis: number;
+  master: LayoutNode;
+  detail: LayoutNode;
+}
+
+export interface WidgetNode {
+  type: "widget";
+  id: string;
+  widgetId: string;
+  colSpan?: number;
+  rowSpan?: number;
+}
+
+export type LayoutNode =
+  | RegionNode
+  | StackNode
+  | GridNode
+  | TabsNode
+  | MasterDetailNode
+  | WidgetNode;
+
+let LayoutNodeSchema: z.ZodType<LayoutNode>;
+
 const RegionNodeSchema = z
   .object({
     type: z.literal("region"),
@@ -96,15 +157,7 @@ const WidgetNodeSchema = z
   })
   .strict();
 
-export type LayoutNode =
-  | z.infer<typeof RegionNodeSchema>
-  | z.infer<typeof StackNodeSchema>
-  | z.infer<typeof GridNodeSchema>
-  | z.infer<typeof TabsNodeSchema>
-  | z.infer<typeof MasterDetailNodeSchema>
-  | z.infer<typeof WidgetNodeSchema>;
-
-export const LayoutNodeSchema: z.ZodType<LayoutNode> = z.lazy(() =>
+LayoutNodeSchema = z.lazy(() =>
   z.discriminatedUnion("type", [
     RegionNodeSchema,
     StackNodeSchema,
@@ -114,6 +167,8 @@ export const LayoutNodeSchema: z.ZodType<LayoutNode> = z.lazy(() =>
     WidgetNodeSchema,
   ]),
 );
+
+export { LayoutNodeSchema };
 
 const LayoutDocumentBaseSchema = z
   .object({

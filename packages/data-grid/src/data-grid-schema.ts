@@ -139,7 +139,8 @@ export const GridFilterSchema = z
   })
   .strict()
   .superRefine((filter, context) => {
-    const noValue = filter.operator === "isEmpty" || filter.operator === "isNotEmpty";
+    const noValue =
+      filter.operator === "isEmpty" || filter.operator === "isNotEmpty";
     if (!noValue && filter.value === undefined) {
       context.addIssue({
         code: "custom",

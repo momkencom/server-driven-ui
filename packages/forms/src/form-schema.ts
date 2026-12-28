@@ -93,6 +93,7 @@ const NumberFieldSchema = z
     min: z.number().finite().optional(),
     max: z.number().finite().optional(),
   })
+  .strict()
   .superRefine((field, context) => {
     if (
       field.min !== undefined &&

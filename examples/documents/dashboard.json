@@ -1,0 +1,32 @@
+{
+  "protocolVersion": "1.0",
+  "id": "operations.dashboard",
+  "locale": "ar",
+  "direction": "rtl",
+  "theme": { "mode": "dark", "density": "comfortable", "brand": "momken" },
+  "root": {
+    "id": "operations-dashboard",
+    "component": "Dashboard",
+    "props": { "title": "لوحة العمليات", "description": "ملخص مؤشرات الأداء" },
+    "children": [
+      {
+        "id": "dashboard-summary",
+        "component": "Grid",
+        "props": { "columns": 3, "gap": "comfortable" },
+        "children": [
+          { "id": "active-employees-card", "component": "MetricCard", "props": { "title": "الموظفون النشطون", "value": 128, "trend": "up" } },
+          { "id": "pending-requests-card", "component": "MetricCard", "props": { "title": "الطلبات المعلقة", "value": 14, "trend": "down" } },
+          { "id": "open-tasks-card", "component": "MetricCard", "props": { "title": "المهام المفتوحة", "value": 32, "trend": "neutral" } }
+        ]
+      },
+      {
+        "id": "dashboard-refresh",
+        "component": "Button",
+        "props": { "label": "تحديث المؤشرات", "variant": "secondary" },
+        "actions": [
+          { "id": "dashboard.refresh", "type": "refresh", "label": "تحديث المؤشرات", "target": "operations.dashboard" }
+        ]
+      }
+    ]
+  }
+}

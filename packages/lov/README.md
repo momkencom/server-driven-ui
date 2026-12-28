@@ -15,7 +15,11 @@ Framework-agnostic contracts and pure helpers for server-driven List of Values (
 ## Example
 
 ```ts
-import { parseLovField, getLovDependencyValues, validateLovSelection } from "@momken/sdui-lov";
+import {
+  parseLovField,
+  getLovDependencyValues,
+  validateLovSelection,
+} from "@momken/sdui-lov";
 
 const branchField = parseLovField({
   lovVersion: "1.0",

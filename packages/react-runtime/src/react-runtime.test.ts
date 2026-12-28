@@ -46,16 +46,16 @@ describe("createReactRenderer", () => {
     ) as ElementNode;
 
     expect(result.type).toBe(Page);
-    expect(result.props).toEqual({ title: "Profile" });
+    expect(result.props).toEqual({ title: "Profile", key: "page" });
     expect(result.children[0]).toMatchObject({
       type: Heading,
-      props: { text: "Student" },
+      props: { text: "Student", key: "heading" },
     });
   });
 
   it("uses the safe fallback for unknown components and keeps rendering children", () => {
     const Page = Symbol("Page");
-    const fallback = vi.fn(({ componentId, nodeId }) =>
+    const fallback = vi.fn((context: { componentId: string; nodeId: string; children: readonly ElementNode[] }) =>
       ReactAdapter.createElement("unknown", { componentId, nodeId }),
     );
     const render = createReactRenderer(
@@ -106,7 +106,7 @@ describe("createReactRenderer", () => {
       }),
     ) as ElementNode;
 
-    expect(result.props).toEqual({ label: "Save" });
+    expect(result.props).toEqual({ label: "Save", key: "button" });
     expect(result.children).toEqual([]);
   });
 

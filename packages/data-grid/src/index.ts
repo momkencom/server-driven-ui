@@ -23,6 +23,7 @@ export type {
 export {
   createInitialGridQuery,
   getGridPageCount,
+  getGridRowIds,
   normalizeGridQuery,
   selectVisibleRows,
   toggleRowSelection,

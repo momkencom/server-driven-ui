@@ -106,6 +106,15 @@
 
 ## P11 — NestJS adapter
 
+- [x] Add optional `@momken/sdui-nestjs` workspace package without introducing a NestJS runtime dependency into Core.
+- [x] Add a NestJS controller factory and ready-to-import module factory with host-provided decorators and guards.
+- [x] Add validated UI document and action endpoints using the shared Core and Actions contracts.
+- [x] Require host-owned document and action authorization callbacks; fail closed at the service API boundary.
+- [x] Add action input validation, idempotency contract validation, trusted handler registration, and successful-action audit hooks.
+- [x] Add unit tests for document validation, authorization ordering, action execution, and NestJS route/module registration.
+- [ ] Verify frozen-lockfile install, format check, typecheck, all tests, and package builds in GitHub Actions.
+- [ ] Add a real NestJS application integration test against supported NestJS versions.
+
 ## P12 — Storybook, playground, and documentation
 
 ## P13 — Security, accessibility, and performance hardening

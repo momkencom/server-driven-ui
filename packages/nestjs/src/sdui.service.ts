@@ -36,11 +36,11 @@ export interface NestSduiServiceOptions {
   documents: SduiDocumentProvider;
   actions: readonly SduiActionRegistration[];
   createContext(request: unknown): SduiRequestContext | Promise<SduiRequestContext>;
-  authorizeDocument?(
+  authorizeDocument(
     context: SduiRequestContext,
     documentId: string,
   ): void | Promise<void>;
-  authorizeAction?(
+  authorizeAction(
     context: SduiRequestContext,
     definition: ActionDefinition,
     request: ActionRequest,
@@ -78,7 +78,7 @@ export class NestSduiService {
 
   async getDocument(documentId: string, request: unknown): Promise<UiDocument> {
     const context = await this.options.createContext(request);
-    await this.options.authorizeDocument?.(context, documentId);
+    await this.options.authorizeDocument(context, documentId);
     const payload = await this.options.documents.get(documentId, context);
     if (payload === null || payload === undefined) {
       throw new SduiAdapterError("UI document was not found.", 404);
@@ -119,7 +119,7 @@ export class NestSduiService {
       throw new SduiAdapterError("Action input is invalid.", 400);
     }
 
-    await this.options.authorizeAction?.(
+    await this.options.authorizeAction(
       context,
       registration.definition,
       request,

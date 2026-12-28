@@ -85,7 +85,9 @@ export function createReactRenderer<TComponent, TElement>(
   options: ReactRendererOptions<TElement> = {},
 ): (document: UiDocument) => TElement {
   const renderNode = (node: UiNode, document: UiDocument): TElement => {
-    const children = (node.children ?? []).map((child) => renderNode(child, document));
+    const children = (node.children ?? []).map((child) =>
+      renderNode(child, document),
+    );
     const component = registry.resolve(node.component);
 
     if (component === undefined) {

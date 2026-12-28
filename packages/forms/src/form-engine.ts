@@ -131,10 +131,9 @@ export function validateForm(
       field.required &&
       (empty || (field.type === "checkbox" && value !== true))
     ) {
-      addError(
-        field.name,
-        field.type === "checkbox" ? localized.invalidCheckbox : localized.required,
-      );
+      const message =
+        field.type === "checkbox" ? localized.invalidCheckbox : localized.required;
+      addError(field.name, message);
       continue;
     }
 

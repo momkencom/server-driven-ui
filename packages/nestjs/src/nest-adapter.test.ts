@@ -41,6 +41,8 @@ const service = new NestSduiService({
   documents: { get: () => ({}) },
   actions: [],
   createContext: () => ({}),
+  authorizeDocument: () => undefined,
+  authorizeAction: () => undefined,
 });
 
 describe("createNestSduiController", () => {

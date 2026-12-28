@@ -35,7 +35,7 @@ export interface GridNode {
   id: string;
   columns: number;
   gap: number;
-  responsive?: { breakpoint: string; columns: number; gap?: number }[];
+  responsive?: { breakpoint: string; columns: number; gap?: number | undefined }[] | undefined;
   children: GridPlacement[];
 }
 
@@ -63,8 +63,8 @@ export interface WidgetNode {
   type: "widget";
   id: string;
   widgetId: string;
-  colSpan?: number;
-  rowSpan?: number;
+  colSpan?: number | undefined;
+  rowSpan?: number | undefined;
 }
 
 export type LayoutNode =

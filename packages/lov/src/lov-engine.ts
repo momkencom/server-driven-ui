@@ -14,6 +14,11 @@ export interface LovSelectionResult {
   reason?: "required" | "cardinality" | "unknown-option" | "duplicate";
 }
 
+type LovSelectionField = Pick<LovField, "selection"> &
+  Partial<Pick<LovField, "required" | "minSelections" | "maxSelections">> & {
+    options?: LovOption[];
+  };
+
 export function filterStaticOptions(
   options: LovOption[],
   query: string,
@@ -23,7 +28,8 @@ export function filterStaticOptions(
   if (!normalized) return options;
   return options.filter((option) => {
     const label = option.label[locale].toLocaleLowerCase(locale);
-    const description = option.description?.[locale].toLocaleLowerCase(locale);
+    const description =
+      option.description?.[locale].toLocaleLowerCase(locale);
     return (
       label.includes(normalized) || (description?.includes(normalized) ?? false)
     );
@@ -31,10 +37,7 @@ export function filterStaticOptions(
 }
 
 export function validateLovSelection(
-  field: Pick<LovField, "selection"> &
-    Partial<Pick<LovField, "required" | "minSelections" | "maxSelections">> & {
-      options?: LovOption[];
-    },
+  field: LovSelectionField,
   input: unknown,
 ): LovSelectionResult {
   let values: string[];
@@ -115,7 +118,9 @@ export interface LovCacheKeyInput {
 
 export function createLovCacheKey(input: LovCacheKeyInput): string {
   if (!input.tenantId || !input.sourceId) {
-    throw new Error("tenantId and sourceId are required for LOV cache isolation.");
+    throw new Error(
+      "tenantId and sourceId are required for LOV cache isolation.",
+    );
   }
   const dependencies = Object.fromEntries(
     Object.entries(input.dependencies ?? {}).sort(([left], [right]) =>

@@ -5,7 +5,7 @@ Optional NestJS adapter for serving validated server-driven UI documents and dis
 ## Compatibility
 
 - NestJS 10 and 11 are supported through the host application's `@nestjs/common` decorators.
-- This package does not import NestJS at runtime. The host supplies the decorators, so NestJS remains an optional peer dependency and the core protocol stays framework-agnostic.
+- This package does not import or declare a NestJS runtime dependency. The host passes its decorators, keeping NestJS optional and the core protocol framework-agnostic.
 - Node.js 22+, TypeScript 5.9+, and the repository's pnpm workspace are the supported development baseline.
 
 ## Register the module

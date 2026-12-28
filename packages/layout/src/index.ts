@@ -30,12 +30,18 @@ export interface GridPlacement {
   rowSpan: number;
 }
 
+export interface ResponsiveGridBreakpoint {
+  breakpoint: string;
+  columns: number;
+  gap?: number | undefined;
+}
+
 export interface GridNode {
   type: "grid";
   id: string;
   columns: number;
   gap: number;
-  responsive?: { breakpoint: string; columns: number; gap?: number | undefined }[] | undefined;
+  responsive?: ResponsiveGridBreakpoint[] | undefined;
   children: GridPlacement[];
 }
 

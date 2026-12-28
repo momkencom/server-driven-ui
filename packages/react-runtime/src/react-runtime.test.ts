@@ -175,5 +175,4 @@ describe("createReactRenderer", () => {
       "Unknown action ID",
     );
   });
-
 });

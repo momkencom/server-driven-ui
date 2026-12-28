@@ -27,10 +27,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Temporary formatter diagnostic
-        run: |
-          pnpm exec prettier packages/forms/src/form-engine.ts --write
-          git diff -- packages/forms/src/form-engine.ts
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

@@ -12,7 +12,7 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --ignore-path .prettierignore --check"
   },
   "devDependencies": {
     "prettier": "^3.5.3",

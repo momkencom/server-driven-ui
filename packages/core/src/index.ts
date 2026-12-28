@@ -1,4 +1,5 @@
 export {
+  JsonValueSchema,
   UiActionSchema,
   UiDocumentSchema,
   UiNodeSchema,
@@ -6,6 +7,7 @@ export {
 } from "./protocol.js";
 
 export type {
+  JsonValue,
   UiAction,
   UiDocument,
   UiNode,

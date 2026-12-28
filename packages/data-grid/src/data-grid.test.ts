@@ -23,6 +23,7 @@ const grid = parseDataGridSchema({
       { value: "it", label: { en: "IT", ar: "تقنية المعلومات" } },
       { value: "hr", label: { en: "HR", ar: "الموارد البشرية" } },
     ] },
+    { id: "internalCode", field: "internalCode", type: "text", label: { en: "Internal code", ar: "رمز داخلي" } },
   ],
 });
 
@@ -83,8 +84,8 @@ describe("normalizeGridQuery", () => {
       sort: [{ field: "department", direction: "asc" }],
     })).toThrow();
     expect(() => normalizeGridQuery(grid, {
-      filters: [{ field: "name", operator: "contains", value: "mo" }],
-    })).not.toThrow();
+      filters: [{ field: "internalCode", operator: "contains", value: "mo" }],
+    })).toThrow();
   });
 
   it("rejects operators incompatible with the column type", () => {

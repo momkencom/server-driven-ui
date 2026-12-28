@@ -131,21 +131,21 @@ describe("LOV engine", () => {
   it(
     "validates remote pages and rejects duplicate option values",
     () => {
-    expect(
-      validateLovPage({
-        items: [{ value: "a", label: localized }],
-        hasMore: false,
-      }).items,
-    ).toHaveLength(1);
-    expect(() =>
-      validateLovPage({
-        items: [
-          { value: "a", label: localized },
-          { value: "a", label: localized },
-        ],
-        hasMore: true,
-      }),
-    ).toThrow();
+      expect(
+        validateLovPage({
+          items: [{ value: "a", label: localized }],
+          hasMore: false,
+        }).items,
+      ).toHaveLength(1);
+      expect(() =>
+        validateLovPage({
+          items: [
+            { value: "a", label: localized },
+            { value: "a", label: localized },
+          ],
+          hasMore: true,
+        }),
+      ).toThrow();
     },
   );
 

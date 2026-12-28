@@ -162,8 +162,8 @@ describe("createAccessiblePrimitives", () => {
   });
 
   it("rejects missing Radix primitives at construction time", () => {
-    expect(() =>
-      createAccessiblePrimitives(ReactAdapter, {}),
-    ).toThrow("Missing required Radix primitive: Label.Root");
+    expect(() => createAccessiblePrimitives(ReactAdapter, {})).toThrow(
+      "Missing required Radix primitive: Label.Root",
+    );
   });
 });

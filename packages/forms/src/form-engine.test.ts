@@ -72,8 +72,12 @@ describe("createInitialFormValues", () => {
 
 describe("getVisibleFields", () => {
   it("evaluates declarative conditions against current values", () => {
-    expect(getVisibleFields(schema, { age: 30 }).map((field) => field.name)).toContain("manager");
-    expect(getVisibleFields(schema, { age: 20 }).map((field) => field.name)).not.toContain("manager");
+    expect(getVisibleFields(schema, { age: 30 }).map((field) => field.name)).toContain(
+      "manager",
+    );
+    expect(
+      getVisibleFields(schema, { age: 20 }).map((field) => field.name),
+    ).not.toContain("manager");
   });
 });
 
@@ -97,7 +101,11 @@ describe("validateForm", () => {
   });
 
   it("returns Arabic messages for required and range errors", () => {
-    const result = validateForm(schema, { name: "", age: "12", department: "unknown" }, "ar");
+    const result = validateForm(
+      schema,
+      { name: "", age: "12", department: "unknown" },
+      "ar",
+    );
     expect(result.valid).toBe(false);
     expect(result.errors.name?.[0]).toContain("مطلوب");
     expect(result.errors.age?.[0]).toContain("18");
@@ -107,7 +115,12 @@ describe("validateForm", () => {
   it("skips hidden fields and removes their values from the submission payload", () => {
     const result = validateForm(
       schema,
-      { name: "Mona", age: "20", department: "hr", manager: "stale manager" },
+      {
+        name: "Mona",
+        age: "20",
+        department: "hr",
+        manager: "stale manager",
+      },
       "en",
     );
     expect(result.valid).toBe(true);
@@ -119,12 +132,24 @@ describe("validateForm", () => {
       ...schema,
       fields: [
         ...schema.fields,
-        { id: "terms", name: "terms", type: "checkbox", label: { en: "Terms", ar: "الشروط" }, required: true },
+        {
+          id: "terms",
+          name: "terms",
+          type: "checkbox",
+          label: { en: "Terms", ar: "الشروط" },
+          required: true,
+        },
       ],
     });
     const result = validateForm(
       withRequiredCheckbox,
-      { name: "Mona", age: "many", department: "it", startDate: "2026-02-31", terms: false },
+      {
+        name: "Mona",
+        age: "many",
+        department: "it",
+        startDate: "2026-02-31",
+        terms: false,
+      },
       "en",
     );
     expect(result.valid).toBe(false);
@@ -153,7 +178,12 @@ describe("submitForm", () => {
 
   it("does not dispatch invalid values", async () => {
     const dispatch = vi.fn();
-    const result = await submitForm(schema, { name: "", age: 10 }, dispatch, "en");
+    const result = await submitForm(
+      schema,
+      { name: "", age: 10 },
+      dispatch,
+      "en",
+    );
     expect(result.submitted).toBe(false);
     expect(dispatch).not.toHaveBeenCalled();
   });

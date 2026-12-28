@@ -43,7 +43,11 @@ export interface TabsNode {
   type: "tabs";
   id: string;
   activeTabId: string;
-  tabs: { id: string; label: { en: string; ar: string }; content: LayoutNode }[];
+  tabs: {
+    id: string;
+    label: { en: string; ar: string };
+    content: LayoutNode;
+  }[];
 }
 
 export interface MasterDetailNode {
@@ -64,12 +68,7 @@ export interface WidgetNode {
 }
 
 export type LayoutNode =
-  | RegionNode
-  | StackNode
-  | GridNode
-  | TabsNode
-  | MasterDetailNode
-  | WidgetNode;
+  RegionNode | StackNode | GridNode | TabsNode | MasterDetailNode | WidgetNode;
 
 let LayoutNodeSchema: z.ZodType<LayoutNode>;
 

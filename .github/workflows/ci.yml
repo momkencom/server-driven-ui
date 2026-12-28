@@ -27,8 +27,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Temporary formatting preview
-        run: pnpm exec prettier packages/layout/src/index.ts
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

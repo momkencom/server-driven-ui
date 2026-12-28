@@ -13,7 +13,7 @@ const validDocument = {
       {
         id: "title",
         component: "Heading",
-        props: { text: "Student profile" },
+        props: { text: "Student profile", count: 3, visible: true },
       },
     ],
   },
@@ -35,7 +35,7 @@ describe("parseUiDocument", () => {
     ).toThrow();
   });
 
-  it("rejects nodes without a registered component identifier", () => {
+  it("rejects nodes without a component identifier", () => {
     expect(() =>
       parseUiDocument({
         ...validDocument,
@@ -44,7 +44,7 @@ describe("parseUiDocument", () => {
     ).toThrow();
   });
 
-  it("accepts declarative action identifiers, not executable callbacks", () => {
+  it("accepts declarative action identifiers", () => {
     const result = parseUiDocument({
       ...validDocument,
       root: {
@@ -55,5 +55,31 @@ describe("parseUiDocument", () => {
     });
 
     expect(result.root.actions?.[0]?.id).toBe("save");
+  });
+
+  it("rejects executable values inside component props", () => {
+    expect(() =>
+      parseUiDocument({
+        ...validDocument,
+        root: {
+          id: "root",
+          component: "Unsafe",
+          props: { onClick: () => globalThis },
+        },
+      }),
+    ).toThrow();
+  });
+
+  it("rejects non-finite numeric values", () => {
+    expect(() =>
+      parseUiDocument({
+        ...validDocument,
+        root: {
+          id: "root",
+          component: "Metric",
+          props: { value: Number.POSITIVE_INFINITY },
+        },
+      }),
+    ).toThrow();
   });
 });

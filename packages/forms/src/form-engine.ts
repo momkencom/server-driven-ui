@@ -223,8 +223,7 @@ export interface FormSubmitFailure {
 }
 
 export type FormSubmitResult<TResult> =
-  | FormSubmitSuccess<TResult>
-  | FormSubmitFailure;
+  FormSubmitSuccess<TResult> | FormSubmitFailure;
 
 export async function submitForm<TResult>(
   schema: FormSchema,

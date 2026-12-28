@@ -13,6 +13,7 @@ export interface FormValidationResult {
 const messages = {
   en: {
     required: "This field is required.",
+    invalidText: "Enter a valid text value.",
     invalidNumber: "Enter a valid number.",
     min: (value: number) => `The value must be at least ${value}.`,
     max: (value: number) => `The value must be no more than ${value}.`,
@@ -24,6 +25,7 @@ const messages = {
   },
   ar: {
     required: "هذا الحقل مطلوب.",
+    invalidText: "أدخل نصاً صحيحاً.",
     invalidNumber: "أدخل رقماً صحيحاً.",
     min: (value: number) => `يجب ألا تقل القيمة عن ${value}.`,
     max: (value: number) => `يجب ألا تزيد القيمة عن ${value}.`,
@@ -36,10 +38,17 @@ const messages = {
 } as const;
 
 function isEmpty(value: unknown): boolean {
-  return value === undefined || value === null || value === "";
+  return (
+    value === undefined ||
+    value === null ||
+    (typeof value === "string" && value.trim() === "")
+  );
 }
 
-function conditionMatches(condition: FormCondition, values: FormValues): boolean {
+function conditionMatches(
+  condition: FormCondition,
+  values: FormValues,
+): boolean {
   const actual = values[condition.field];
   const expected = condition.value;
 
@@ -49,9 +58,13 @@ function conditionMatches(condition: FormCondition, values: FormValues): boolean
     case "notEquals":
       return actual !== expected;
     case "in":
-      return Array.isArray(expected) && expected.includes(actual);
+      return (
+        Array.isArray(expected) && expected.some((item) => item === actual)
+      );
     case "notIn":
-      return Array.isArray(expected) && !expected.includes(actual);
+      return (
+        Array.isArray(expected) && !expected.some((item) => item === actual)
+      );
     case "isEmpty":
       return isEmpty(actual);
     case "isNotEmpty":
@@ -90,7 +103,10 @@ export function createInitialFormValues(schema: FormSchema): FormValues {
 function isValidIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
 }
 
 export function validateForm(
@@ -111,7 +127,10 @@ export function validateForm(
     const value = input[field.name];
     const empty = isEmpty(value);
 
-    if (field.required && (empty || (field.type === "checkbox" && value !== true))) {
+    if (
+      field.required &&
+      (empty || (field.type === "checkbox" && value !== true))
+    ) {
       addError(
         field.name,
         field.type === "checkbox" ? localized.invalidCheckbox : localized.required,
@@ -124,7 +143,7 @@ export function validateForm(
     switch (field.type) {
       case "text": {
         if (typeof value !== "string") {
-          addError(field.name, localized.required);
+          addError(field.name, localized.invalidText);
           break;
         }
         if (field.minLength !== undefined && value.length < field.minLength) {

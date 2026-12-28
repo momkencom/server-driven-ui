@@ -29,7 +29,9 @@ export function createComponentRegistry<TComponent>(
 
   for (const [componentId, component] of Object.entries(components)) {
     if (componentId.length === 0 || componentId.trim() !== componentId) {
-      throw new TypeError("Component identifiers must be non-empty and trimmed.");
+      throw new TypeError(
+        "Component identifiers must be non-empty and trimmed.",
+      );
     }
 
     if (RESERVED_COMPONENT_IDS.has(componentId)) {
@@ -37,7 +39,9 @@ export function createComponentRegistry<TComponent>(
     }
 
     if (component === undefined || component === null) {
-      throw new TypeError(`Component implementation is missing: ${componentId}`);
+      throw new TypeError(
+        `Component implementation is missing: ${componentId}`,
+      );
     }
 
     entries.set(componentId, component);

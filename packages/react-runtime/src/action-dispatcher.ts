@@ -25,11 +25,7 @@ const ACTION_TYPES = new Set<UiAction["type"]>([
   "invoke",
 ]);
 
-const RESERVED_TARGETS = new Set([
-  "__proto__",
-  "prototype",
-  "constructor",
-]);
+const RESERVED_TARGETS = new Set(["__proto__", "prototype", "constructor"]);
 
 /**
  * Create a closed allow-list of action target/type pairs owned by the app.

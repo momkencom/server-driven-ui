@@ -27,10 +27,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Temporary actions formatter preview
-        run: |
-          pnpm exec prettier packages/actions/src/action-engine.ts packages/actions/src/action-schema.ts --write
-          git diff -- packages/actions/src/action-engine.ts packages/actions/src/action-schema.ts
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

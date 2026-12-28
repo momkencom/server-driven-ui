@@ -40,17 +40,17 @@ Design system
 
 ## Initial package boundaries
 
-| Package | Responsibility | Depends on |
-|---|---|---|
-| `@momken/sdui-core` | Protocol schema, types, parsing | Zod |
-| `@momken/sdui-react` | React renderer and registry | Core, React |
-| `@momken/sdui-tokens` | Design tokens and semantic variables | None |
-| `@momken/sdui-primitives` | Accessible low-level UI | React, Radix |
-| `@momken/sdui-components` | Shared enterprise components | Primitives, tokens |
-| `@momken/sdui-forms` | Dynamic form runtime | Core, React |
-| `@momken/sdui-tables` | Data-grid runtime | Core, React |
-| `@momken/sdui-lov` | List-of-values and reference picker | Core, React |
-| `@momken/sdui-adapter-nestjs` | NestJS integration | Server contracts, NestJS |
+| Package                       | Responsibility                       | Depends on               |
+| ----------------------------- | ------------------------------------ | ------------------------ |
+| `@momken/sdui-core`           | Protocol schema, types, parsing      | Zod                      |
+| `@momken/sdui-react`          | React renderer and registry          | Core, React              |
+| `@momken/sdui-tokens`         | Design tokens and semantic variables | None                     |
+| `@momken/sdui-primitives`     | Accessible low-level UI              | React, Radix             |
+| `@momken/sdui-components`     | Shared enterprise components         | Primitives, tokens       |
+| `@momken/sdui-forms`          | Dynamic form runtime                 | Core, React              |
+| `@momken/sdui-tables`         | Data-grid runtime                    | Core, React              |
+| `@momken/sdui-lov`            | List-of-values and reference picker  | Core, React              |
+| `@momken/sdui-adapter-nestjs` | NestJS integration                   | Server contracts, NestJS |
 
 These are target boundaries, not a claim that every package already exists.
 

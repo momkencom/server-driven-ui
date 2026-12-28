@@ -46,7 +46,7 @@
 
 .sdui-button[data-variant="danger"] {
   background: var(--sdui-color-danger);
-  color: white;
+  color: var(--sdui-color-surface);
 }
 
 .sdui-button[data-size="sm"] {
@@ -150,7 +150,7 @@
 
 .sdui-select-content,
 .sdui-dropdown-content {
-  max-height: min(20rem, var(--radix-popper-available-height));
+  max-height: min(20rem, var(--radix-popper-available-height, 20rem));
   overflow: auto;
   padding: var(--sdui-space-1);
 }

@@ -1,0 +1,126 @@
+import { describe, expect, it, vi } from "vitest";
+import type { UiDocument, UiNode } from "@momken/sdui-core";
+import { createComponentRegistry } from "@momken/sdui-core";
+import { createReactRenderer } from "./react-runtime.js";
+
+type ElementNode = {
+  type: unknown;
+  props: Record<string, unknown> | null;
+  children: unknown[];
+};
+
+const ReactAdapter = {
+  Fragment: Symbol.for("react.fragment"),
+  createElement: (
+    type: unknown,
+    props: Record<string, unknown> | null,
+    ...children: unknown[]
+  ): ElementNode => ({ type, props, children }),
+};
+
+const document = (root: UiNode): UiDocument => ({
+  protocolVersion: "1.0",
+  id: "test-document",
+  locale: "en",
+  direction: "ltr",
+  theme: { mode: "light", density: "comfortable" },
+  root,
+});
+
+describe("createReactRenderer", () => {
+  it("renders registered components recursively with declarative children", () => {
+    const Page = Symbol("Page");
+    const Heading = Symbol("Heading");
+    const registry = createComponentRegistry({ Page, Heading });
+    const render = createReactRenderer(ReactAdapter, registry);
+
+    const result = render(
+      document({
+        id: "page",
+        component: "Page",
+        props: { title: "Profile" },
+        children: [
+          { id: "heading", component: "Heading", props: { text: "Student" } },
+        ],
+      }),
+    ) as ElementNode;
+
+    expect(result.type).toBe(Page);
+    expect(result.props).toEqual({ title: "Profile" });
+    expect(result.children[0]).toMatchObject({
+      type: Heading,
+      props: { text: "Student" },
+    });
+  });
+
+  it("uses the safe fallback for unknown components and keeps rendering children", () => {
+    const Page = Symbol("Page");
+    const fallback = vi.fn(({ componentId, nodeId }) =>
+      ReactAdapter.createElement("unknown", { componentId, nodeId }),
+    );
+    const render = createReactRenderer(
+      ReactAdapter,
+      createComponentRegistry({ Page }),
+      { renderUnknownComponent: fallback },
+    );
+
+    const result = render(
+      document({
+        id: "page",
+        component: "Page",
+        children: [{ id: "missing", component: "NotRegistered" }],
+      }),
+    ) as ElementNode;
+
+    expect(fallback).toHaveBeenCalledWith(
+      expect.objectContaining({
+        componentId: "NotRegistered",
+        nodeId: "missing",
+        children: [],
+      }),
+    );
+    expect(result.children[0]).toMatchObject({
+      type: "unknown",
+      props: { componentId: "NotRegistered", nodeId: "missing" },
+    });
+  });
+
+  it("does not forward event handlers or React-reserved props from server data", () => {
+    const Button = Symbol("Button");
+    const registry = createComponentRegistry({ Button });
+    const render = createReactRenderer(ReactAdapter, registry);
+
+    const result = render(
+      document({
+        id: "button",
+        component: "Button",
+        props: {
+          label: "Save",
+          onClick: "invoke",
+          onclick: "invoke",
+          key: "server-key",
+          ref: "server-ref",
+          dangerouslySetInnerHTML: { __html: "<script/>" },
+          children: "forged child",
+        },
+      }),
+    ) as ElementNode;
+
+    expect(result.props).toEqual({ label: "Save" });
+    expect(result.children).toEqual([]);
+  });
+
+  it("exposes document direction and locale through renderer context", () => {
+    const Page = Symbol("Page");
+    const onDocument = vi.fn();
+    const render = createReactRenderer(ReactAdapter, createComponentRegistry({ Page }), {
+      onDocument,
+    });
+
+    render(document({ id: "root", component: "Page" }));
+
+    expect(onDocument).toHaveBeenCalledWith(
+      expect.objectContaining({ direction: "ltr", locale: "en" }),
+    );
+  });
+});

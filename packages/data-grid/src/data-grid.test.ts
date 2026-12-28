@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createInitialGridQuery,
   getGridPageCount,
+  getGridRowIds,
   normalizeGridQuery,
   parseDataGridSchema,
   selectVisibleRows,
@@ -12,6 +13,7 @@ import {
 const grid = parseDataGridSchema({
   gridVersion: "1.0",
   id: "employees",
+  rowIdField: "id",
   title: { en: "Employees", ar: "الموظفون" },
   defaultPageSize: 25,
   pageSizeOptions: [10, 25, 50],
@@ -197,12 +199,46 @@ describe("normalizeGridQuery", () => {
 describe("grid response and pagination", () => {
   it("validates rows and calculates page count", () => {
     const response = validateGridResponse({
-      rows: [{ name: "Mona", age: 32, active: true }],
+      rows: [{ id: "employee-1", name: "Mona", age: 32, active: true }],
       total: 101,
       page: 2,
       pageSize: 25,
     });
     expect(getGridPageCount(response)).toBe(5);
+  });
+
+  it("extracts stable row identifiers using the declared row key", () => {
+    const response = validateGridResponse({
+      rows: [{ id: "employee-1" }, { id: "employee-2" }],
+      total: 2,
+      page: 1,
+      pageSize: 25,
+    });
+    expect(getGridRowIds(grid, response)).toEqual(["employee-1", "employee-2"]);
+  });
+
+  it("rejects missing, blank, or duplicate row identifiers", () => {
+    const missing = validateGridResponse({
+      rows: [{ name: "Mona" }],
+      total: 1,
+      page: 1,
+      pageSize: 25,
+    });
+    expect(() => getGridRowIds(grid, missing)).toThrow();
+    const duplicate = validateGridResponse({
+      rows: [{ id: "same" }, { id: "same" }],
+      total: 2,
+      page: 1,
+      pageSize: 25,
+    });
+    expect(() => getGridRowIds(grid, duplicate)).toThrow();
+    const blank = validateGridResponse({
+      rows: [{ id: "   " }],
+      total: 1,
+      page: 1,
+      pageSize: 25,
+    });
+    expect(() => getGridRowIds(grid, blank)).toThrow();
   });
 
   it("rejects pages containing more rows than the declared page size", () => {

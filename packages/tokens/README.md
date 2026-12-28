@@ -15,7 +15,7 @@ Set `data-sdui-theme` on the document root or on a scoped application shell:
 - `light`
 - `dark`
 
-If no attribute is present, the token defaults are light. The future theme runtime will resolve the `system` preference and set the explicit attribute.
+If no attribute is present, the token defaults are light. The `@momken/sdui-theme` runtime resolves `system` preferences and applies the explicit attribute.
 
 ## Density
 

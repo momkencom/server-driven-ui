@@ -71,9 +71,9 @@ describe("resolveTheme", () => {
   });
 
   it("rejects unsupported runtime preference and density values", () => {
-    expect(() =>
-      resolveTheme({ preference: "auto" as never }),
-    ).toThrow("Unsupported theme preference");
+    expect(() => resolveTheme({ preference: "auto" as never })).toThrow(
+      "Unsupported theme preference",
+    );
     expect(() =>
       resolveTheme({ density: "dense" as never }),
     ).toThrow("Unsupported theme density");

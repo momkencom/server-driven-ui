@@ -3,8 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "description": "Framework-agnostic CSS design tokens for Server-Driven UI.",
-  "sideEffects": ["./src/tokens.css"],
-  "files": ["src"],
+  "sideEffects": [
+    "./src/tokens.css"
+  ],
+  "files": [
+    "src"
+  ],
   "exports": {
     "./tokens.css": "./src/tokens.css"
   }

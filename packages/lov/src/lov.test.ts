@@ -84,32 +84,22 @@ describe("LOV engine", () => {
   });
 
   it("validates single selection cardinality and membership", () => {
+    expect(validateLovSelection({ selection: "single", options }, "a")).toEqual(
+      { valid: true, values: ["a"] },
+    );
     expect(
-      validateLovSelection(
-        { selection: "single", options },
-        "a",
-      ),
-    ).toEqual({ valid: true, values: ["a"] });
-    expect(
-      validateLovSelection(
-        { selection: "single", options },
-        ["a", "b"],
-      ).valid,
+      validateLovSelection({ selection: "single", options }, ["a", "b"]).valid,
     ).toBe(false);
   });
 
   it("validates multi selection and rejects unknown values", () => {
     expect(
-      validateLovSelection(
-        { selection: "multiple", options },
-        ["a", "b"],
-      ).valid,
+      validateLovSelection({ selection: "multiple", options }, ["a", "b"])
+        .valid,
     ).toBe(true);
     expect(
-      validateLovSelection(
-        { selection: "multiple", options },
-        ["missing"],
-      ).valid,
+      validateLovSelection({ selection: "multiple", options }, ["missing"])
+        .valid,
     ).toBe(false);
   });
 
@@ -128,26 +118,23 @@ describe("LOV engine", () => {
     ).toBe(false);
   });
 
-  it(
-    "validates remote pages and rejects duplicate option values",
-    () => {
-      expect(
-        validateLovPage({
-          items: [{ value: "a", label: localized }],
-          hasMore: false,
-        }).items,
-      ).toHaveLength(1);
-      expect(() =>
-        validateLovPage({
-          items: [
-            { value: "a", label: localized },
-            { value: "a", label: localized },
-          ],
-          hasMore: true,
-        }),
-      ).toThrow();
-    },
-  );
+  it("validates remote pages and rejects duplicate option values", () => {
+    expect(
+      validateLovPage({
+        items: [{ value: "a", label: localized }],
+        hasMore: false,
+      }).items,
+    ).toHaveLength(1);
+    expect(() =>
+      validateLovPage({
+        items: [
+          { value: "a", label: localized },
+          { value: "a", label: localized },
+        ],
+        hasMore: true,
+      }),
+    ).toThrow();
+  });
 
   it("rejects oversized remote pages", () => {
     expect(() =>
@@ -164,40 +151,33 @@ describe("LOV engine", () => {
     ).toThrow();
   });
 
-  it(
-    "creates stable cache keys independent of dependency insertion order",
-    () => {
-      const common = {
-        tenantId: "tenant-a",
-        sourceId: "branches",
-        locale: "ar" as const,
-      };
-      expect(
-        createLovCacheKey({
-          ...common,
-          dependencies: { city: "sanaa", country: "ye" },
-        }),
-      ).toBe(
-        createLovCacheKey({
-          ...common,
-          dependencies: { country: "ye", city: "sanaa" },
-        }),
-      );
-    },
-  );
+  it("creates stable cache keys independent of dependency insertion order", () => {
+    const common = {
+      tenantId: "tenant-a",
+      sourceId: "branches",
+      locale: "ar" as const,
+    };
+    expect(
+      createLovCacheKey({
+        ...common,
+        dependencies: { city: "sanaa", country: "ye" },
+      }),
+    ).toBe(
+      createLovCacheKey({
+        ...common,
+        dependencies: { country: "ye", city: "sanaa" },
+      }),
+    );
+  });
 
   it("isolates cached values by tenant and query", () => {
     const base = { sourceId: "employees", locale: "en" as const };
     expect(
       createLovCacheKey({ ...base, tenantId: "a", query: "mon" }),
-    ).not.toBe(
-      createLovCacheKey({ ...base, tenantId: "b", query: "mon" }),
-    );
+    ).not.toBe(createLovCacheKey({ ...base, tenantId: "b", query: "mon" }));
     expect(
       createLovCacheKey({ ...base, tenantId: "a", query: "mon" }),
-    ).not.toBe(
-      createLovCacheKey({ ...base, tenantId: "a", query: "ali" }),
-    );
+    ).not.toBe(createLovCacheKey({ ...base, tenantId: "a", query: "ali" }));
   });
 
   it("ignores stale request completions", () => {

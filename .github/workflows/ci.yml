@@ -28,7 +28,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Temporary formatting preview
-        run: pnpm exec prettier packages/layout/package.json packages/layout/src/layout.test.ts
+        run: pnpm exec prettier packages/layout/package.json packages/layout/README.md packages/layout/src/index.ts packages/layout/src/layout.test.ts
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

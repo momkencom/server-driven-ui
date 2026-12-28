@@ -128,7 +128,9 @@ describe("LOV engine", () => {
     ).toBe(false);
   });
 
-  it("validates remote pages and rejects duplicate option values", () => {
+  it(
+    "validates remote pages and rejects duplicate option values",
+    () => {
     expect(
       validateLovPage({
         items: [{ value: "a", label: localized }],
@@ -144,7 +146,8 @@ describe("LOV engine", () => {
         hasMore: true,
       }),
     ).toThrow();
-  });
+    },
+  );
 
   it("rejects oversized remote pages", () => {
     expect(() =>

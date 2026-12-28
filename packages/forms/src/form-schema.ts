@@ -71,6 +71,7 @@ const TextFieldSchema = z
     minLength: z.number().int().nonnegative().optional(),
     maxLength: z.number().int().positive().optional(),
   })
+  .strict()
   .superRefine((field, context) => {
     if (
       field.minLength !== undefined &&

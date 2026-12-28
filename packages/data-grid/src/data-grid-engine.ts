@@ -172,13 +172,18 @@ export function getGridPageCount(response: GridResponse): number {
   return Math.ceil(response.total / response.pageSize);
 }
 
-export function getGridRowIds(grid: DataGrid, response: GridResponse): string[] {
+export function getGridRowIds(
+  grid: DataGrid,
+  response: GridResponse,
+): string[] {
   const ids = response.rows.map((row) => row[grid.rowIdField]);
   if (
     ids.some((id) => typeof id !== "string" || id.trim().length === 0) ||
     new Set(ids).size !== ids.length
   ) {
-    throw new Error("Grid response must contain unique, non-empty string row identifiers.");
+    throw new Error(
+      "Grid response must contain unique, non-empty string row identifiers.",
+    );
   }
   return ids as string[];
 }

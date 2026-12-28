@@ -27,6 +27,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Temporary Prettier output for primitives
+        run: pnpm exec prettier packages/primitives/src/index.ts packages/primitives/src/primitives.test.ts packages/primitives/src/primitives.ts
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

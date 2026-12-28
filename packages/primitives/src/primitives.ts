@@ -2,7 +2,7 @@ export interface ReactElementFactory<TComponent, TElement> {
   createElement(
     type: TComponent,
     props: Record<string, unknown> | null,
-    ...children: TElement[]
+    ...children: unknown[]
   ): TElement;
 }
 
@@ -73,16 +73,12 @@ const RADIX_PARTS = [
   "Tabs.Content",
 ] as const;
 
-function childrenOf<TElement>(
-  children: unknown,
-  isElement: (value: unknown) => value is TElement,
-): TElement[] {
+function childrenOf(children: unknown): unknown[] {
   if (children === undefined || children === null || typeof children === "boolean") {
     return [];
   }
 
-  const values = Array.isArray(children) ? children : [children];
-  return values.filter(isElement);
+  return Array.isArray(children) ? children.flat(Infinity) : [children];
 }
 
 /**
@@ -100,9 +96,6 @@ export function createAccessiblePrimitives<TComponent, TElement>(
     }
   }
 
-  const isElement = (value: unknown): value is TElement =>
-    value !== null && typeof value === "object";
-
   const element = (
     type: TComponent | string,
     props: AccessiblePrimitiveProps,
@@ -119,7 +112,7 @@ export function createAccessiblePrimitives<TComponent, TElement>(
     return react.createElement(
       type as TComponent,
       safeProps,
-      ...childrenOf<TElement>(children, isElement),
+      ...childrenOf(children),
     );
   };
 

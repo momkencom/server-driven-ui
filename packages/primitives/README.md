@@ -69,12 +69,12 @@ const primitives = createAccessiblePrimitives(reactAdapter, {
 Import the stylesheet once in the application entry point:
 
 ```ts
+import "@momken/sdui-tokens/tokens.css";
 import "@momken/sdui-primitives/styles.css";
-import "@momken/sdui-tokens";
 ```
 
-The token package is CSS-only. Load its `tokens.css` file using the CSS path
-export supported by your bundler if your app does not expose the package root.
+The token package is CSS-only and exports the stylesheet at
+`@momken/sdui-tokens/tokens.css`.
 
 ## Accessibility and theming
 

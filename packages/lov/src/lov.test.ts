@@ -91,7 +91,10 @@ describe("LOV engine", () => {
       ),
     ).toEqual({ valid: true, values: ["a"] });
     expect(
-      validateLovSelection({ selection: "single", options }, ["a", "b"]).valid,
+      validateLovSelection(
+        { selection: "single", options },
+        ["a", "b"],
+      ).valid,
     ).toBe(false);
   });
 
@@ -103,7 +106,10 @@ describe("LOV engine", () => {
       ).valid,
     ).toBe(true);
     expect(
-      validateLovSelection({ selection: "multiple", options }, ["missing"]).valid,
+      validateLovSelection(
+        { selection: "multiple", options },
+        ["missing"],
+      ).valid,
     ).toBe(false);
   });
 
@@ -155,7 +161,9 @@ describe("LOV engine", () => {
     ).toThrow();
   });
 
-  it("creates stable cache keys independent of dependency insertion order", () => {
+  it(
+    "creates stable cache keys independent of dependency insertion order",
+    () => {
     const common = {
       tenantId: "tenant-a",
       sourceId: "branches",
@@ -172,7 +180,8 @@ describe("LOV engine", () => {
         dependencies: { country: "ye", city: "sanaa" },
       }),
     );
-  });
+    },
+  );
 
   it("isolates cached values by tenant and query", () => {
     const base = { sourceId: "employees", locale: "en" as const };

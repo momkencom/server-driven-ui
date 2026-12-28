@@ -3,41 +3,62 @@
 ## P0 — Repository foundation
 
 - [x] Create private GitHub repository.
-- [x] Establish monorepo conventions and strict TypeScript baseline.
-- [x] Document architecture, security invariants, and contribution rules.
-- [ ] Add required CI checks and verify them on GitHub.
+- [x] Establish pnpm workspace and Turborepo conventions.
+- [x] Establish strict TypeScript baseline and contribution rules.
+- [x] Document architecture and security invariants.
+- [ ] Verify GitHub Actions CI: current jobs fail before runner assignment (runner ID 0; no steps/logs available).
 
 ## P1 — Core protocol
 
-- [ ] Define versioned UI document contract.
-- [ ] Add Zod schemas and TypeScript types.
-- [ ] Validate component nodes, layouts, and declarative actions.
-- [ ] Add compatibility and malformed-payload tests.
+- [x] Define the versioned UI document contract (protocol v1.0).
+- [x] Add Zod schemas and inferred TypeScript types.
+- [x] Validate recursive nodes and declarative action descriptors.
+- [x] Restrict props and action payloads to JSON-compatible values.
+- [x] Add tests for valid documents, defaults, unsupported versions, and executable values.
+- [ ] Add protocol compatibility fixtures and explicit unknown-field policy.
 
-## P2 — Runtime registry and renderer
+## P2 — React runtime registry and renderer
 
-## P3 — Design tokens and theme engine
+- [ ] Explicit allow-listed component registry.
+- [ ] Safe renderer with unknown-component fallback.
+- [ ] Runtime state and action dispatch contracts.
+- [ ] Renderer tests for malformed and unknown component references.
 
-## P4 — Accessible primitives and component catalog
+## P3 — Design token package
 
-## P5 — Dynamic forms and validation
+- [x] Add framework-agnostic `@momken/sdui-tokens` package.
+- [x] Define semantic color, typography, spacing, radius, shadow, motion, and z-index tokens.
+- [x] Add light/dark token scopes and compact/comfortable/spacious density tokens.
+- [x] Document RTL/LTR logical-property and multi-brand override contracts.
+- [ ] Add automated CSS validation and visual token previews.
 
-## P6 — Server-side data grids and pagination
+## P4 — Theme engine
 
-## P7 — LOV and reference fields
+- [ ] Resolve light/dark/system preferences.
+- [ ] Add scoped multi-brand and tenant theme configuration.
+- [ ] Add runtime density and direction configuration.
+- [ ] Define safe persistence and SSR hydration behavior.
 
-## P8 — Actions, workflows, and authorization contracts
+## P5 — Accessible primitives and component catalog
 
-## P9 — Layouts, dashboards, and master-detail
+## P6 — Dynamic forms and validation
 
-## P10 — NestJS adapter
+## P7 — Server-side data grids and pagination
 
-## P11 — Storybook, playground, and documentation
+## P8 — LOV and reference fields
 
-## P12 — Security, accessibility, and performance hardening
+## P9 — Actions, workflows, and authorization contracts
 
-## P13 — Edu-ERP integration
+## P10 — Layouts, dashboards, and master-detail
 
-## P14 — Versioning and stable release
+## P11 — NestJS adapter
 
-A phase is complete only when its acceptance criteria, tests, documentation, and CI checks are verified.
+## P12 — Storybook, playground, and documentation
+
+## P13 — Security, accessibility, and performance hardening
+
+## P14 — Edu-ERP integration
+
+## P15 — Versioning and stable release
+
+A phase is complete only when its acceptance criteria, tests, documentation, and CI checks are verified. Items marked as partial or blocked must not be represented as complete.

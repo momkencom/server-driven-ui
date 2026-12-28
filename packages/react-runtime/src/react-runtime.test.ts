@@ -28,9 +28,7 @@ const document = (root: UiNode): UiDocument => ({
 });
 
 describe("createReactRenderer", () => {
-  it(
-    "renders registered components recursively with declarative children",
-    () => {
+  it("renders registered components recursively", () => {
     const Page = Symbol("Page");
     const Heading = Symbol("Heading");
     const registry = createComponentRegistry({ Page, Heading });
@@ -55,9 +53,7 @@ describe("createReactRenderer", () => {
     });
   });
 
-  it(
-    "uses the safe fallback for unknown components and keeps rendering children",
-    () => {
+  it("falls back safely for unknown components", () => {
     const Page = Symbol("Page");
     const fallback = vi.fn(
       (context: {
@@ -97,9 +93,7 @@ describe("createReactRenderer", () => {
     });
   });
 
-  it(
-    "does not forward event handlers or React-reserved props from server data",
-    () => {
+  it("filters event and React-reserved server props", () => {
     const Button = Symbol("Button");
     const registry = createComponentRegistry({ Button });
     const render = createReactRenderer(ReactAdapter, registry);
@@ -139,9 +133,8 @@ describe("createReactRenderer", () => {
       expect.objectContaining({ direction: "ltr", locale: "en" }),
     );
   });
-  it(
-    "binds node actions only to the application-owned dispatcher",
-    async () => {
+
+  it("binds node actions to application-owned handlers", async () => {
     const Page = Symbol("Page");
     const onAction = vi.fn();
     const action = {

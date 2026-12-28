@@ -88,6 +88,15 @@ describe("normalizeGridQuery", () => {
     })).toThrow();
   });
 
+  it("rejects select filter values outside the declared option set", () => {
+    expect(() => normalizeGridQuery(grid, {
+      filters: [{ field: "department", operator: "eq", value: "finance" }],
+    })).toThrow();
+    expect(() => normalizeGridQuery(grid, {
+      filters: [{ field: "department", operator: "in", value: ["it", "finance"] }],
+    })).toThrow();
+  });
+
   it("rejects operators incompatible with the column type", () => {
     expect(() => normalizeGridQuery(grid, {
       filters: [{ field: "age", operator: "contains", value: "3" }],
@@ -124,6 +133,15 @@ describe("grid response and pagination", () => {
       pageSize: 25,
     });
     expect(getGridPageCount(response)).toBe(5);
+  });
+
+  it("rejects pages containing more rows than the declared page size", () => {
+    expect(() => validateGridResponse({
+      rows: [{ id: "1" }, { id: "2" }],
+      total: 2,
+      page: 1,
+      pageSize: 1,
+    })).toThrow();
   });
 
   it("rejects invalid totals, paging metadata, and non-JSON row values", () => {

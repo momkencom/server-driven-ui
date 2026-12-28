@@ -142,10 +142,12 @@ const SelectFieldSchema = z
     }
   });
 
-const CheckboxFieldSchema = z.object({
-  ...FieldBase,
-  type: z.literal("checkbox"),
-});
+const CheckboxFieldSchema = z
+  .object({
+    ...FieldBase,
+    type: z.literal("checkbox"),
+  })
+  .strict();
 
 export const FormFieldSchema = z.discriminatedUnion("type", [
   TextFieldSchema,

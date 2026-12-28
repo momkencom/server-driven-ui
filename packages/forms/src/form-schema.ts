@@ -1,10 +1,12 @@
 import { JsonValueSchema, UiActionSchema } from "@momken/sdui-core";
 import { z } from "zod";
 
-export const LocalizedTextSchema = z.object({
-  en: z.string().min(1),
-  ar: z.string().min(1),
-});
+export const LocalizedTextSchema = z
+  .object({
+    en: z.string().min(1),
+    ar: z.string().min(1),
+  })
+  .strict();
 
 const ConditionSchema = z
   .object({

@@ -70,7 +70,7 @@
 - [x] Add type-aware filtering with filterable-column and operator enforcement.
 - [x] Validate paged row responses and calculate page counts.
 - [x] Add page-independent row selection and visible-row bulk selection helpers.
-- [ ] Verify package and full workspace checks in GitHub Actions.
+- [x] Verify frozen-lockfile install, Prettier, typecheck, tests (69 total), and build in CI run `52394807822`.
 
 ## P8 — LOV and reference fields
 

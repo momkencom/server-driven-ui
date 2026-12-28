@@ -63,11 +63,20 @@ describe("resolveTheme", () => {
 
   it("rejects unsafe brand and tenant scope identifiers", () => {
     expect(() => resolveTheme({ brand: { id: "__proto__" } })).toThrow(
-      TypeError,
+      "Invalid brand scope identifier",
     );
     expect(() => resolveTheme({ tenant: { id: "unsafe scope" } })).toThrow(
-      TypeError,
+      "Invalid tenant scope identifier",
     );
+  });
+
+  it("rejects unsupported runtime preference and density values", () => {
+    expect(() =>
+      resolveTheme({ preference: "auto" as never }),
+    ).toThrow("Unsupported theme preference");
+    expect(() =>
+      resolveTheme({ density: "dense" as never }),
+    ).toThrow("Unsupported theme density");
   });
 });
 

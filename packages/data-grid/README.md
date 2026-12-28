@@ -41,6 +41,7 @@ const page = validateGridResponse(await api.listEmployees(query));
 Pagination is one-based. Page size must be one of the values declared by the grid schema. Sorting accepts up to three unique fields, and every field must explicitly declare `sortable: true`. Filters accept only fields with `filterable: true`, and operators and values are checked against the column type. Text search is trimmed and limited to 200 characters.
 
 Supported operators:
+
 - Text: `eq`, `contains`, `startsWith`, `endsWith`, `isEmpty`, `isNotEmpty`.
 - Number/date: `eq`, `gt`, `gte`, `lt`, `lte`, `isEmpty`, `isNotEmpty`.
 - Boolean: `eq`, `isEmpty`, `isNotEmpty`.

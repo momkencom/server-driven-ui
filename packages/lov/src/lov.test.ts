@@ -185,10 +185,14 @@ describe("LOV engine", () => {
 
   it("isolates cached values by tenant and query", () => {
     const base = { sourceId: "employees", locale: "en" as const };
-    expect(createLovCacheKey({ ...base, tenantId: "a", query: "mon" })).not.toBe(
+    expect(
+      createLovCacheKey({ ...base, tenantId: "a", query: "mon" }),
+    ).not.toBe(
       createLovCacheKey({ ...base, tenantId: "b", query: "mon" }),
     );
-    expect(createLovCacheKey({ ...base, tenantId: "a", query: "mon" })).not.toBe(
+    expect(
+      createLovCacheKey({ ...base, tenantId: "a", query: "mon" }),
+    ).not.toBe(
       createLovCacheKey({ ...base, tenantId: "a", query: "ali" }),
     );
   });

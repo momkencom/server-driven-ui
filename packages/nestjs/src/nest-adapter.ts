@@ -1,7 +1,4 @@
-import {
-  NestSduiService,
-  SduiAdapterError,
-} from "./sdui.service.js";
+import { NestSduiService, SduiAdapterError } from "./sdui.service.js";
 
 type ClassDecoratorFactory = (path?: string) => ClassDecorator;
 type MethodDecoratorFactory = (path?: string) => MethodDecorator;
@@ -105,10 +102,7 @@ export function createNestSduiController(
  * should normally be supplied by the host application.
  */
 export function createNestSduiModule(options: NestSduiModuleOptions) {
-  const Controller = createNestSduiController(
-    options.common,
-    options.guards,
-  );
+  const Controller = createNestSduiController(options.common, options.guards);
   class SduiModule {}
   options.common.Module({
     controllers: [Controller],

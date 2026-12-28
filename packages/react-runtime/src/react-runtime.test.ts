@@ -65,7 +65,6 @@ describe("createReactRenderer", () => {
           componentId: context.componentId,
           nodeId: context.nodeId,
         }),
-      ),
     );
     const render = createReactRenderer(
       ReactAdapter,

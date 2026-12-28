@@ -80,7 +80,7 @@
 - [x] Add locale-aware static search and declarative cascading dependencies.
 - [x] Add bounded cursor-page validation, tenant-scoped cache keys, injected cache adapters, and stale-request guards.
 - [x] Document form/grid value interoperability and server-owned authorization boundaries.
-- [ ] Verify frozen-lockfile install, Prettier, typecheck, tests, and build in GitHub Actions.
+- [x] Verify frozen-lockfile install, Prettier, typecheck, tests (82 total, including 13 LOV tests), and build in CI run `52398062748`.
 
 ## P9 — Actions, workflows, and authorization contracts
 

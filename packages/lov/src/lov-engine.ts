@@ -15,7 +15,9 @@ export interface LovSelectionResult {
 }
 
 type LovSelectionField = Pick<LovField, "selection"> &
-  Partial<Pick<LovField, "required" | "minSelections" | "maxSelections">> & {
+  Partial<
+    Pick<LovField, "required" | "minSelections" | "maxSelections">
+  > & {
     options?: LovOption[];
   };
 

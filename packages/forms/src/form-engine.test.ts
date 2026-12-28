@@ -95,8 +95,8 @@ describe("validateForm", () => {
       },
       "en",
     );
-    expect(result.valid).toBe(true);
     expect(result.errors).toEqual({});
+    expect(result.valid).toBe(true);
     expect(result.values.age).toBe(32);
   });
 

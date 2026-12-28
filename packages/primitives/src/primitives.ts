@@ -74,7 +74,11 @@ const RADIX_PARTS = [
 ] as const;
 
 function childrenOf(children: unknown): unknown[] {
-  if (children === undefined || children === null || typeof children === "boolean") {
+  if (
+    children === undefined ||
+    children === null ||
+    typeof children === "boolean"
+  ) {
     return [];
   }
 
@@ -126,11 +130,7 @@ export function createAccessiblePrimitives<TComponent, TElement>(
   };
 
   const Button: PrimitiveComponent<TElement> = (props) => {
-    const {
-      variant = "primary",
-      size = "md",
-      ...rest
-    } = props;
+    const { variant = "primary", size = "md", ...rest } = props;
     return element(
       "button",
       {
@@ -156,21 +156,56 @@ export function createAccessiblePrimitives<TComponent, TElement>(
     Dialog: radixPart("Dialog.Root", "dialog"),
     DialogTrigger: radixPart("Dialog.Trigger", "dialog-trigger"),
     DialogPortal: radixPart("Dialog.Portal", "dialog-portal"),
-    DialogOverlay: radixPart("Dialog.Overlay", "dialog-overlay", "sdui-dialog-overlay"),
-    DialogContent: radixPart("Dialog.Content", "dialog-content", "sdui-dialog-content"),
+    DialogOverlay: radixPart(
+      "Dialog.Overlay",
+      "dialog-overlay",
+      "sdui-dialog-overlay",
+    ),
+    DialogContent: radixPart(
+      "Dialog.Content",
+      "dialog-content",
+      "sdui-dialog-content",
+    ),
     DialogTitle: radixPart("Dialog.Title", "dialog-title", "sdui-dialog-title"),
-    DialogDescription: radixPart("Dialog.Description", "dialog-description", "sdui-dialog-description"),
+    DialogDescription: radixPart(
+      "Dialog.Description",
+      "dialog-description",
+      "sdui-dialog-description",
+    ),
     DialogClose: radixPart("Dialog.Close", "dialog-close"),
     Select: radixPart("Select.Root", "select"),
-    SelectTrigger: radixPart("Select.Trigger", "select-trigger", "sdui-select-trigger"),
+    SelectTrigger: radixPart(
+      "Select.Trigger",
+      "select-trigger",
+      "sdui-select-trigger",
+    ),
     SelectValue: radixPart("Select.Value", "select-value"),
-    SelectContent: radixPart("Select.Content", "select-content", "sdui-select-content"),
+    SelectContent: radixPart(
+      "Select.Content",
+      "select-content",
+      "sdui-select-content",
+    ),
     SelectItem: radixPart("Select.Item", "select-item", "sdui-select-item"),
     DropdownMenu: radixPart("DropdownMenu.Root", "dropdown-menu"),
-    DropdownMenuTrigger: radixPart("DropdownMenu.Trigger", "dropdown-menu-trigger"),
-    DropdownMenuContent: radixPart("DropdownMenu.Content", "dropdown-menu-content", "sdui-dropdown-content"),
-    DropdownMenuItem: radixPart("DropdownMenu.Item", "dropdown-menu-item", "sdui-dropdown-item"),
-    DropdownMenuSeparator: radixPart("DropdownMenu.Separator", "dropdown-menu-separator", "sdui-dropdown-separator"),
+    DropdownMenuTrigger: radixPart(
+      "DropdownMenu.Trigger",
+      "dropdown-menu-trigger",
+    ),
+    DropdownMenuContent: radixPart(
+      "DropdownMenu.Content",
+      "dropdown-menu-content",
+      "sdui-dropdown-content",
+    ),
+    DropdownMenuItem: radixPart(
+      "DropdownMenu.Item",
+      "dropdown-menu-item",
+      "sdui-dropdown-item",
+    ),
+    DropdownMenuSeparator: radixPart(
+      "DropdownMenu.Separator",
+      "dropdown-menu-separator",
+      "sdui-dropdown-separator",
+    ),
     Tabs: radixPart("Tabs.Root", "tabs"),
     TabsList: radixPart("Tabs.List", "tabs-list", "sdui-tabs-list"),
     TabsTrigger: radixPart("Tabs.Trigger", "tabs-trigger", "sdui-tabs-trigger"),

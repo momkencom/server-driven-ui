@@ -82,6 +82,97 @@ describe("getVisibleFields", () => {
 });
 
 describe("validateForm", () => {
+  it("applies requiredWhen only while its declared condition matches", () => {
+    const conditionalSchema = parseFormSchema({
+      formVersion: "1.0",
+      id: "employee-conditional-required",
+      title: { en: "Employee", ar: "موظف" },
+      fields: [
+        {
+          id: "employmentType",
+          name: "employmentType",
+          type: "select",
+          label: { en: "Employment type", ar: "نوع التوظيف" },
+          options: [
+            { value: "student", label: { en: "Student", ar: "طالب" } },
+            { value: "staff", label: { en: "Staff", ar: "موظف" } },
+          ],
+        },
+        {
+          id: "employeeNumber",
+          name: "employeeNumber",
+          type: "text",
+          label: { en: "Employee number", ar: "رقم الموظف" },
+          requiredWhen: {
+            field: "employmentType",
+            operator: "equals",
+            value: "staff",
+          },
+        },
+      ],
+      submitAction: { id: "save", type: "submit", target: "employees.create" },
+    });
+
+    const staffWithoutNumber = validateForm(
+      conditionalSchema,
+      { employmentType: "staff" },
+      "en",
+    );
+    expect(staffWithoutNumber.valid).toBe(false);
+    expect(staffWithoutNumber.errors.employeeNumber?.[0]).toContain("required");
+
+    const studentWithoutNumber = validateForm(
+      conditionalSchema,
+      { employmentType: "student" },
+      "en",
+    );
+    expect(studentWithoutNumber.valid).toBe(true);
+    expect(studentWithoutNumber.values).toEqual({ employmentType: "student" });
+
+    const staffWithNumber = validateForm(
+      conditionalSchema,
+      { employmentType: "staff", employeeNumber: "EMP-100" },
+      "en",
+    );
+    expect(staffWithNumber.valid).toBe(true);
+    expect(staffWithNumber.values.employeeNumber).toBe("EMP-100");
+  });
+
+  it("applies requiredWhen to checkbox consent fields", () => {
+    const conditionalCheckboxSchema = parseFormSchema({
+      formVersion: "1.0",
+      id: "conditional-consent",
+      title: { en: "Consent", ar: "الموافقة" },
+      fields: [
+        {
+          id: "requiresConsent",
+          name: "requiresConsent",
+          type: "checkbox",
+          label: { en: "Consent required", ar: "الموافقة مطلوبة" },
+        },
+        {
+          id: "consent",
+          name: "consent",
+          type: "checkbox",
+          label: { en: "I agree", ar: "أوافق" },
+          requiredWhen: {
+            field: "requiresConsent",
+            operator: "equals",
+            value: true,
+          },
+        },
+      ],
+      submitAction: { id: "save", type: "submit", target: "consent.save" },
+    });
+
+    const result = validateForm(
+      conditionalCheckboxSchema,
+      { requiresConsent: true, consent: false },
+      "ar",
+    );
+    expect(result.valid).toBe(false);
+    expect(result.errors.consent?.[0]).toContain("يجب تحديد");
+  });
   it("returns normalized values and validates text, number, select, date and checkbox fields", () => {
     const result = validateForm(
       schema,

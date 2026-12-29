@@ -62,6 +62,7 @@ const FieldBase = {
   required: z.boolean().optional(),
   defaultValue: JsonValueSchema.optional(),
   visibleWhen: ConditionSchema.optional(),
+  requiredWhen: ConditionSchema.optional(),
 };
 
 const TextFieldSchema = z
@@ -196,13 +197,17 @@ export const FormSchema = z
     });
 
     form.fields.forEach((field, index) => {
-      const dependency = field.visibleWhen?.field;
-      if (dependency && !names.has(dependency)) {
-        context.addIssue({
-          code: "custom",
-          message: "Conditional field references an unknown field",
-          path: ["fields", index, "visibleWhen", "field"],
-        });
+      for (const [conditionName, dependency] of [
+        ["visibleWhen", field.visibleWhen?.field],
+        ["requiredWhen", field.requiredWhen?.field],
+      ] as const) {
+        if (dependency && !names.has(dependency)) {
+          context.addIssue({
+            code: "custom",
+            message: "Conditional field references an unknown field",
+            path: ["fields", index, conditionName, "field"],
+          });
+        }
       }
     });
   });

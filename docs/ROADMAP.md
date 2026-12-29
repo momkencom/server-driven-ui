@@ -147,6 +147,14 @@
 
 ## P14 — Edu-ERP integration
 
+- [x] Audit the existing Edu-ERP `@momken/ui-platform`, metadata, NestJS API, and React 19 boundaries before designing integration.
+- [x] Preserve Edu-ERP ownership of school/business models, tenant configuration, RBAC, field ACL, record rules, and published document lifecycle.
+- [x] Extend the reusable forms engine with declarative `requiredWhen` conditions and tests for conditional text and checkbox requirements.
+- [x] Document the compatibility map for existing `UiDocumentSchema`, `IrModelDef`, data tables, LOV fields, Detail Tabs, actions, and tenant authorization.
+- [ ] Implement and test a typed Edu-ERP-to-SDUI protocol adapter against the existing Edu-ERP source contracts without duplicating metadata or business rules.
+- [ ] Add a real integration fixture for `detail_tabs`, remote LOV, and server-side data-grid pagination.
+- [ ] Validate the adapter against Edu-ERP NestJS authorization and tenant-scope integration tests.
+
 ## P15 — Versioning and stable release
 
 A phase is complete only when its acceptance criteria, tests, documentation, and CI checks are verified. Items marked as partial or blocked must not be represented as complete.

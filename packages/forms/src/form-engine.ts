@@ -120,11 +120,16 @@ export function validateForm(
     const value = input[field.name];
     const empty = isEmpty(value);
 
-    if (field.required && empty) {
+    const required =
+      field.required === true ||
+      (field.requiredWhen !== undefined &&
+        conditionMatches(field.requiredWhen, input));
+
+    if (required && empty) {
       addError(field.name, localized.required);
       continue;
     }
-    if (field.required && field.type === "checkbox" && value !== true) {
+    if (required && field.type === "checkbox" && value !== true) {
       addError(field.name, localized.invalidCheckbox);
       continue;
     }

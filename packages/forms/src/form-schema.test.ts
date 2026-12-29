@@ -108,6 +108,27 @@ describe("parseFormSchema", () => {
     ).toThrow();
   });
 
+  it("rejects requiredWhen conditions that reference unknown fields", () => {
+    expect(() =>
+      parseFormSchema({
+        ...validSchema,
+        fields: [
+          {
+            id: "employeeNumber",
+            name: "employeeNumber",
+            type: "text",
+            label: { en: "Employee number", ar: "رقم الموظف" },
+            requiredWhen: {
+              field: "employmentType",
+              operator: "equals",
+              value: "staff",
+            },
+          },
+        ],
+      }),
+    ).toThrow("Conditional field references an unknown field");
+  });
+
   it("rejects duplicate field names and unsafe executable properties", () => {
     expect(() =>
       parseFormSchema({

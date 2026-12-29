@@ -1,0 +1,23 @@
+name: Format query bridge (temporary)
+on:
+  workflow_dispatch:
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/core-protocol-foundation
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prettier packages/edu-erp-adapter/src/server-query.ts packages/edu-erp-adapter/src/server-query.test.ts packages/edu-erp-adapter/src/index.ts docs/integrations/edu-erp/README.md docs/ROADMAP.md --write
+      - run: |
+          for file in packages/edu-erp-adapter/src/server-query.ts packages/edu-erp-adapter/src/server-query.test.ts packages/edu-erp-adapter/src/index.ts docs/integrations/edu-erp/README.md docs/ROADMAP.md; do
+            echo "FORMAT_BASE64:$file:$(base64 -w0 "$file")"
+          done

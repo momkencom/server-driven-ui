@@ -1,14 +1,14 @@
-name: Format P12 working tree
+name: Format and verify P12 working tree
 
 on:
-  push:
-    branches: [feat/core-protocol-foundation]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: write
 
 jobs:
-  format:
+  format-and-verify:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
@@ -22,6 +22,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec prettier . --ignore-path .prettierignore --write
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
       - name: Commit formatting changes
         run: |
           if git diff --quiet; then
@@ -31,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "style: format P12 playground implementation"
+          git commit -m "style: format and verify P12 playground"
           git push origin HEAD:feat/core-protocol-foundation

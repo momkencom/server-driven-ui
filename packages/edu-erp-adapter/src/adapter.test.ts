@@ -95,6 +95,12 @@ describe("convertEduErpDocument", () => {
       value: true,
     });
     expect(result.root.children?.[1]?.component).toBe("Tabs");
+    expect(result.root.children?.[1]?.children?.[0]?.component).toBe(
+      "TabsList",
+    );
+    expect(result.root.children?.[1]?.children?.[0]?.children?.[0]?.component).toBe(
+      "TabsTrigger",
+    );
     expect(result.root.children?.[1]?.children?.[1]?.component).toBe(
       "TabsContent",
     );
@@ -135,6 +141,59 @@ describe("convertEduErpDocument", () => {
         translateCondition,
       }),
     ).toThrow("Host data source identifier");
+  });
+
+  it("accepts UUID-shaped tenant identifiers without interpreting them", () => {
+    const result = convertEduErpDocument(
+      { ...base, tenantId: "2f3a6e9d-7b4c-4e8a-9f1d-2c3b4a5d6e7f" },
+      {
+        locale: "en",
+        direction: "ltr",
+        dataSourceId: "students.read",
+        translateCondition,
+      },
+    );
+
+    expect(result.root.props?.tenantScope).toBe(
+      "2f3a6e9d-7b4c-4e8a-9f1d-2c3b4a5d6e7f",
+    );
+  });
+
+  it("requires trusted translation for metric expressions", () => {
+    const document: EduErpUiDocument = {
+      ...base,
+      nodes: [
+        {
+          type: "metric_strip",
+          id: "metrics",
+          metrics: [
+            {
+              labelEn: "Count",
+              labelAr: "العدد",
+              valueExpr: "recordsCount",
+            },
+          ],
+        },
+      ],
+    };
+
+    expect(() =>
+      convertEduErpDocument(document, {
+        locale: "en",
+        direction: "ltr",
+        dataSourceId: "students.read",
+      }),
+    ).toThrow("Unsupported Edu-ERP metric expression");
+
+    const result = convertEduErpDocument(document, {
+      locale: "en",
+      direction: "ltr",
+      dataSourceId: "students.read",
+      translateMetricExpression: () => 42,
+    });
+    expect(result.root.children?.[0]?.props?.metrics).toEqual([
+      { label: "Count", value: 42, tone: "default" },
+    ]);
   });
 
   it("maps actions declaratively without carrying permission claims", () => {

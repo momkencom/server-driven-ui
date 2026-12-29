@@ -47,7 +47,7 @@ describe("validateDocumentText", () => {
     };
     for (let depth = 1; depth <= MAX_DOCUMENT_DEPTH + 1; depth += 1) {
       const child = { id: `deep-${depth}`, component: "Stack" };
-      root.children = [child];
+      root["children"] = [child];
       root = child;
     }
 

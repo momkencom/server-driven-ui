@@ -14,12 +14,19 @@ export interface SduiRequestContext {
 }
 
 export interface SduiDocumentProvider {
-  get(documentId: string, context: SduiRequestContext): unknown | Promise<unknown>;
+  get(
+    documentId: string,
+    context: SduiRequestContext,
+  ): unknown | Promise<unknown>;
 }
 
 export interface SduiActionRegistration {
   definition: ActionDefinition;
-  execute(input: Record<string, string | number | boolean>, context: SduiRequestContext, request: ActionRequest): unknown | Promise<unknown>;
+  execute(
+    input: Record<string, string | number | boolean>,
+    context: SduiRequestContext,
+    request: ActionRequest,
+  ): unknown | Promise<unknown>;
 }
 
 export type SduiQueryOperation = "lov.search" | "lov.hydrate" | "grid.query";
@@ -40,18 +47,39 @@ export interface SduiAuditEvent {
 export interface NestSduiServiceOptions {
   documents: SduiDocumentProvider;
   actions: readonly SduiActionRegistration[];
-  createContext(request: unknown): SduiRequestContext | Promise<SduiRequestContext>;
-  authorizeDocument(context: SduiRequestContext, documentId: string): void | Promise<void>;
-  authorizeAction(context: SduiRequestContext, definition: ActionDefinition, request: ActionRequest): void | Promise<void>;
+  createContext(
+    request: unknown,
+  ): SduiRequestContext | Promise<SduiRequestContext>;
+  authorizeDocument(
+    context: SduiRequestContext,
+    documentId: string,
+  ): void | Promise<void>;
+  authorizeAction(
+    context: SduiRequestContext,
+    definition: ActionDefinition,
+    request: ActionRequest,
+  ): void | Promise<void>;
   /** Construct a fresh query service from the authenticated request context. Never capture a process-wide tenant scope. */
-  createQueryService?(context: SduiRequestContext): SduiQueryService | Promise<SduiQueryService>;
+  createQueryService?(
+    context: SduiRequestContext,
+  ): SduiQueryService | Promise<SduiQueryService>;
   /** Authorize the logical source against the principal, tenant, model and field ACL before querying. */
-  authorizeQuery?(context: SduiRequestContext, operation: SduiQueryOperation, sourceId: string): void | Promise<void>;
-  audit?(event: SduiAuditEvent, context: SduiRequestContext): void | Promise<void>;
+  authorizeQuery?(
+    context: SduiRequestContext,
+    operation: SduiQueryOperation,
+    sourceId: string,
+  ): void | Promise<void>;
+  audit?(
+    event: SduiAuditEvent,
+    context: SduiRequestContext,
+  ): void | Promise<void>;
 }
 
 export class SduiAdapterError extends Error {
-  constructor(message: string, readonly statusCode: number) {
+  constructor(
+    message: string,
+    readonly statusCode: number,
+  ) {
     super(message);
     this.name = "SduiAdapterError";
   }
@@ -86,7 +114,11 @@ export class NestSduiService {
     }
   }
 
-  async executeAction(actionId: string, input: unknown, requestContext: unknown): Promise<unknown> {
+  async executeAction(
+    actionId: string,
+    input: unknown,
+    requestContext: unknown,
+  ): Promise<unknown> {
     const context = await this.options.createContext(requestContext);
     let request: ActionRequest;
     try {
@@ -97,28 +129,55 @@ export class NestSduiService {
     }
 
     const registration = this.actions.get(actionId);
-    if (!registration) throw new SduiAdapterError("Action is not registered.", 404);
-    const validation = validateActionInput(registration.definition, request.input);
-    if (!validation.valid) throw new SduiAdapterError("Action input is invalid.", 400);
+    if (!registration)
+      throw new SduiAdapterError("Action is not registered.", 404);
+    const validation = validateActionInput(
+      registration.definition,
+      request.input,
+    );
+    if (!validation.valid)
+      throw new SduiAdapterError("Action input is invalid.", 400);
 
-    await this.options.authorizeAction(context, registration.definition, request);
-    const result = await registration.execute(validation.values, context, request);
+    await this.options.authorizeAction(
+      context,
+      registration.definition,
+      request,
+    );
+    const result = await registration.execute(
+      validation.values,
+      context,
+      request,
+    );
     if (registration.definition.audit) {
-      await this.options.audit?.({ requestId: request.requestId, actionId, outcome: "completed" }, context);
+      await this.options.audit?.(
+        { requestId: request.requestId, actionId, outcome: "completed" },
+        context,
+      );
     }
     return result;
   }
 
-  async executeQuery(operation: SduiQueryOperation, input: unknown, request: unknown): Promise<unknown> {
+  async executeQuery(
+    operation: SduiQueryOperation,
+    input: unknown,
+    request: unknown,
+  ): Promise<unknown> {
     if (!this.options.createQueryService || !this.options.authorizeQuery) {
-      throw new SduiAdapterError("Server-side queries are not configured.", 404);
+      throw new SduiAdapterError(
+        "Server-side queries are not configured.",
+        404,
+      );
     }
     if (typeof input !== "object" || input === null || Array.isArray(input)) {
       throw new SduiAdapterError("Query request is invalid.", 400);
     }
     const body = input as Record<string, unknown>;
-    const sourceId = operation === "grid.query" ? body["dataSourceId"] : body["sourceId"];
-    if (typeof sourceId !== "string" || !/^[A-Za-z][A-Za-z0-9_.:-]{0,95}$/.test(sourceId)) {
+    const sourceId =
+      operation === "grid.query" ? body["dataSourceId"] : body["sourceId"];
+    if (
+      typeof sourceId !== "string" ||
+      !/^[A-Za-z][A-Za-z0-9_.:-]{0,95}$/.test(sourceId)
+    ) {
       throw new SduiAdapterError("Query source identifier is invalid.", 400);
     }
 
@@ -143,7 +202,8 @@ export class NestSduiService {
 
   private getActionDefinition(actionId: string): ActionDefinition {
     const registration = this.actions.get(actionId);
-    if (!registration) throw new SduiAdapterError("Action is not registered.", 404);
+    if (!registration)
+      throw new SduiAdapterError("Action is not registered.", 404);
     return registration.definition;
   }
 }

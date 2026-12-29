@@ -82,13 +82,13 @@ pnpm --filter @momken/sdui-nestjs test
 
 ## Built-in endpoints
 
-| Method | Path                          | Purpose                                                                                                           |
-| ------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| GET    | `/sdui/documents/:documentId` | Authorize and return a validated protocol v1.0 document. |
-| POST   | `/sdui/actions/:actionId` | Validate, authorize, execute, and audit a registered action. |
-| POST   | `/sdui/queries/lov/search` | Authorize and search a registered remote LOV source. |
-| POST   | `/sdui/queries/lov/hydrate` | Authorize and hydrate previously selected LOV values. |
-| POST   | `/sdui/queries/grid` | Authorize and execute a registered server-side grid query. |
+| Method | Path                          | Purpose                                                      |
+| ------ | ----------------------------- | ------------------------------------------------------------ |
+| GET    | `/sdui/documents/:documentId` | Authorize and return a validated protocol v1.0 document.     |
+| POST   | `/sdui/actions/:actionId`     | Validate, authorize, execute, and audit a registered action. |
+| POST   | `/sdui/queries/lov/search`    | Authorize and search a registered remote LOV source.         |
+| POST   | `/sdui/queries/lov/hydrate`   | Authorize and hydrate previously selected LOV values.        |
+| POST   | `/sdui/queries/grid`          | Authorize and execute a registered server-side grid query.   |
 
 Use `createNestSduiController(common, guards)` directly when the application wants to register the controller in its own module. The service can also be used without the generated controller.
 

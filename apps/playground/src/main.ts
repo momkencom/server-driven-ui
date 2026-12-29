@@ -166,8 +166,10 @@ function renderNode(node: UiNode): HTMLElement {
 function updatePreview(
   documentValue: UiDocument,
   direction: "ltr" | "rtl",
+  locale: string,
 ): void {
   preview.dir = direction;
+  preview.lang = locale;
   preview.replaceChildren(renderNode(documentValue.root));
   previewDirection.textContent = direction.toUpperCase();
 }
@@ -184,6 +186,7 @@ function validateAndRender(): void {
     meta.textContent = "Document not rendered";
     preview.replaceChildren();
     previewDirection.textContent = "—";
+    preview.lang = "en";
     return;
   }
 
@@ -194,7 +197,7 @@ function validateAndRender(): void {
     state.validation.document.id,
     state.validation.document.locale,
   ].join(" · ");
-  updatePreview(state.validation.document, state.direction);
+  updatePreview(state.validation.document, state.direction, state.locale);
 }
 
 function loadSample(id: string): void {

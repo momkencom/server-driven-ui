@@ -1,7 +1,8 @@
 name: Update Storybook lockfile
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [feat/core-protocol-foundation]
 
 permissions:
   contents: write

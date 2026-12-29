@@ -48,7 +48,9 @@ test("keeps unknown server components inert and never interprets HTML", async ({
     },
   };
 
-  await page.getByLabel("UI document JSON editor").fill(JSON.stringify(document));
+  await page
+    .getByLabel("UI document JSON editor")
+    .fill(JSON.stringify(document));
   await expect(page.locator("#validation-status")).toHaveText("Valid protocol");
   await expect(
     page.locator('#preview [data-component="UntrustedWidget"]'),
@@ -78,7 +80,9 @@ test("keeps declarative actions disabled in the preview", async ({ page }) => {
     },
   };
 
-  await page.getByLabel("UI document JSON editor").fill(JSON.stringify(document));
+  await page
+    .getByLabel("UI document JSON editor")
+    .fill(JSON.stringify(document));
   await expect(page.locator("#preview button")).toHaveText("Save");
   await expect(page.locator("#preview button")).toBeDisabled();
 });

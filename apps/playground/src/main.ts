@@ -66,7 +66,10 @@ const previewDirection =
 let selectedSample = "employee-form";
 let lastValidDocument: UiDocument | undefined;
 
-function appendText(parent: HTMLElement, value: unknown): void {
+export function appendText(
+  parent: { textContent: string | null },
+  value: unknown,
+): void {
   if (typeof value === "string" || typeof value === "number") {
     parent.textContent = String(value);
   }

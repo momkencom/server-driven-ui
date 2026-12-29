@@ -1,10 +1,17 @@
 import "reflect-metadata";
 import * as nest from "@nestjs/common";
-import type { INestApplication, CanActivate, ExecutionContext } from "@nestjs/common";
+import type {
+  INestApplication,
+  CanActivate,
+  ExecutionContext,
+} from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import request from "supertest";
 import { describe, expect, it, vi, beforeAll, afterAll } from "vitest";
-import { createNestSduiModule, type NestCommonAdapter } from "./nest-adapter.js";
+import {
+  createNestSduiModule,
+  type NestCommonAdapter,
+} from "./nest-adapter.js";
 import { NestSduiService } from "./sdui.service.js";
 
 const document = {
@@ -20,7 +27,9 @@ const actionDefinition = {
   id: "employee.create",
   label: { en: "Create employee", ar: "إنشاء موظف" },
   permission: "employees.create",
-  input: [{ name: "name", type: "string" as const, required: true, maxLength: 80 }],
+  input: [
+    { name: "name", type: "string" as const, required: true, maxLength: 80 },
+  ],
   idempotency: "required" as const,
   destructive: false,
   audit: true,
@@ -33,7 +42,9 @@ describe("NestJS HTTP integration", () => {
 
   const authGuard: CanActivate = {
     canActivate(context: ExecutionContext) {
-      const req = context.switchToHttp().getRequest<{ headers: Record<string, string> }>();
+      const req = context
+        .switchToHttp()
+        .getRequest<{ headers: Record<string, string> }>();
       return req.headers["x-user"] === "demo-user";
     },
   };
@@ -41,7 +52,8 @@ describe("NestJS HTTP integration", () => {
   const service = new NestSduiService({
     documents: {
       get: async (documentId, context) => {
-        if (context.tenantId !== "tenant-1") throw new nest.ForbiddenException();
+        if (context.tenantId !== "tenant-1")
+          throw new nest.ForbiddenException();
         return { ...document, id: documentId };
       },
     },
@@ -57,7 +69,8 @@ describe("NestJS HTTP integration", () => {
       if (context.tenantId !== "tenant-1") throw new nest.ForbiddenException();
     },
     authorizeAction: (context) => {
-      if (context.principal !== "demo-user") throw new nest.ForbiddenException();
+      if (context.principal !== "demo-user")
+        throw new nest.ForbiddenException();
     },
     audit,
   });

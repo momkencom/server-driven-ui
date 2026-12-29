@@ -65,6 +65,9 @@ describe("createNestSduiController", () => {
     expect(routes).toEqual([
       { method: "getDocument", path: "GET documents/:documentId" },
       { method: "executeAction", path: "POST actions/:actionId" },
+      { method: "searchLov", path: "POST queries/lov/search" },
+      { method: "hydrateLov", path: "POST queries/lov/hydrate" },
+      { method: "queryGrid", path: "POST queries/grid" },
     ]);
     expect(parameters).toEqual(
       expect.arrayContaining([
@@ -73,6 +76,12 @@ describe("createNestSduiController", () => {
         { method: "executeAction", kind: "param:actionId", index: 0 },
         { method: "executeAction", kind: "body", index: 1 },
         { method: "executeAction", kind: "request", index: 2 },
+        { method: "searchLov", kind: "body", index: 0 },
+        { method: "searchLov", kind: "request", index: 1 },
+        { method: "hydrateLov", kind: "body", index: 0 },
+        { method: "hydrateLov", kind: "request", index: 1 },
+        { method: "queryGrid", kind: "body", index: 0 },
+        { method: "queryGrid", kind: "request", index: 1 },
       ]),
     );
     expect(common.UseGuards).toHaveBeenCalledWith("AuthGuard");

@@ -84,10 +84,37 @@ pnpm --filter @momken/sdui-nestjs test
 
 | Method | Path                          | Purpose                                                                                                           |
 | ------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| GET    | `/sdui/documents/:documentId` | Authorize and return a validated protocol v1.0 document.                                                          |
-| POST   | `/sdui/actions/:actionId`     | Validate a registered action request, authorize it, execute the trusted handler, and audit successful completion. |
+| GET    | `/sdui/documents/:documentId` | Authorize and return a validated protocol v1.0 document. |
+| POST   | `/sdui/actions/:actionId` | Validate, authorize, execute, and audit a registered action. |
+| POST   | `/sdui/queries/lov/search` | Authorize and search a registered remote LOV source. |
+| POST   | `/sdui/queries/lov/hydrate` | Authorize and hydrate previously selected LOV values. |
+| POST   | `/sdui/queries/grid` | Authorize and execute a registered server-side grid query. |
 
 Use `createNestSduiController(common, guards)` directly when the application wants to register the controller in its own module. The service can also be used without the generated controller.
+
+## Request-scoped query integration
+
+Configure both `createQueryService` and `authorizeQuery` to enable the three query endpoints. The factory receives the authenticated request context and must create a query service scoped to that request's tenant and actor. This avoids capturing one tenant in a singleton service. The authorization callback must enforce the host application's model, row, and field-level ACL before the provider is called.
+
+```ts
+const service = new NestSduiService({
+  // documents, actions, createContext, authorizeDocument, authorizeAction...
+  createQueryService: (context) =>
+    createEduErpQueryService({
+      provider: eduErpQueryProvider,
+      scope: {
+        tenantId: requireTenantId(context),
+        actorId: requireActorId(context),
+      },
+      lovSources: registeredLovSources,
+      grids: registeredGrids,
+    }),
+  authorizeQuery: (context, operation, sourceId) =>
+    authorizationService.assertCanQuery(context, operation, sourceId),
+});
+```
+
+The example assumes the host supplies `createEduErpQueryService` and its trusted provider. Do not derive tenant or actor identity from the query body. Query endpoints are disabled (404) unless both callbacks are configured.
 
 ## Action request
 
@@ -106,7 +133,8 @@ The route action ID must match the body action ID. The request is checked agains
 
 - The host application owns authentication, session handling, tenant resolution, guards, and authorization policies.
 - `createContext` must derive principal and tenant from trusted server-side request state. Never accept client-supplied principal or tenant identifiers as authority.
-- Authorization callbacks run before document retrieval or action execution. They must enforce tenant, record, field, and permission checks appropriate to the operation.
+- Authorization callbacks run before document retrieval, action execution, or query provider execution. Query services are created from each authenticated request context; never reuse a tenant-scoped instance across tenants.
+- Query source identifiers are logical allow-listed IDs, never client-supplied URLs. The host authorization callback must enforce model, row, field, tenant, and permission checks for every query.
 - Action handlers are registered by trusted application code. The server document cannot register or supply executable handlers.
 - The adapter validates documents with `parseUiDocument` before returning them and validates action requests with the shared action contract.
 - Idempotency storage, audit durability, transactions, rate limits, and workflow state remain responsibilities of the host application.

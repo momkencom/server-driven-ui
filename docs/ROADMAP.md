@@ -156,6 +156,15 @@
 - [ ] Add a real Edu-ERP API/database integration fixture for `detail_tabs`, remote LOV, and server-side data-grid pagination.
 - [ ] Validate the adapter against Edu-ERP NestJS authorization and tenant-scope integration tests.
 
+## P14.1 — Request-scoped NestJS query endpoints
+
+- [x] Add optional NestJS routes for remote LOV search, selected-value hydration, and server-side grid queries.
+- [x] Require both a request-scoped query-service factory and host authorization callback; endpoints fail closed when either is absent.
+- [x] Derive query service scope from the authenticated request context per request rather than capturing a process-wide tenant.
+- [x] Authorize the logical source identifier before invoking the query provider; reject malformed bodies and URL-like source identifiers.
+- [x] Add service and controller registration tests for request scoping, authorization ordering, and all query routes.
+- [ ] Verify the NestJS query routes against Edu-ERP's real NestJS guards, metadata ACL, row rules, and provider implementation.
+
 ## P15 — Versioning and stable release
 
 A phase is complete only when its acceptance criteria, tests, documentation, and CI checks are verified. Items marked as partial or blocked must not be represented as complete.

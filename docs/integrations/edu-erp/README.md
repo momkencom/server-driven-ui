@@ -61,6 +61,12 @@ schemas or registries.
   React 19 and Radix/Manara components. Do not introduce a second visual
   design system.
 
+## NestJS query endpoint bridge
+
+The reusable NestJS adapter now exposes optional POST endpoints for remote LOV search, selected-value hydration, and server-side grid queries. Enable them only by supplying both a request-scoped query-service factory and a host authorization callback. The factory receives the authenticated request context and must derive tenant and actor scope from trusted server state. The authorization callback must apply the existing Edu-ERP model, field, row, branch, and tenant rules before the provider executes.
+
+This is an integration seam, not a completed Edu-ERP connection: no Edu-ERP database provider is registered in this repository, and no production endpoint is enabled by default. The host must map each logical source ID to an application-owned provider and must never interpret client fields as SQL identifiers or raw query fragments.
+
 ## Known compatibility gaps to close
 
 1. **Detail Tabs:** Edu-ERP schema accepts `detail_tabs`, but the current

@@ -127,14 +127,14 @@ function assertBoundedString(
 
 function validateOption(value: unknown): EduErpLovOption {
   if (!isRecord(value) || typeof value["value"] !== "string" || !value["value"] ||
-      !isRecord(value["label"]) || typeof value["label"].en !== "string" ||
-      typeof value["label"].ar !== "string") {
+      !isRecord(value["label"]) || typeof value["label"]["en"] !== "string" ||
+      typeof value["label"]["ar"] !== "string") {
     throw new TypeError("LOV provider returned an invalid option.");
   }
   if (value["description"] !== undefined &&
       (!isRecord(value["description"]) ||
-       typeof value["description"].en !== "string" ||
-       typeof value["description"].ar !== "string")) {
+       typeof value["description"]["en"] !== "string" ||
+       typeof value["description"]["ar"] !== "string")) {
     throw new TypeError("LOV provider returned an invalid description.");
   }
   if (value["disabled"] !== undefined && typeof value["disabled"] !== "boolean") {

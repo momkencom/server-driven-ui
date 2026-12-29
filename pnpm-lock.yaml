@@ -127,6 +127,19 @@ importers:
         specifier: ^3.2.4
         version: 3.2.7(@types/node@26.6.12)
 
+  packages/edu-erp-adapter:
+    dependencies:
+      '@momken/sdui-core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.2.4
+        version: 3.2.7(@types/node@26.6.12)
+
   packages/forms:
     dependencies:
       '@momken/sdui-core':

@@ -131,7 +131,7 @@
 - [x] Add a protocol fixture composing native controls, Dialog, Select, DropdownMenu, and Tabs; validate it in the playground test suite.
 - [x] Document the Storybook workspace boundary, dependency/lockfile requirements, and story acceptance matrix.
 - [ ] Add a runnable Storybook workspace with documented stories for the complete component catalog and accessibility interaction examples.
-- [ ] Add browser-level interaction tests for editing, invalid JSON, preview isolation, and responsive behavior.
+- [x] Add Playwright browser tests for editing, invalid JSON, preview isolation, inert actions, and responsive desktop/mobile behavior.
 - [x] Integrate the production React renderer into the playground through an application-owned component registry; keep action descriptors inert.
 - [ ] Integrate the accessible Radix-backed primitives after browser-level interaction and accessibility coverage is available.
 

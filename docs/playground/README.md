@@ -47,7 +47,22 @@ See [the playground app guide](../../apps/playground/README.md) for feature and 
 - [x] Add Arabic RTL and English LTR preview controls.
 - [x] Add unit tests for invalid JSON, schema errors, and defensive document bounds.
 - [x] Verify install, formatting, typecheck, tests, and builds in CI run `52413508205`.
-- [ ] Add browser-level interaction and responsive tests.
+- [x] Add Playwright browser tests for valid RTL rendering, invalid JSON clearing, untrusted component isolation, inert actions, and responsive desktop/mobile layout.
 - [ ] Add Storybook with documented stories for the complete component catalog.
 - [x] Integrate the production React renderer into the playground through an application-owned component registry; keep action descriptors inert.
 - [ ] Integrate the accessible Radix-backed primitives after browser-level interaction and accessibility coverage is available.
+
+## Browser-level verification
+
+Install the Chromium browser once, then run the end-to-end suite:
+
+```bash
+pnpm --filter @momken/sdui-playground exec playwright install chromium
+pnpm --filter @momken/sdui-playground test:e2e
+```
+
+The Playwright suite runs against the Vite development server and covers the
+Arabic RTL preview, invalid-document clearing, inert unknown components,
+inert action descriptors, and desktop/mobile panel layout. CI installs
+Chromium with system dependencies before running the same suite. These tests
+verify browser behavior; they do not constitute a WCAG conformance audit.

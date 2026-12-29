@@ -26,15 +26,17 @@ const service = createEduErpQueryService({
   provider,
   scope: { tenantId: "tenant-authenticated", actorId: "user-1" },
   lovSources: [{ sourceId: "departments", pageSize: 20, cacheTtlMs: 1000 }],
-  grids: [{
-    dataSourceId: "students.read",
-    rowIdField: "id",
-    columns: [
-      { field: "name", sortable: true, filterable: true },
-      { field: "createdAt", sortable: true, filterable: false },
-    ],
-    maxPageSize: 50,
-  }],
+  grids: [
+    {
+      dataSourceId: "students.read",
+      rowIdField: "id",
+      columns: [
+        { field: "name", sortable: true, filterable: true },
+        { field: "createdAt", sortable: true, filterable: false },
+      ],
+      maxPageSize: 50,
+    },
+  ],
 });
 
 describe("Edu-ERP query service", () => {
@@ -46,12 +48,14 @@ describe("Edu-ERP query service", () => {
     });
 
     expect(page.items[0]?.value).toBe("dept-1");
-    expect(provider.searchLov).toHaveBeenCalledWith(expect.objectContaining({
-      tenantId: "tenant-authenticated",
-      actorId: "user-1",
-      sourceId: "departments",
-      query: "sci",
-    }));
+    expect(provider.searchLov).toHaveBeenCalledWith(
+      expect.objectContaining({
+        tenantId: "tenant-authenticated",
+        actorId: "user-1",
+        sourceId: "departments",
+        query: "sci",
+      }),
+    );
   });
 
   it("hydrates only requested selected LOV values and rejects provider extras", async () => {
@@ -61,18 +65,22 @@ describe("Edu-ERP query service", () => {
       locale: "ar",
     });
     expect(result.items).toHaveLength(1);
-    expect(provider.hydrateLovSelection).toHaveBeenCalledWith(expect.objectContaining({
-      tenantId: "tenant-authenticated",
-      values: ["dept-1"],
-    }));
+    expect(provider.hydrateLovSelection).toHaveBeenCalledWith(
+      expect.objectContaining({
+        tenantId: "tenant-authenticated",
+        values: ["dept-1"],
+      }),
+    );
   });
 
   it("rejects unknown remote LOV source identifiers", async () => {
-    await expect(service.searchLov({
-      sourceId: "https://evil.example",
-      query: "",
-      locale: "en",
-    })).rejects.toThrow("Unknown LOV source");
+    await expect(
+      service.searchLov({
+        sourceId: "https://evil.example",
+        query: "",
+        locale: "en",
+      }),
+    ).rejects.toThrow("Unknown LOV source");
   });
 
   it("validates cursor grid requests against registered columns", async () => {
@@ -85,19 +93,23 @@ describe("Edu-ERP query service", () => {
       filters: [{ field: "name", operator: "contains", value: "ali" }],
     });
     expect(page.nextCursor).toBe("opaque-next");
-    expect(provider.queryGrid).toHaveBeenCalledWith(expect.objectContaining({
-      tenantId: "tenant-authenticated",
-      cursor: "cursor-1",
-      search: "ali",
-    }));
+    expect(provider.queryGrid).toHaveBeenCalledWith(
+      expect.objectContaining({
+        tenantId: "tenant-authenticated",
+        cursor: "cursor-1",
+        search: "ali",
+      }),
+    );
   });
 
   it("rejects sorting or filtering on fields outside the server allowlist", async () => {
-    await expect(service.queryGrid({
-      dataSourceId: "students.read",
-      pageSize: 25,
-      sort: [{ field: "salary", direction: "desc" }],
-    })).rejects.toThrow("not sortable");
+    await expect(
+      service.queryGrid({
+        dataSourceId: "students.read",
+        pageSize: 25,
+        sort: [{ field: "salary", direction: "desc" }],
+      }),
+    ).rejects.toThrow("not sortable");
   });
 
   it("rejects malformed provider responses and duplicate row IDs", async () => {
@@ -111,16 +123,20 @@ describe("Edu-ERP query service", () => {
     const badService = createEduErpQueryService({
       provider: badProvider,
       scope: { tenantId: "tenant-authenticated", actorId: "user-1" },
-      grids: [{
-        dataSourceId: "students.read",
-        rowIdField: "id",
-        columns: [{ field: "name", sortable: true, filterable: true }],
-        maxPageSize: 50,
-      }],
+      grids: [
+        {
+          dataSourceId: "students.read",
+          rowIdField: "id",
+          columns: [{ field: "name", sortable: true, filterable: true }],
+          maxPageSize: 50,
+        },
+      ],
     });
-    await expect(badService.queryGrid({
-      dataSourceId: "students.read",
-      pageSize: 10,
-    })).rejects.toThrow("unique");
+    await expect(
+      badService.queryGrid({
+        dataSourceId: "students.read",
+        pageSize: 10,
+      }),
+    ).rejects.toThrow("unique");
   });
 });

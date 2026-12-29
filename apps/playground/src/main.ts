@@ -2,7 +2,7 @@ import { type UiDocument, type UiNode } from "@momken/sdui-core";
 import dashboardFixture from "../../../examples/documents/dashboard.json";
 import dataGridFixture from "../../../examples/documents/data-grid.json";
 import employeeFormFixture from "../../../examples/documents/employee-form.json";
-import { validateDocumentText } from "./document.js";
+import { derivePlaygroundState } from "./playground-state.js";
 import { appendText } from "./safe-text.js";
 import "./style.css";
 
@@ -65,7 +65,6 @@ const meta = app.querySelector<HTMLSpanElement>("#document-meta")!;
 const previewDirection =
   app.querySelector<HTMLSpanElement>("#preview-direction")!;
 let selectedSample = "employee-form";
-let lastValidDocument: UiDocument | undefined;
 
 function renderNode(node: UiNode): HTMLElement {
   const props = node.props ?? {};
@@ -164,34 +163,29 @@ function renderNode(node: UiNode): HTMLElement {
   }
 }
 
-function updatePreview(documentValue: UiDocument): void {
-  const direction =
-    directionSelect.value === "auto"
-      ? documentValue.direction
-      : directionSelect.value;
-  preview.dir = direction === "auto" ? "ltr" : direction;
+function updatePreview(documentValue: UiDocument, direction: "ltr" | "rtl"): void {
+  preview.dir = direction;
   preview.replaceChildren(renderNode(documentValue.root));
   previewDirection.textContent = direction.toUpperCase();
 }
 
 function validateAndRender(): void {
-  const result = validateDocumentText(editor.value);
-  if (!result.ok) {
-    lastValidDocument = undefined;
+  const state = derivePlaygroundState(editor.value, directionSelect.value as "auto" | "ltr" | "rtl");
+  if (!state.validation.ok) {
     status.className = "status status-error";
     status.textContent = "Invalid document";
-    errorPanel.textContent = result.error;
+    errorPanel.textContent = state.validation.error;
     meta.textContent = "Document not rendered";
     preview.replaceChildren();
+    previewDirection.textContent = "—";
     return;
   }
 
-  lastValidDocument = result.document;
   status.className = "status status-valid";
   status.textContent = "Valid protocol";
   errorPanel.textContent = "";
-  meta.textContent = `${result.document.id} · ${result.document.locale}`;
-  updatePreview(result.document);
+  meta.textContent = `${state.validation.document.id} · ${state.validation.document.locale}`;
+  updatePreview(state.validation.document, state.direction);
 }
 
 function loadSample(id: string): void {
@@ -202,9 +196,7 @@ function loadSample(id: string): void {
 }
 
 editor.addEventListener("input", validateAndRender);
-directionSelect.addEventListener("change", () => {
-  if (lastValidDocument) updatePreview(lastValidDocument);
-});
+directionSelect.addEventListener("change", validateAndRender);
 sampleSelect.addEventListener("change", () => loadSample(sampleSelect.value));
 app
   .querySelector<HTMLButtonElement>("#reset")

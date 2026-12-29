@@ -176,7 +176,11 @@ describe("createAccessiblePrimitives", () => {
       ["DialogOverlay", "Dialog.Overlay", catalog.DialogOverlay],
       ["DialogContent", "Dialog.Content", catalog.DialogContent],
       ["DialogTitle", "Dialog.Title", catalog.DialogTitle],
-      ["DialogDescription", "Dialog.Description", catalog.DialogDescription],
+      [
+        "DialogDescription",
+        "Dialog.Description",
+        catalog.DialogDescription,
+      ],
       ["DialogClose", "Dialog.Close", catalog.DialogClose],
       ["Select", "Select.Root", catalog.Select],
       ["SelectTrigger", "Select.Trigger", catalog.SelectTrigger],
@@ -184,10 +188,22 @@ describe("createAccessiblePrimitives", () => {
       ["SelectContent", "Select.Content", catalog.SelectContent],
       ["SelectItem", "Select.Item", catalog.SelectItem],
       ["DropdownMenu", "DropdownMenu.Root", catalog.DropdownMenu],
-      ["DropdownMenuTrigger", "DropdownMenu.Trigger", catalog.DropdownMenuTrigger],
-      ["DropdownMenuContent", "DropdownMenu.Content", catalog.DropdownMenuContent],
+      [
+        "DropdownMenuTrigger",
+        "DropdownMenu.Trigger",
+        catalog.DropdownMenuTrigger,
+      ],
+      [
+        "DropdownMenuContent",
+        "DropdownMenu.Content",
+        catalog.DropdownMenuContent,
+      ],
       ["DropdownMenuItem", "DropdownMenu.Item", catalog.DropdownMenuItem],
-      ["DropdownMenuSeparator", "DropdownMenu.Separator", catalog.DropdownMenuSeparator],
+      [
+        "DropdownMenuSeparator",
+        "DropdownMenu.Separator",
+        catalog.DropdownMenuSeparator,
+      ],
       ["Tabs", "Tabs.Root", catalog.Tabs],
       ["TabsList", "Tabs.List", catalog.TabsList],
       ["TabsTrigger", "Tabs.Trigger", catalog.TabsTrigger],
@@ -228,5 +244,4 @@ describe("createAccessiblePrimitives", () => {
       "data-sdui-primitive": "tabs-trigger",
     });
   });
-
 });

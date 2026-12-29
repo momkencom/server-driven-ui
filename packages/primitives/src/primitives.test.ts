@@ -166,4 +166,67 @@ describe("createAccessiblePrimitives", () => {
       "Missing required Radix primitive: Label.Root",
     );
   });
+
+  it("exposes every Dialog, Select, DropdownMenu, and Tabs part from the host adapter", () => {
+    const catalog = primitives();
+    const bindings = [
+      ["Dialog", "Dialog.Root", catalog.Dialog],
+      ["DialogTrigger", "Dialog.Trigger", catalog.DialogTrigger],
+      ["DialogPortal", "Dialog.Portal", catalog.DialogPortal],
+      ["DialogOverlay", "Dialog.Overlay", catalog.DialogOverlay],
+      ["DialogContent", "Dialog.Content", catalog.DialogContent],
+      ["DialogTitle", "Dialog.Title", catalog.DialogTitle],
+      ["DialogDescription", "Dialog.Description", catalog.DialogDescription],
+      ["DialogClose", "Dialog.Close", catalog.DialogClose],
+      ["Select", "Select.Root", catalog.Select],
+      ["SelectTrigger", "Select.Trigger", catalog.SelectTrigger],
+      ["SelectValue", "Select.Value", catalog.SelectValue],
+      ["SelectContent", "Select.Content", catalog.SelectContent],
+      ["SelectItem", "Select.Item", catalog.SelectItem],
+      ["DropdownMenu", "DropdownMenu.Root", catalog.DropdownMenu],
+      ["DropdownMenuTrigger", "DropdownMenu.Trigger", catalog.DropdownMenuTrigger],
+      ["DropdownMenuContent", "DropdownMenu.Content", catalog.DropdownMenuContent],
+      ["DropdownMenuItem", "DropdownMenu.Item", catalog.DropdownMenuItem],
+      ["DropdownMenuSeparator", "DropdownMenu.Separator", catalog.DropdownMenuSeparator],
+      ["Tabs", "Tabs.Root", catalog.Tabs],
+      ["TabsList", "Tabs.List", catalog.TabsList],
+      ["TabsTrigger", "Tabs.Trigger", catalog.TabsTrigger],
+      ["TabsContent", "Tabs.Content", catalog.TabsContent],
+    ] as const;
+
+    for (const [name, source, component] of bindings) {
+      const rendered = component({ children: name }) as ElementNode;
+      expect(rendered.type, name).toBe(Radix[source]);
+      expect(rendered.props?.["data-sdui-primitive"], name).toBeDefined();
+      expect(rendered.children, name).toEqual([name]);
+    }
+  });
+
+  it("flattens nested children while preserving explicit class names", () => {
+    const result = primitives().DialogContent({
+      className: "custom-content",
+      children: ["First", ["Second", null, false, ["Third"]]],
+    }) as ElementNode;
+
+    expect(result.props?.className).toContain("sdui-dialog-content");
+    expect(result.props?.className).toContain("custom-content");
+    expect(result.children).toEqual(["First", "Second", "Third"]);
+  });
+
+  it("preserves ARIA and data attributes on composite primitives", () => {
+    const result = primitives().TabsTrigger({
+      value: "overview",
+      "aria-label": "Overview tab",
+      "data-testid": "overview-trigger",
+      children: "Overview",
+    }) as ElementNode;
+
+    expect(result.props).toMatchObject({
+      value: "overview",
+      "aria-label": "Overview tab",
+      "data-testid": "overview-trigger",
+      "data-sdui-primitive": "tabs-trigger",
+    });
+  });
+
 });

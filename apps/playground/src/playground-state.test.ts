@@ -12,7 +12,7 @@ describe("derivePlaygroundState", () => {
     expect(state.validation.ok).toBe(true);
     expect(state.direction).toBe("rtl");
     if (state.validation.ok) {
-      expect(state.validation.document.id).toBe("employee.form");
+      expect(state.validation.document.id).toBe("employees.create");
     }
   });
 

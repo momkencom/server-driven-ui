@@ -11,7 +11,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:e2e": "playwright test --config playwright.config.ts",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build --output-dir storybook-static"
+    "build-storybook": "storybook build --config-dir ../../.storybook --output-dir storybook-static"
   },
   "dependencies": {
     "@momken/sdui-core": "workspace:*",

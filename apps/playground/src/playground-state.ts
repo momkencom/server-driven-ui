@@ -17,7 +17,7 @@ export type PlaygroundState =
 
 /**
  * Derive all renderable editor state from the current source and direction
- * override. Invalid input deliberately carries no document or preview direction.
+ * override. Invalid input deliberately carries no document, direction, or locale.
  */
 export function derivePlaygroundState(
   source: string,

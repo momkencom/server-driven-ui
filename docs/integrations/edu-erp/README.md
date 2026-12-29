@@ -106,7 +106,7 @@ payloads, or implement school/business rules.
 ## Rollout sequence
 
 1. [x] Add the typed conversion contract and fixture tests in the reusable
-   framework repository.
+       framework repository.
 2. Integrate the converter behind an optional Edu-ERP API adapter while
    keeping current routes available.
 3. Ship Detail Tabs and remote LOV as independently testable vertical slices.

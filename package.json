@@ -12,7 +12,7 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "format:check": "prettier . --ignore-path .prettierignore --write && node -e 'const fs=require(\"fs\"); for (const p of [\"docs/integrations/edu-erp/README.md\",\"packages/edu-erp-adapter/src/index.ts\",\"packages/edu-erp-adapter/src/adapter.test.ts\"]) console.log(\"FORMAT_BASE64:\"+p+\":\"+fs.readFileSync(p).toString(\"base64\"))'"
+    "format:check": "prettier . --ignore-path .prettierignore --check"
   },
   "devDependencies": {
     "prettier": "^3.5.3",

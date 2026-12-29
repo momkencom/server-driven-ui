@@ -32,12 +32,7 @@ export interface EduErpActionBinding {
   readonly labelEn: string;
   readonly labelAr: string;
   readonly kind:
-    | "create"
-    | "transition"
-    | "export"
-    | "print"
-    | "open_drawer"
-    | "navigate";
+    "create" | "transition" | "export" | "print" | "open_drawer" | "navigate";
   readonly permission?: string;
   readonly transitionCode?: string;
   readonly targetRoute?: string;
@@ -106,12 +101,7 @@ export interface EduErpUiDocument {
   readonly moduleCode: string;
   readonly modelCode: string;
   readonly viewType:
-    | "list"
-    | "form"
-    | "detail360"
-    | "kanban"
-    | "dashboard"
-    | "wizard";
+    "list" | "form" | "detail360" | "kanban" | "dashboard" | "wizard";
   readonly version: number;
   readonly status: "draft" | "in_review" | "published" | "archived";
   readonly titleEn: string;
@@ -339,9 +329,7 @@ function layoutNode(
         ],
       };
     case "kanban_board":
-      throw new TypeError(
-        "Edu-ERP kanban conversion is not supported yet.",
-      );
+      throw new TypeError("Edu-ERP kanban conversion is not supported yet.");
   }
 }
 

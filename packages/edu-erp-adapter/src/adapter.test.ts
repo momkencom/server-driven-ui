@@ -102,9 +102,7 @@ describe("convertEduErpDocument", () => {
     );
     expect(
       result.root.children?.[1]?.children?.[0]?.children?.[0]?.component,
-    ).toBe(
-      "TabsTrigger",
-    );
+    ).toBe("TabsTrigger");
     expect(result.root.children?.[1]?.children?.[1]?.component).toBe(
       "TabsContent",
     );

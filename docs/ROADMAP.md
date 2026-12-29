@@ -119,12 +119,15 @@
 
 - [x] Define the playground workflow, security requirements, and acceptance criteria.
 - [x] Add protocol v1.0 JSON examples for an Arabic RTL employee form, English LTR data grid, and Arabic RTL dashboard.
-- [ ] Add a runnable browser-based JSON editor with live schema validation.
-- [ ] Add safe preview backed by a trusted application component registry.
-- [ ] Add Arabic RTL and English LTR preview controls.
-- [ ] Add browser tests for editing, invalid JSON, schema errors, and preview isolation.
-- [ ] Add Storybook with documented stories for the component catalog and accessibility interaction examples.
-- [ ] Verify frozen-lockfile install, formatting, typecheck, tests, and builds after the app additions.
+- [x] Add a runnable Vite browser app with a local JSON editor, sample selector, copy/reset controls, and immediate schema validation.
+- [x] Add a trusted preview allow-list for the documented component subset; unknown components render as inert labels.
+- [x] Add automatic, RTL, and LTR preview direction controls.
+- [x] Keep action descriptors inert, disable preview controls, render untrusted values as text, and enforce 256 KiB / 32-level / 500-node playground limits.
+- [x] Add validation tests for maintained fixtures, malformed JSON, unsupported protocol versions, and byte/depth/node limits (6 playground tests).
+- [x] Verify frozen-lockfile install, Prettier, typecheck, all tests, and builds in GitHub Actions CI run 52413508205.
+- [ ] Add browser-level interaction tests for editing, invalid JSON, preview isolation, and responsive behavior.
+- [ ] Add Storybook with documented stories for the complete component catalog and accessibility interaction examples.
+- [ ] Integrate the production React renderer and accessible primitives into a richer preview without weakening the fixed registry boundary.
 
 ## P13 — Security, accessibility, and performance hardening
 

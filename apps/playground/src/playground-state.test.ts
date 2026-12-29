@@ -30,6 +30,7 @@ describe("derivePlaygroundState", () => {
       expect(invalid.validation.ok).toBe(false);
       expect(invalid.direction).toBeUndefined();
       expect(invalid.locale).toBeUndefined();
+      expect(invalid).toHaveProperty("locale", undefined);
       expect("document" in invalid).toBe(false);
     },
   );

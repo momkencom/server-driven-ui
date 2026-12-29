@@ -16,7 +16,9 @@ describe("derivePlaygroundState", () => {
     }
   });
 
-  it("does not retain a renderable document after the source becomes invalid", () => {
+  it(
+    "does not retain a renderable document after the source becomes invalid",
+    () => {
     const valid = derivePlaygroundState(JSON.stringify(employeeForm), "auto");
     const invalid = derivePlaygroundState("{", "auto");
 
@@ -24,7 +26,8 @@ describe("derivePlaygroundState", () => {
     expect(invalid.validation.ok).toBe(false);
     expect(invalid.direction).toBeUndefined();
     expect("document" in invalid).toBe(false);
-  });
+    },
+  );
 
   it("applies an explicit RTL or LTR override over the document direction", () => {
     const documentValue = { direction: "rtl" as const };

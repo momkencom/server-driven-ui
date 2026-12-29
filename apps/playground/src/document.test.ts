@@ -65,10 +65,13 @@ describe("validateDocumentText", () => {
   });
 
   it("rejects excessive node counts", () => {
-    const children = Array.from({ length: MAX_DOCUMENT_NODES }, (_, index) => ({
-      id: `node-${index}`,
-      component: "Text",
-    }));
+    const children = Array.from(
+      { length: MAX_DOCUMENT_NODES },
+      (_, index) => ({
+        id: `node-${index}`,
+        component: "Text",
+      }),
+    );
     const result = validateDocumentText(
       JSON.stringify({
         protocolVersion: "1.0",

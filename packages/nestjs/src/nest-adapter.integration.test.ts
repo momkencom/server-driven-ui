@@ -19,6 +19,7 @@ const document = {
   id: "employee-list",
   locale: "en",
   direction: "ltr",
+  theme: { mode: "system", density: "comfortable" },
   root: { id: "root", component: "Page" },
 };
 

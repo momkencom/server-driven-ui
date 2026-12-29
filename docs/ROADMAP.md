@@ -126,6 +126,7 @@
 - [x] Add validation tests for maintained fixtures, malformed JSON, unsupported protocol versions, and byte/depth/node limits (6 playground tests).
 - [x] Verify frozen-lockfile install, Prettier, typecheck, all tests, and builds in GitHub Actions CI run 52413508205.
 - [x] Publish a framework-agnostic accessible primitive catalog covering all exported controls and composite parts.
+- [x] Add a protocol fixture composing native controls, Dialog, Select, DropdownMenu, and Tabs; validate it in the playground test suite.
 - [x] Document the Storybook workspace boundary, dependency/lockfile requirements, and story acceptance matrix.
 - [ ] Add a runnable Storybook workspace with documented stories for the complete component catalog and accessibility interaction examples.
 - [ ] Add browser-level interaction tests for editing, invalid JSON, preview isolation, and responsive behavior.

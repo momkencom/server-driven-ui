@@ -19,22 +19,28 @@ describe("derivePlaygroundState", () => {
   it(
     "does not retain a renderable document after the source becomes invalid",
     () => {
-    const valid = derivePlaygroundState(JSON.stringify(employeeForm), "auto");
-    const invalid = derivePlaygroundState("{", "auto");
+      const valid = derivePlaygroundState(
+        JSON.stringify(employeeForm),
+        "auto",
+      );
+      const invalid = derivePlaygroundState("{", "auto");
 
-    expect(valid.validation.ok).toBe(true);
-    expect(invalid.validation.ok).toBe(false);
-    expect(invalid.direction).toBeUndefined();
-    expect("document" in invalid).toBe(false);
+      expect(valid.validation.ok).toBe(true);
+      expect(invalid.validation.ok).toBe(false);
+      expect(invalid.direction).toBeUndefined();
+      expect("document" in invalid).toBe(false);
     },
   );
 
-  it("applies an explicit RTL or LTR override over the document direction", () => {
-    const documentValue = { direction: "rtl" as const };
+  it(
+    "applies an explicit RTL or LTR override over the document direction",
+    () => {
+      const documentValue = { direction: "rtl" as const };
 
-    expect(resolvePreviewDirection(documentValue, "ltr")).toBe("ltr");
-    expect(resolvePreviewDirection(documentValue, "rtl")).toBe("rtl");
-  });
+      expect(resolvePreviewDirection(documentValue, "ltr")).toBe("ltr");
+      expect(resolvePreviewDirection(documentValue, "rtl")).toBe("rtl");
+    },
+  );
 
   it("uses the document direction when the override is automatic", () => {
     expect(resolvePreviewDirection({ direction: "rtl" }, "auto")).toBe("rtl");

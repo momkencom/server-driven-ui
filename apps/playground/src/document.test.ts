@@ -86,4 +86,76 @@ describe("validateDocumentText", () => {
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.error).toContain("node limit");
   });
+
+  it("accepts a document exactly at the configured byte limit", () => {
+    const base = JSON.stringify(employeeForm);
+    const baseBytes = new TextEncoder().encode(base).byteLength;
+    const source = base + " ".repeat(MAX_DOCUMENT_BYTES - baseBytes);
+
+    expect(new TextEncoder().encode(source).byteLength).toBe(MAX_DOCUMENT_BYTES);
+    expect(validateDocumentText(source).ok).toBe(true);
+  });
+
+  it("measures UTF-8 bytes rather than JavaScript string length", () => {
+    const source = " ".repeat(MAX_DOCUMENT_BYTES - 1) + "é";
+
+    expect(source.length).toBe(MAX_DOCUMENT_BYTES);
+    expect(new TextEncoder().encode(source).byteLength).toBe(
+      MAX_DOCUMENT_BYTES + 1,
+    );
+    const result = validateDocumentText(source);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain("byte limit");
+  });
+
+  it("accepts a tree exactly at the configured depth limit", () => {
+    const root: Record<string, unknown> = {
+      id: "depth-0",
+      component: "Stack",
+    };
+    let current = root;
+
+    for (let depth = 1; depth < MAX_DOCUMENT_DEPTH; depth += 1) {
+      const child: Record<string, unknown> = {
+        id: `depth-${depth}`,
+        component: "Stack",
+      };
+      current["children"] = [child];
+      current = child;
+    }
+
+    const result = validateDocumentText(
+      JSON.stringify({
+        protocolVersion: "1.0",
+        id: "depth-boundary",
+        locale: "en",
+        direction: "ltr",
+        root,
+      }),
+    );
+
+    expect(result.ok).toBe(true);
+  });
+
+  it("accepts a tree exactly at the configured node limit", () => {
+    const children = Array.from(
+      { length: MAX_DOCUMENT_NODES - 1 },
+      (_, index) => ({
+        id: `boundary-node-${index}`,
+        component: "Text",
+      }),
+    );
+    const result = validateDocumentText(
+      JSON.stringify({
+        protocolVersion: "1.0",
+        id: "node-boundary",
+        locale: "en",
+        direction: "ltr",
+        root: { id: "boundary-root", component: "Stack", children },
+      }),
+    );
+
+    expect(result.ok).toBe(true);
+  });
+
 });

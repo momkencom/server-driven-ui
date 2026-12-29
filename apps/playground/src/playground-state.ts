@@ -7,10 +7,12 @@ export type PlaygroundState =
   | {
       validation: Extract<DocumentValidation, { ok: true }>;
       direction: "ltr" | "rtl";
+      locale: string;
     }
   | {
       validation: Extract<DocumentValidation, { ok: false }>;
       direction: undefined;
+      locale: undefined;
     };
 
 /**
@@ -33,6 +35,7 @@ export function derivePlaygroundState(
       validation.document,
       directionOverride,
     ),
+    locale: validation.document.locale,
   };
 }
 

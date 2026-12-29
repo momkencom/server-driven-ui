@@ -53,6 +53,7 @@ describe("NestSduiService request-scoped data queries", () => {
 });
 
 describe("NestSduiService document and action paths", () => {
+  const context = { tenantId: "tenant-a", principal: "user-a" };
   it("authorizes before loading and validates a document", async () => {
     const get = vi.fn(() => doc);
     const authorizeDocument = vi.fn();

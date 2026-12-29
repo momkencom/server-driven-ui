@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import dashboard from "../../../examples/documents/dashboard.json";
+import componentCatalog from "../../../examples/documents/component-catalog.json";
 import employeeForm from "../../../examples/documents/employee-form.json";
 import {
   MAX_DOCUMENT_BYTES,
@@ -12,6 +13,13 @@ describe("validateDocumentText", () => {
   it("accepts maintained protocol v1.0 fixtures", () => {
     expect(validateDocumentText(JSON.stringify(employeeForm)).ok).toBe(true);
     expect(validateDocumentText(JSON.stringify(dashboard)).ok).toBe(true);
+    expect(validateDocumentText(JSON.stringify(componentCatalog)).ok).toBe(true);
+  });
+
+  it("accepts the composite primitive catalog fixture", () => {
+    const result = validateDocumentText(JSON.stringify(componentCatalog));
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.document.id).toBe("catalog.primitives");
   });
 
   it("rejects malformed JSON", () => {

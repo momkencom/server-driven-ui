@@ -131,6 +131,8 @@ export interface EduErpAdapterContext {
   readonly dataSourceId: string;
   /** Unsupported or unsafe expressions must return undefined. */
   readonly translateCondition?: (expression: string) => JsonValue | undefined;
+  /** Metric expressions must be translated by a trusted host; never eval document strings. */
+  readonly translateMetricExpression?: (expression: string) => JsonValue | undefined;
 }
 
 const IDENTIFIER = /^[A-Za-z][A-Za-z0-9_.:-]{0,95}$/;
@@ -226,14 +228,17 @@ function actionNode(
   action: EduErpActionBinding,
   locale: "ar" | "en",
 ): UiAction {
+  if (action.visibleWhen !== undefined) {
+    throw new TypeError(
+      `Conditional action visibility is not supported for "${action.code}".`,
+    );
+  }
+
   return {
     id: action.code,
     type: actionType(action.kind),
     label: locale === "ar" ? action.labelAr : action.labelEn,
     target: action.code,
-    ...(action.kind === "navigate" && action.targetRoute
-      ? { payload: { route: action.targetRoute } }
-      : {}),
   };
 }
 
@@ -247,11 +252,19 @@ function layoutNode(
         id: node.id,
         component: "MetricStrip",
         props: {
-          metrics: node.metrics.map((metric) => ({
-            label: context.locale === "ar" ? metric.labelAr : metric.labelEn,
-            expression: metric.valueExpr,
-            tone: metric.tone ?? "default",
-          })),
+          metrics: node.metrics.map((metric) => {
+            const value = context.translateMetricExpression?.(metric.valueExpr);
+            if (value === undefined) {
+              throw new TypeError(
+                `Unsupported Edu-ERP metric expression for "${metric.labelEn}".`,
+              );
+            }
+            return {
+              label: context.locale === "ar" ? metric.labelAr : metric.labelEn,
+              value,
+              tone: metric.tone ?? "default",
+            };
+          }),
         },
       };
     case "data_table":
@@ -289,24 +302,29 @@ function layoutNode(
       return {
         id: node.id,
         component: "Tabs",
-        children: node.tabs.flatMap((tab, index) => [
+        props: { defaultValue: node.tabs[0]?.id ?? "" },
+        children: [
           {
-            id: `${node.id}-trigger-${index}`,
-            component: "TabsTrigger",
-            props: {
-              value: tab.id,
-              label: context.locale === "ar" ? tab.labelAr : tab.labelEn,
-            },
+            id: `${node.id}-list`,
+            component: "TabsList",
+            children: node.tabs.map((tab, index) => ({
+              id: `${node.id}-trigger-${index}`,
+              component: "TabsTrigger",
+              props: {
+                value: tab.id,
+                label: context.locale === "ar" ? tab.labelAr : tab.labelEn,
+              },
+            })),
           },
-          {
+          ...node.tabs.map((tab, index) => ({
             id: `${node.id}-content-${index}`,
             component: "TabsContent",
             props: { value: tab.id },
             children: tab.fields.map((field, fieldIndex) =>
               fieldNode(field, fieldIndex, context),
             ),
-          },
-        ]),
+          })),
+        ],
       };
     case "kanban_board":
       throw new TypeError(
@@ -323,8 +341,10 @@ export function convertEduErpDocument(
     throw new TypeError("Only published Edu-ERP documents can be converted.");
   }
   if (
-    !IDENTIFIER.test(source.id) ||
-    !IDENTIFIER.test(source.tenantId) ||
+    source.id.length === 0 ||
+    source.id.length > 128 ||
+    source.tenantId.length === 0 ||
+    source.tenantId.length > 128 ||
     !IDENTIFIER.test(source.code)
   ) {
     throw new TypeError("Edu-ERP document identity is invalid.");

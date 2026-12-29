@@ -1,0 +1,45 @@
+import type { UiDocument } from "@momken/sdui-core";
+import { validateDocumentText, type DocumentValidation } from "./document.js";
+
+export type DirectionOverride = "auto" | "ltr" | "rtl";
+
+export type PlaygroundState =
+  | {
+      validation: Extract<DocumentValidation, { ok: true }>;
+      direction: "ltr" | "rtl";
+    }
+  | {
+      validation: Extract<DocumentValidation, { ok: false }>;
+      direction: undefined;
+    };
+
+/**
+ * Derive all renderable editor state from the current source and direction
+ * override. Invalid input deliberately carries no document or preview direction.
+ */
+export function derivePlaygroundState(
+  source: string,
+  directionOverride: DirectionOverride,
+): PlaygroundState {
+  const validation = validateDocumentText(source);
+
+  if (!validation.ok) {
+    return { validation, direction: undefined };
+  }
+
+  return {
+    validation,
+    direction: resolvePreviewDirection(
+      validation.document,
+      directionOverride,
+    ),
+  };
+}
+
+export function resolvePreviewDirection(
+  documentValue: Pick<UiDocument, "direction">,
+  override: DirectionOverride,
+): "ltr" | "rtl" {
+  if (override !== "auto") return override;
+  return documentValue.direction === "auto" ? "ltr" : documentValue.direction;
+}

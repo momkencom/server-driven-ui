@@ -440,7 +440,12 @@ export function createEduErpQueryService(options: EduErpQueryServiceOptions) {
         grid.rowIdField,
         ...grid.columns.map((column) => column.field),
       ]);
-      return validateGridPage(result, input.pageSize, grid.rowIdField, allowedFields);
+      return validateGridPage(
+        result,
+        input.pageSize,
+        grid.rowIdField,
+        allowedFields,
+      );
     },
   };
 }

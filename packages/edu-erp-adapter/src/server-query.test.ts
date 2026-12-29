@@ -123,17 +123,21 @@ describe("Edu-ERP query service", () => {
     const unsafeService = createEduErpQueryService({
       provider: unsafeProvider,
       scope: { tenantId: "tenant-authenticated", actorId: "user-1" },
-      grids: [{
-        dataSourceId: "students.read",
-        rowIdField: "id",
-        columns: [{ field: "name", sortable: true, filterable: true }],
-        maxPageSize: 50,
-      }],
+      grids: [
+        {
+          dataSourceId: "students.read",
+          rowIdField: "id",
+          columns: [{ field: "name", sortable: true, filterable: true }],
+          maxPageSize: 50,
+        },
+      ],
     });
-    await expect(unsafeService.queryGrid({
-      dataSourceId: "students.read",
-      pageSize: 10,
-    })).rejects.toThrow("unregistered fields");
+    await expect(
+      unsafeService.queryGrid({
+        dataSourceId: "students.read",
+        pageSize: 10,
+      }),
+    ).rejects.toThrow("unregistered fields");
   });
 
   it("rejects malformed provider responses and duplicate row IDs", async () => {

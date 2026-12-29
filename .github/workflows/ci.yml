@@ -27,12 +27,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Format website files (temporary)
-        run: |
-          pnpm exec prettier website/app.js website/index.html website/styles.css --write
-          for file in website/app.js website/index.html website/styles.css; do
-            echo "FORMAT_BASE64:${file}:$(base64 -w0 "$file")"
-          done
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

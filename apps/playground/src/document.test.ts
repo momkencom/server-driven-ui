@@ -157,5 +157,4 @@ describe("validateDocumentText", () => {
 
     expect(result.ok).toBe(true);
   });
-
 });

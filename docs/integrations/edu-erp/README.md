@@ -2,70 +2,127 @@
 
 ## Decision
 
-Integrate the reusable Server-Driven UI framework with the existing Edu-ERP dynamic UI platform. Do not create a second metadata registry, document registry, page builder, authorization system, or school/business rules engine.
+Integrate the reusable Server-Driven UI framework with the existing Edu-ERP
+dynamic UI platform. Do not create a second metadata registry, document
+registry, page builder, authorization system, or school/business rules engine.
 
-The integration is an adapter boundary, not a rewrite. Edu-ERP remains the system of record for its current document schema, model metadata, tenant configuration, permissions, and domain behavior.
+The integration is an adapter boundary, not a rewrite. Edu-ERP remains the
+system of record for its current document schema, model metadata, tenant
+configuration, permissions, and domain behavior.
 
 ## Existing Edu-ERP ownership
 
-The integration was designed against the public `momkencom/Edu-erp` repository and its current source layout:
+The integration was designed against the public `momkencom/Edu-erp`
+repository and its current source layout:
 
-- `packages/ui-platform`: `UiDocumentSchema`, Zod validation, `UiDocumentRegistry`, and React renderers.
-- `packages/metadata`: `IrModelDef`, `IrFieldDef`, safe expressions, domain AST validation, and Prisma query compilation.
-- `apps/api`: NestJS endpoints, authentication guards, permissions, tenant scoping, and Prisma-backed services.
-- `packages/database`: PostgreSQL persistence and immutable metadata/document records.
+- `packages/ui-platform`: `UiDocumentSchema`, Zod validation,
+  `UiDocumentRegistry`, and React renderers.
+- `packages/metadata`: `IrModelDef`, `IrFieldDef`, safe expressions,
+  domain AST validation, and Prisma query compilation.
+- `apps/api`: NestJS endpoints, authentication guards, permissions,
+  tenant scoping, and Prisma-backed services.
+- `packages/database`: PostgreSQL persistence and immutable
+  metadata/document records.
 - `apps/web`: React 19 application and the existing Manara design system.
 
-These remain authoritative. The adapter consumes validated document and metadata values supplied by Edu-ERP; it must not maintain copies of their schemas or registries.
+These remain authoritative. The adapter consumes validated document and
+metadata values supplied by Edu-ERP; it must not maintain copies of their
+schemas or registries.
 
 ## Reusable framework mapping
 
-| Edu-ERP source contract | Reusable SDUI capability | Integration rule |
-| --- | --- | --- |
-| `UiDocumentSchema` envelope and `UiDocumentRegistry` | `@momken/sdui-core` protocol v1.0 | Convert published snapshots at the API boundary; preserve Edu-ERP version/status lifecycle and tenant identity. |
-| `IrModelDef` / `IrFieldDef` | Core registry + forms + data-grid + LOV schemas | Pass model metadata into trusted host adapters; do not move model definitions into SDUI. |
-| `form_section` / `UiFieldBinding` | `@momken/sdui-forms` | Map field constraints and conditions; the server still validates submitted values against the model. |
-| `requiredWhen` | Forms `requiredWhen` condition | Apply the requirement only when its safe condition matches; never treat client validation as authorization. |
-| `data_table` | `@momken/sdui-data-grid` | Use server pagination, sorting, and filtering. Do not load a capped result set and paginate it locally. |
-| LOV / reference fields | `@momken/sdui-lov` | Resolve source identifiers through server-owned providers; support search, cursor pagination, selected-value hydration, cascades, and tenant-scoped cache keys. |
-| `detail_tabs` | `@momken/sdui-layout` Tabs + trusted React registry | Render declared tab IDs and field bindings; unknown tab references fail validation. |
-| `UiActionBinding` | `@momken/sdui-actions` | Translate action codes to server-registered definitions; keep permission checks, idempotency, transactions, and audit server-owned. |
-| Existing NestJS controllers and guards | `@momken/sdui-nestjs` | Reuse Edu-ERP request context and authorization callbacks; do not bypass or replace existing tenant/RBAC guards. |
-| Existing `@manara/ui` components | `@momken/sdui-primitives` host adapter | Bind the app's installed React 19 and Radix/Manara components; do not introduce a second visual design system. |
+- **Document envelope and registry:** Map `UiDocumentSchema` and
+  `UiDocumentRegistry` to `@momken/sdui-core` protocol v1.0 at the API
+  boundary. Preserve Edu-ERP version/status lifecycle and tenant identity.
+- **Model metadata:** Map `IrModelDef` / `IrFieldDef` into trusted host
+  adapters for core, forms, data-grid, and LOV. Do not move model definitions
+  into SDUI.
+- **Form sections:** Map `form_section` / `UiFieldBinding` to
+  `@momken/sdui-forms`. The server still validates submitted values against
+  the authoritative model.
+- **Conditional requirements:** Map `requiredWhen` to the forms
+  `requiredWhen` condition. Apply it only when its safe condition matches;
+  client validation is never authorization.
+- **Tables:** Map `data_table` to `@momken/sdui-data-grid` and use server
+  pagination, sorting, and filtering. Do not load a capped result set and
+  paginate it locally.
+- **LOV / reference fields:** Map to `@momken/sdui-lov`. Resolve source
+  identifiers through server-owned providers and support search, cursor
+  pagination, selected-value hydration, cascades, and tenant-scoped cache keys.
+- **Detail Tabs:** Map `detail_tabs` to `@momken/sdui-layout` Tabs and the
+  trusted React registry. Render declared tab IDs and field bindings; reject
+  unknown tab references.
+- **Actions:** Map `UiActionBinding` to `@momken/sdui-actions`. Translate
+  action codes to server-registered definitions. Keep permission checks,
+  idempotency, transactions, and audit server-owned.
+- **NestJS security:** Use `@momken/sdui-nestjs` with Edu-ERP request context
+  and authorization callbacks. Do not bypass existing tenant/RBAC guards.
+- **Design system:** Bind `@momken/sdui-primitives` to the app's installed
+  React 19 and Radix/Manara components. Do not introduce a second visual
+  design system.
 
 ## Known compatibility gaps to close
 
-1. **Detail Tabs:** Edu-ERP schema accepts `detail_tabs`, but the current `UiDocumentRenderer` does not render that node type. Map it to the framework's declarative Tabs layout and add a real rendered integration fixture.
-2. **LOV:** Edu-ERP has LOV field components and tests, but the platform integration needs a consistent remote search, pagination, selection hydration, and cascading-source contract. Use `@momken/sdui-lov` as the reusable engine; keep source resolution in Edu-ERP.
-3. **Tables:** Replace local-only pagination/filtering over bounded API responses with the framework's server-side grid query contract. Preserve existing tenant and row-level scoping in API handlers.
-4. **Conditional required fields:** Edu-ERP validates `requiredWhen` expressions but its current form renderer does not apply them. The reusable forms engine now supports safe `requiredWhen` conditions; the Edu-ERP bridge must explicitly map its supported expression subset or reject unsupported expressions.
-5. **Actions and security:** UI action visibility is only a display hint. Every action endpoint must continue to authenticate and authorize the current principal, tenant, branch, record, field, and permission.
+1. **Detail Tabs:** Edu-ERP schema accepts `detail_tabs`, but the current
+   `UiDocumentRenderer` does not render that node type. Map it to the
+   framework's declarative Tabs layout and add a real rendered fixture.
+2. **LOV:** Edu-ERP has LOV field components and tests, but the platform
+   integration needs a consistent remote search, pagination, selection
+   hydration, and cascading-source contract. Use `@momken/sdui-lov` as the
+   reusable engine; keep source resolution in Edu-ERP.
+3. **Tables:** Replace local-only pagination/filtering over bounded API
+   responses with the framework's server-side grid query contract. Preserve
+   existing tenant and row-level scoping in API handlers.
+4. **Conditional required fields:** Edu-ERP validates `requiredWhen`
+   expressions but its current form renderer does not apply them. The reusable
+   forms engine now supports safe `requiredWhen` conditions. The Edu-ERP
+   bridge must explicitly map its supported expression subset or reject
+   unsupported expressions.
+5. **Actions and security:** UI action visibility is only a display hint.
+   Every action endpoint must continue to authenticate and authorize the
+   current principal, tenant, branch, record, field, and permission.
 
 ## Adapter boundary
 
 The planned adapter should expose four narrow host-provided ports:
 
-- **Document source:** load only the published document version for the authenticated tenant and requested module/model/view.
-- **Metadata source:** resolve the existing `IrModelDef` and field definitions for that request.
-- **Data source resolver:** map a declared logical data-source ID to an application-owned query provider. Never fetch an arbitrary URL supplied by a UI document.
-- **Action dispatcher:** resolve action codes to registered server handlers and invoke the existing Edu-ERP authorization, idempotency, transaction, and audit services.
+- **Document source:** Load only the published document version for the
+  authenticated tenant and requested module/model/view.
+- **Metadata source:** Resolve the existing `IrModelDef` and field
+  definitions for that request.
+- **Data source resolver:** Map a declared logical data-source ID to an
+  application-owned query provider. Never fetch an arbitrary URL supplied by
+  a UI document.
+- **Action dispatcher:** Resolve action codes to registered server handlers
+  and invoke the existing Edu-ERP authorization, idempotency, transaction,
+  and audit services.
 
-The conversion should be a pure function over already-authorized inputs. It must not query Prisma, infer tenant identity from client payloads, or implement school/business rules.
+The conversion should be a pure function over already-authorized inputs. It
+must not query Prisma, infer tenant identity from client payloads, or implement
+school/business rules.
 
 ## Rollout sequence
 
-1. Add the typed conversion contract and fixture tests in the reusable framework repository.
-2. Integrate the converter behind an optional Edu-ERP API adapter while keeping current routes available.
+1. Add the typed conversion contract and fixture tests in the reusable
+   framework repository.
+2. Integrate the converter behind an optional Edu-ERP API adapter while
+   keeping current routes available.
 3. Ship Detail Tabs and remote LOV as independently testable vertical slices.
-4. Move data tables to server-side query contracts with explicit pagination/sort/filter allowlists.
-5. Enable conditional required fields and compare behavior against the current Edu-ERP expression engine.
-6. Validate tenant/RBAC/field ACL parity with Edu-ERP integration tests before switching any production route.
+4. Move data tables to server-side query contracts with explicit
+   pagination/sort/filter allowlists.
+5. Enable conditional required fields and compare behavior against the
+   current Edu-ERP expression engine.
+6. Validate tenant/RBAC/field ACL parity with Edu-ERP integration tests before
+   switching any production route.
 
 ## Acceptance criteria
 
 - No duplicate model metadata or document registry is introduced.
 - Arabic/English labels and RTL/LTR direction are preserved.
 - Published document versions remain immutable and tenant-scoped.
-- No raw HTML, JavaScript, event handlers, or arbitrary network URLs enter the protocol.
-- All actions and data reads are authorized by the Edu-ERP server on every request.
-- Detail Tabs, LOV, and data-grid behavior have real browser/API integration coverage.
+- No raw HTML, JavaScript, event handlers, or arbitrary network URLs enter the
+  protocol.
+- All actions and data reads are authorized by the Edu-ERP server on every
+  request.
+- Detail Tabs, LOV, and data-grid behavior have real browser/API integration
+  coverage.

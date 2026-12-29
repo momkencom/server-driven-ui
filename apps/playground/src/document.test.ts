@@ -13,7 +13,9 @@ describe("validateDocumentText", () => {
   it("accepts maintained protocol v1.0 fixtures", () => {
     expect(validateDocumentText(JSON.stringify(employeeForm)).ok).toBe(true);
     expect(validateDocumentText(JSON.stringify(dashboard)).ok).toBe(true);
-    expect(validateDocumentText(JSON.stringify(componentCatalog)).ok).toBe(true);
+    expect(
+      validateDocumentText(JSON.stringify(componentCatalog)).ok,
+    ).toBe(true);
   });
 
   it("accepts the composite primitive catalog fixture", () => {

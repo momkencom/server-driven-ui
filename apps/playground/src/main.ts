@@ -1,14 +1,14 @@
 import { type UiDocument, type UiNode } from "@momken/sdui-core";
-import dashboard from "../../../examples/documents/dashboard.json";
-import dataGrid from "../../../examples/documents/data-grid.json";
-import employeeForm from "../../../examples/documents/employee-form.json";
+import dashboardFixture from "../../../examples/documents/dashboard.json";
+import dataGridFixture from "../../../examples/documents/data-grid.json";
+import employeeFormFixture from "../../../examples/documents/employee-form.json";
 import { validateDocumentText } from "./document.js";
 import "./style.css";
 
 const samples: Record<string, UiDocument> = {
-  "employee-form": employeeForm,
-  "data-grid": dataGrid,
-  dashboard,
+  "employee-form": employeeFormFixture as UiDocument,
+  "data-grid": dataGridFixture as UiDocument,
+  dashboard: dashboardFixture as UiDocument,
 };
 
 const app = document.querySelector<HTMLDivElement>("#app");

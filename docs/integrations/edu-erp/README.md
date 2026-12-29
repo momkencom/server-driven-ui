@@ -120,7 +120,8 @@ payloads, or implement school/business rules.
 ## Acceptance criteria
 
 - No duplicate model metadata or document registry is introduced.
-- The adapter accepts published documents only and discards arbitrary source endpoints.
+- The adapter accepts published documents only and discards arbitrary source
+  endpoints.
 - Unsupported expression translations fail closed; action descriptors remain inert.
 - Arabic/English labels and RTL/LTR direction are preserved.
 - Published document versions remain immutable and tenant-scoped.

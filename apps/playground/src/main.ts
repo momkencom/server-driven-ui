@@ -3,6 +3,7 @@ import dashboardFixture from "../../../examples/documents/dashboard.json";
 import dataGridFixture from "../../../examples/documents/data-grid.json";
 import employeeFormFixture from "../../../examples/documents/employee-form.json";
 import { validateDocumentText } from "./document.js";
+import { appendText } from "./safe-text.js";
 import "./style.css";
 
 const samples: Record<string, UiDocument> = {
@@ -66,14 +67,6 @@ const previewDirection =
 let selectedSample = "employee-form";
 let lastValidDocument: UiDocument | undefined;
 
-export function appendText(
-  parent: { textContent: string | null },
-  value: unknown,
-): void {
-  if (typeof value === "string" || typeof value === "number") {
-    parent.textContent = String(value);
-  }
-}
 
 function renderNode(node: UiNode): HTMLElement {
   const props = node.props ?? {};

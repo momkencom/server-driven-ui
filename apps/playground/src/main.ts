@@ -179,7 +179,7 @@ function validateAndRender(): void {
     editor.value,
     directionSelect.value as "auto" | "ltr" | "rtl",
   );
-  if (!state.validation.ok) {
+  if (!state.ok) {
     status.className = "status status-error";
     status.textContent = "Invalid document";
     errorPanel.textContent = state.validation.error;

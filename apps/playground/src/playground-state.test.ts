@@ -9,10 +9,11 @@ describe("derivePlaygroundState", () => {
   it("returns a validated document and its direction for valid JSON", () => {
     const state = derivePlaygroundState(JSON.stringify(employeeForm), "auto");
 
+    expect(state.ok).toBe(true);
     expect(state.validation.ok).toBe(true);
     expect(state.direction).toBe("rtl");
     expect(state.locale).toBe("ar");
-    if (state.validation.ok) {
+    if (state.ok) {
       expect(state.validation.document.id).toBe("employees.create");
     }
   });
@@ -21,7 +22,8 @@ describe("derivePlaygroundState", () => {
     const valid = derivePlaygroundState(JSON.stringify(employeeForm), "auto");
     const invalid = derivePlaygroundState("{", "auto");
 
-    expect(valid.validation.ok).toBe(true);
+    expect(valid.ok).toBe(true);
+    expect(invalid.ok).toBe(false);
     expect(invalid.validation.ok).toBe(false);
     expect(invalid.direction).toBeUndefined();
     expect(invalid.locale).toBeUndefined();

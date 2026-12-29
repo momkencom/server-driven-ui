@@ -5,11 +5,13 @@ export type DirectionOverride = "auto" | "ltr" | "rtl";
 
 export type PlaygroundState =
   | {
+      ok: true;
       validation: Extract<DocumentValidation, { ok: true }>;
       direction: "ltr" | "rtl";
       locale: string;
     }
   | {
+      ok: false;
       validation: Extract<DocumentValidation, { ok: false }>;
       direction: undefined;
       locale: undefined;
@@ -26,10 +28,16 @@ export function derivePlaygroundState(
   const validation = validateDocumentText(source);
 
   if (!validation.ok) {
-    return { validation, direction: undefined, locale: undefined };
+    return {
+      ok: false,
+      validation,
+      direction: undefined,
+      locale: undefined,
+    };
   }
 
   return {
+    ok: true,
     validation,
     direction: resolvePreviewDirection(validation.document, directionOverride),
     locale: validation.document.locale,

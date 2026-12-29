@@ -124,7 +124,7 @@
 - [x] Add automatic, RTL, and LTR preview direction controls.
 - [x] Keep action descriptors inert, disable preview controls, render untrusted values as text, and enforce 256 KiB / 32-level / 500-node playground limits.
 - [x] Extract the preview text sink and add regression tests for markup-looking strings and non-primitive values (3 security-focused tests).
-- [x] Derive Playground validation, direction, and locale state in a pure module; cover invalid-source clearing, RTL/LTR override precedence, and preview language metadata with unit tests.
+- [x] Derive Playground validation, direction, and locale state in a pure module with an explicit top-level discriminant; cover invalid-source clearing, RTL/LTR override precedence, and preview language metadata with unit tests.
 - [x] Add validation tests for maintained fixtures, malformed JSON, unsupported protocol versions, and byte/depth/node limits, including exact UTF-8 byte, nesting-depth, and node-count boundaries (11 validation tests).
 - [x] Verify frozen-lockfile install, Prettier, typecheck, all tests, and builds in GitHub Actions CI run 52413508205.
 - [x] Publish a framework-agnostic accessible primitive catalog covering all exported controls and composite parts.

@@ -82,15 +82,15 @@ function renderNode(node: UiNode): HTMLElement {
     case "Page":
     case "Dashboard":
       element.classList.add("preview-page");
-      if (props.title) {
+      if (props["title"]) {
         const heading = document.createElement("h3");
-        appendText(heading, props.title);
+        appendText(heading, props["title"]);
         element.append(heading);
       }
-      if (props.description) {
+      if (props["description"]) {
         const description = document.createElement("p");
         description.className = "preview-description";
-        appendText(description, props.description);
+        appendText(description, props["description"]);
         element.append(description);
       }
       children.forEach((child) => element.append(renderNode(child)));
@@ -111,21 +111,21 @@ function renderNode(node: UiNode): HTMLElement {
       element.classList.add("metric-card");
       const label = document.createElement("span");
       label.className = "metric-label";
-      appendText(label, props.title ?? "Metric");
+      appendText(label, props["title"] ?? "Metric");
       const value = document.createElement("strong");
-      appendText(value, props.value ?? "—");
+      appendText(value, props["value"] ?? "—");
       element.append(label, value);
       return element;
     }
     case "TextField": {
       element.classList.add("field-preview");
       const label = document.createElement("label");
-      appendText(label, props.label ?? props.name ?? "Field");
+      appendText(label, props["label"] ?? props["name"] ?? "Field");
       const input = document.createElement("input");
       input.type = "text";
       input.placeholder =
-        typeof props.placeholder === "string" ? props.placeholder : "";
-      input.required = props.required === true;
+        typeof props["placeholder"] === "string" ? props["placeholder"] : "";
+      input.required = props["required"] === true;
       input.disabled = true;
       element.append(label, input);
       return element;
@@ -135,7 +135,7 @@ function renderNode(node: UiNode): HTMLElement {
       const button = document.createElement("button");
       button.type = "button";
       button.disabled = true;
-      appendText(button, props.label ?? "Button");
+      appendText(button, props["label"] ?? "Button");
       element.append(button);
       if ((node.actions ?? []).length > 0) {
         const note = document.createElement("small");
@@ -148,13 +148,13 @@ function renderNode(node: UiNode): HTMLElement {
       element.classList.add("grid-preview");
       const title = document.createElement("strong");
       title.textContent = "Data grid";
-      const columns = Array.isArray(props.columns) ? props.columns : [];
+      const columns = Array.isArray(props["columns"]) ? props["columns"] : [];
       const header = document.createElement("div");
       header.className = "grid-columns";
       columns.forEach((column) => {
         if (column && typeof column === "object" && "header" in column) {
           const cell = document.createElement("span");
-          appendText(cell, column.header);
+          appendText(cell, column["header"]);
           header.append(cell);
         }
       });

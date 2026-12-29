@@ -11,6 +11,7 @@ describe("derivePlaygroundState", () => {
 
     expect(state.validation.ok).toBe(true);
     expect(state.direction).toBe("rtl");
+    expect(state.locale).toBe("ar");
     if (state.validation.ok) {
       expect(state.validation.document.id).toBe("employees.create");
     }

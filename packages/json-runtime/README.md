@@ -3,12 +3,15 @@
 Load and validate protocol v1.0 UI documents from JSON without requiring a backend or a network connection.
 
 ```ts
-import { createJsonDocumentRegistry, parseJsonDocument } from "@momken/sdui-json";
+import {
+  createJsonDocumentRegistry,
+  parseJsonDocument,
+} from "@momken/sdui-json";
 
-const document = parseJsonDocument(await readFile("./employees.sdui.json", "utf8"));
-const registry = createJsonDocumentRegistry([
-  { id: document.id, document },
-]);
+const document = parseJsonDocument(
+  await readFile("./employees.sdui.json", "utf8"),
+);
+const registry = createJsonDocumentRegistry([{ id: document.id, document }]);
 const selected = registry.get("employees");
 ```
 

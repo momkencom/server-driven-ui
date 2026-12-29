@@ -20,13 +20,21 @@ export function parseJsonDocument(input: JsonDocumentInput): UiDocument {
     try {
       value = JSON.parse(input);
     } catch (error) {
-      throw new SduiJsonDocumentError("UI document contains malformed JSON.", "malformed-json", { cause: error });
+      throw new SduiJsonDocumentError(
+        "UI document contains malformed JSON.",
+        "malformed-json",
+        { cause: error },
+      );
     }
   }
   try {
     return parseUiDocument(value);
   } catch (error) {
-    throw new SduiJsonDocumentError("JSON value is not a valid SDUI document.", "invalid-document", { cause: error });
+    throw new SduiJsonDocumentError(
+      "JSON value is not a valid SDUI document.",
+      "invalid-document",
+      { cause: error },
+    );
   }
 }
 

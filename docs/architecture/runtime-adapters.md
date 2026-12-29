@@ -2,11 +2,11 @@
 
 The SDUI protocol is independent of the backend framework. Choose the adapter that matches how an application supplies documents and data.
 
-| Adapter | Package | Use case |
-| --- | --- | --- |
-| JSON documents | `@momken/sdui-json` | Bundle or load static JSON documents without a backend service. |
-| HTTP API | `@momken/sdui-api-client` | Connect to any REST backend that implements the SDUI HTTP contract. |
-| NestJS server | `@momken/sdui-nestjs` | Add the optional server-side controller and host-owned authorization hooks to a NestJS application. |
+| Adapter        | Package                   | Use case                                                                                            |
+| -------------- | ------------------------- | --------------------------------------------------------------------------------------------------- |
+| JSON documents | `@momken/sdui-json`       | Bundle or load static JSON documents without a backend service.                                     |
+| HTTP API       | `@momken/sdui-api-client` | Connect to any REST backend that implements the SDUI HTTP contract.                                 |
+| NestJS server  | `@momken/sdui-nestjs`     | Add the optional server-side controller and host-owned authorization hooks to a NestJS application. |
 
 ## JSON-only application
 
@@ -50,13 +50,13 @@ The client uses the same HTTP routes as the optional NestJS adapter by default. 
 
 ## HTTP contract
 
-| Method | Default route | Contract |
-| --- | --- | --- |
-| GET | `/sdui/documents/:documentId` | Return one protocol v1.0 UI document. |
-| POST | `/sdui/actions/:actionId` | Accept an `ActionRequest`; route and body action IDs must match. |
-| POST | `/sdui/queries/lov/search` | Accept a remote LOV search request. |
-| POST | `/sdui/queries/lov/hydrate` | Hydrate selected LOV values. |
-| POST | `/sdui/queries/grid` | Accept a server-side grid query. |
+| Method | Default route                 | Contract                                                         |
+| ------ | ----------------------------- | ---------------------------------------------------------------- |
+| GET    | `/sdui/documents/:documentId` | Return one protocol v1.0 UI document.                            |
+| POST   | `/sdui/actions/:actionId`     | Accept an `ActionRequest`; route and body action IDs must match. |
+| POST   | `/sdui/queries/lov/search`    | Accept a remote LOV search request.                              |
+| POST   | `/sdui/queries/lov/hydrate`   | Hydrate selected LOV values.                                     |
+| POST   | `/sdui/queries/grid`          | Accept a server-side grid query.                                 |
 
 Successful responses use JSON. Return standard HTTP status codes and, when possible, an error object with `message` and optional `code`. The API client validates UI documents and reports non-2xx responses as `SduiApiError`.
 

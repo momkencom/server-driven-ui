@@ -47,8 +47,8 @@ Design system (framework-agnostic tokens, React components)
 | Package                     | Responsibility                                       | Depends on               |
 | --------------------------- | ---------------------------------------------------- | ------------------------ |
 | @momken/sdui-core           | Protocol schema, types, parsing                      | Zod                      |
-| @momken/sdui-json           | Static JSON document parsing and registry             | Core                     |
-| @momken/sdui-api-client     | Framework-neutral HTTP API client                     | Core, Actions             |
+| @momken/sdui-json           | Static JSON document parsing and registry            | Core                     |
+| @momken/sdui-api-client     | Framework-neutral HTTP API client                    | Core, Actions            |
 | @momken/sdui-react          | React renderer and registry                          | Core, React              |
 | @momken/sdui-tokens         | Semantic CSS tokens                                  | None                     |
 | @momken/sdui-theme          | Theme resolution, scoped brand/density configuration | Tokens                   |

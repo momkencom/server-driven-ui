@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { createJsonDocumentRegistry, parseJsonDocument, SduiJsonDocumentError } from "./index.js";
+import {
+  createJsonDocumentRegistry,
+  parseJsonDocument,
+  SduiJsonDocumentError,
+} from "./index.js";
 
 const employeeDocument = {
   protocolVersion: "1.0",
@@ -23,7 +27,9 @@ describe("@momken/sdui-json", () => {
 
   it("distinguishes malformed JSON from schema-invalid JSON", () => {
     expect(() => parseJsonDocument("{")).toThrow(SduiJsonDocumentError);
-    expect(() => parseJsonDocument({ ...employeeDocument, protocolVersion: "2.0" })).toThrow(SduiJsonDocumentError);
+    expect(() =>
+      parseJsonDocument({ ...employeeDocument, protocolVersion: "2.0" }),
+    ).toThrow(SduiJsonDocumentError);
   });
 
   it("creates a read-only lookup registry and rejects duplicate or mismatched IDs", () => {
@@ -33,13 +39,15 @@ describe("@momken/sdui-json", () => {
     expect(registry.get("employees")?.id).toBe("employees");
     expect(registry.get("missing")).toBeUndefined();
     expect(registry.ids()).toEqual(["employees"]);
-    expect(() => createJsonDocumentRegistry([
-      { id: "employees", document: employeeDocument },
-      { id: "employees", document: employeeDocument },
-    ])).toThrow("unique");
-    expect(() => createJsonDocumentRegistry([
-      { id: "staff", document: employeeDocument },
-    ])).toThrow("must match");
+    expect(() =>
+      createJsonDocumentRegistry([
+        { id: "employees", document: employeeDocument },
+        { id: "employees", document: employeeDocument },
+      ]),
+    ).toThrow("unique");
+    expect(() =>
+      createJsonDocumentRegistry([{ id: "staff", document: employeeDocument }]),
+    ).toThrow("must match");
   });
 
   it("returns a provider compatible with host document-provider contracts", async () => {
@@ -47,6 +55,8 @@ describe("@momken/sdui-json", () => {
       { id: "employees", document: JSON.stringify(employeeDocument) },
     ]);
     const provider = registry.asProvider();
-    await expect(provider.get("employees")).resolves.toMatchObject({ id: "employees" });
+    await expect(provider.get("employees")).resolves.toMatchObject({
+      id: "employees",
+    });
   });
 });

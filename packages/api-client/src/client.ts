@@ -35,8 +35,15 @@ export interface GridQueryRequest {
   readonly pageSize: number;
   readonly search?: string;
   readonly cursor?: string;
-  readonly sort?: readonly { readonly field: string; readonly direction: "asc" | "desc" }[];
-  readonly filters?: readonly { readonly field: string; readonly operator: string; readonly value?: unknown }[];
+  readonly sort?: readonly {
+    readonly field: string;
+    readonly direction: "asc" | "desc";
+  }[];
+  readonly filters?: readonly {
+    readonly field: string;
+    readonly operator: string;
+    readonly value?: unknown;
+  }[];
 }
 
 export class SduiApiError extends Error {
@@ -51,17 +58,34 @@ export class SduiApiError extends Error {
 }
 
 export interface SduiApiClient {
-  getDocument(documentId: string, options?: SduiApiRequestOptions): Promise<UiDocument>;
-  executeAction(actionId: string, request: ActionRequest, options?: SduiApiRequestOptions): Promise<unknown>;
-  searchLov<T = unknown>(request: SearchLovRequest, options?: SduiApiRequestOptions): Promise<T>;
-  hydrateLovSelection<T = unknown>(request: HydrateLovRequest, options?: SduiApiRequestOptions): Promise<T>;
-  queryGrid<T = unknown>(request: GridQueryRequest, options?: SduiApiRequestOptions): Promise<T>;
+  getDocument(
+    documentId: string,
+    options?: SduiApiRequestOptions,
+  ): Promise<UiDocument>;
+  executeAction(
+    actionId: string,
+    request: ActionRequest,
+    options?: SduiApiRequestOptions,
+  ): Promise<unknown>;
+  searchLov<T = unknown>(
+    request: SearchLovRequest,
+    options?: SduiApiRequestOptions,
+  ): Promise<T>;
+  hydrateLovSelection<T = unknown>(
+    request: HydrateLovRequest,
+    options?: SduiApiRequestOptions,
+  ): Promise<T>;
+  queryGrid<T = unknown>(
+    request: GridQueryRequest,
+    options?: SduiApiRequestOptions,
+  ): Promise<T>;
 }
 
 const IDENTIFIER = /^[A-Za-z][A-Za-z0-9_.:-]{0,95}$/;
 
 function assertIdentifier(value: string, label: string): void {
-  if (!IDENTIFIER.test(value)) throw new TypeError(`${label} must be a valid SDUI identifier.`);
+  if (!IDENTIFIER.test(value))
+    throw new TypeError(`${label} must be a valid SDUI identifier.`);
 }
 
 function resolveBaseUrl(value: string): URL {
@@ -78,7 +102,9 @@ function resolveBaseUrl(value: string): URL {
     url.search ||
     url.hash
   ) {
-    throw new TypeError("SDUI API baseUrl must be a credential-free HTTP(S) URL without query or fragment.");
+    throw new TypeError(
+      "SDUI API baseUrl must be a credential-free HTTP(S) URL without query or fragment.",
+    );
   }
   if (!url.pathname.endsWith("/")) url.pathname += "/";
   return url;
@@ -88,29 +114,45 @@ function normalizePrefix(value: string): string {
   const segments = value.split("/").filter(Boolean);
   if (
     segments.length === 0 ||
-    segments.some((segment) => segment === "." || segment === ".." || !/^[A-Za-z0-9._~-]+$/.test(segment))
+    segments.some(
+      (segment) =>
+        segment === "." ||
+        segment === ".." ||
+        !/^[A-Za-z0-9._~-]+$/.test(segment),
+    )
   ) {
-    throw new TypeError("SDUI API prefix must contain safe relative path segments.");
+    throw new TypeError(
+      "SDUI API prefix must contain safe relative path segments.",
+    );
   }
   return segments.join("/");
 }
 
 function readErrorPayload(value: unknown): { message?: string; code?: string } {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return {};
+  if (typeof value !== "object" || value === null || Array.isArray(value))
+    return {};
   const record = value as Record<string, unknown>;
   return {
-    ...(typeof record["message"] === "string" ? { message: record["message"].slice(0, 300) } : {}),
-    ...(typeof record["code"] === "string" ? { code: record["code"].slice(0, 96) } : {}),
+    ...(typeof record["message"] === "string"
+      ? { message: record["message"].slice(0, 300) }
+      : {}),
+    ...(typeof record["code"] === "string"
+      ? { code: record["code"].slice(0, 96) }
+      : {}),
   };
 }
 
-export function createSduiApiClient(options: SduiApiClientOptions): SduiApiClient {
+export function createSduiApiClient(
+  options: SduiApiClientOptions,
+): SduiApiClient {
   const baseUrl = resolveBaseUrl(options.baseUrl);
   const prefix = normalizePrefix(options.apiPrefix ?? "sdui");
   const fetcher = options.fetch ?? globalThis.fetch;
-  if (typeof fetcher !== "function") throw new TypeError("A Fetch API implementation is required.");
+  if (typeof fetcher !== "function")
+    throw new TypeError("A Fetch API implementation is required.");
 
-  const endpoint = (path: string) => new URL(`${prefix}/${path}`, baseUrl).toString();
+  const endpoint = (path: string) =>
+    new URL(`${prefix}/${path}`, baseUrl).toString();
 
   async function request<T>(
     path: string,
@@ -118,9 +160,10 @@ export function createSduiApiClient(options: SduiApiClientOptions): SduiApiClien
     body: unknown,
     requestOptions: SduiApiRequestOptions = {},
   ): Promise<T> {
-    const resolvedHeaders = typeof options.headers === "function"
-      ? await options.headers()
-      : options.headers;
+    const resolvedHeaders =
+      typeof options.headers === "function"
+        ? await options.headers()
+        : options.headers;
     const headers = new Headers(resolvedHeaders);
     headers.set("accept", "application/json");
     if (body !== undefined && !headers.has("content-type")) {
@@ -131,7 +174,9 @@ export function createSduiApiClient(options: SduiApiClientOptions): SduiApiClien
       headers,
       credentials: options.credentials ?? "same-origin",
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-      ...(requestOptions.signal === undefined ? {} : { signal: requestOptions.signal }),
+      ...(requestOptions.signal === undefined
+        ? {}
+        : { signal: requestOptions.signal }),
     });
 
     if (!response.ok) {
@@ -149,9 +194,12 @@ export function createSduiApiClient(options: SduiApiClientOptions): SduiApiClien
     }
     if (response.status === 204) return undefined as T;
     try {
-      return await response.json() as T;
+      return (await response.json()) as T;
     } catch {
-      throw new SduiApiError("SDUI API returned an invalid JSON response.", response.status);
+      throw new SduiApiError(
+        "SDUI API returned an invalid JSON response.",
+        response.status,
+      );
     }
   }
 
@@ -168,10 +216,16 @@ export function createSduiApiClient(options: SduiApiClientOptions): SduiApiClien
       try {
         document = parseUiDocument(payload);
       } catch {
-        throw new SduiApiError("SDUI API returned an invalid UI document.", 502);
+        throw new SduiApiError(
+          "SDUI API returned an invalid UI document.",
+          502,
+        );
       }
       if (document.id !== documentId) {
-        throw new SduiApiError("SDUI API document ID does not match the requested ID.", 502);
+        throw new SduiApiError(
+          "SDUI API document ID does not match the requested ID.",
+          502,
+        );
       }
       return document;
     },
@@ -187,15 +241,24 @@ export function createSduiApiClient(options: SduiApiClientOptions): SduiApiClien
         requestOptions,
       );
     },
-    searchLov<T = unknown>(input: SearchLovRequest, requestOptions?: SduiApiRequestOptions) {
+    searchLov<T = unknown>(
+      input: SearchLovRequest,
+      requestOptions?: SduiApiRequestOptions,
+    ) {
       assertIdentifier(input.sourceId, "LOV source ID");
       return request<T>("queries/lov/search", "POST", input, requestOptions);
     },
-    hydrateLovSelection<T = unknown>(input: HydrateLovRequest, requestOptions?: SduiApiRequestOptions) {
+    hydrateLovSelection<T = unknown>(
+      input: HydrateLovRequest,
+      requestOptions?: SduiApiRequestOptions,
+    ) {
       assertIdentifier(input.sourceId, "LOV source ID");
       return request<T>("queries/lov/hydrate", "POST", input, requestOptions);
     },
-    queryGrid<T = unknown>(input: GridQueryRequest, requestOptions?: SduiApiRequestOptions) {
+    queryGrid<T = unknown>(
+      input: GridQueryRequest,
+      requestOptions?: SduiApiRequestOptions,
+    ) {
       assertIdentifier(input.dataSourceId, "Grid data source ID");
       return request<T>("queries/grid", "POST", input, requestOptions);
     },

@@ -126,18 +126,18 @@ function assertBoundedString(
 }
 
 function validateOption(value: unknown): EduErpLovOption {
-  if (!isRecord(value) || typeof value.value !== "string" || !value.value ||
-      !isRecord(value.label) || typeof value.label.en !== "string" ||
-      typeof value.label.ar !== "string") {
+  if (!isRecord(value) || typeof value["value"] !== "string" || !value["value"] ||
+      !isRecord(value["label"]) || typeof value["label"].en !== "string" ||
+      typeof value["label"].ar !== "string") {
     throw new TypeError("LOV provider returned an invalid option.");
   }
-  if (value.description !== undefined &&
-      (!isRecord(value.description) ||
-       typeof value.description.en !== "string" ||
-       typeof value.description.ar !== "string")) {
+  if (value["description"] !== undefined &&
+      (!isRecord(value["description"]) ||
+       typeof value["description"].en !== "string" ||
+       typeof value["description"].ar !== "string")) {
     throw new TypeError("LOV provider returned an invalid description.");
   }
-  if (value.disabled !== undefined && typeof value.disabled !== "boolean") {
+  if (value["disabled"] !== undefined && typeof value["disabled"] !== "boolean") {
     throw new TypeError("LOV provider returned an invalid disabled flag.");
   }
   return value as unknown as EduErpLovOption;
@@ -147,29 +147,29 @@ function validateLovPage(
   value: unknown,
   pageSize: number,
 ): { items: EduErpLovOption[]; nextCursor?: string; hasMore: boolean } {
-  if (!isRecord(value) || !Array.isArray(value.items) ||
-      typeof value.hasMore !== "boolean") {
+  if (!isRecord(value) || !Array.isArray(value["items"]) ||
+      typeof value["hasMore"] !== "boolean") {
     throw new TypeError("LOV provider returned an invalid page.");
   }
-  if (value.items.length > pageSize) {
+  if (value["items"].length > pageSize) {
     throw new RangeError("LOV provider exceeded the requested page size.");
   }
-  const items = value.items.map(validateOption);
+  const items = value["items"].map(validateOption);
   if (new Set(items.map((item) => item.value)).size !== items.length) {
     throw new TypeError("LOV provider returned duplicate option values.");
   }
-  if (value.hasMore && (typeof value.nextCursor !== "string" ||
-      value.nextCursor.length === 0 || value.nextCursor.length > 512)) {
+  if (value["hasMore"] && (typeof value["nextCursor"] !== "string" ||
+      value["nextCursor"].length === 0 || value["nextCursor"].length > 512)) {
     throw new TypeError("LOV provider must return a bounded next cursor.");
   }
-  if (value.nextCursor !== undefined &&
-      (typeof value.nextCursor !== "string" || value.nextCursor.length > 512)) {
+  if (value["nextCursor"] !== undefined &&
+      (typeof value["nextCursor"] !== "string" || value["nextCursor"].length > 512)) {
     throw new TypeError("LOV provider returned an invalid cursor.");
   }
   return {
     items,
-    ...(value.nextCursor === undefined ? {} : { nextCursor: value.nextCursor }),
-    hasMore: value.hasMore,
+    ...(value["nextCursor"] === undefined ? {} : { nextCursor: value["nextCursor"] }),
+    hasMore: value["hasMore"],
   };
 }
 
@@ -178,14 +178,14 @@ function validateGridPage(
   pageSize: number,
   rowIdField: string,
 ): { rows: Record<string, unknown>[]; nextCursor?: string; hasMore: boolean } {
-  if (!isRecord(value) || !Array.isArray(value.rows) ||
-      typeof value.hasMore !== "boolean") {
+  if (!isRecord(value) || !Array.isArray(value["rows"]) ||
+      typeof value["hasMore"] !== "boolean") {
     throw new TypeError("Grid provider returned an invalid page.");
   }
-  if (value.rows.length > pageSize) {
+  if (value["rows"].length > pageSize) {
     throw new RangeError("Grid provider exceeded the requested page size.");
   }
-  const rows = value.rows.map((row) => {
+  const rows = value["rows"].map((row) => {
     if (!isRecord(row)) throw new TypeError("Grid provider returned an invalid row.");
     return row;
   });
@@ -194,18 +194,18 @@ function validateGridPage(
       new Set(ids).size !== ids.length) {
     throw new TypeError("Grid provider row identifiers must be unique and non-empty.");
   }
-  if (value.hasMore && (typeof value.nextCursor !== "string" ||
-      value.nextCursor.length === 0 || value.nextCursor.length > 512)) {
+  if (value["hasMore"] && (typeof value["nextCursor"] !== "string" ||
+      value["nextCursor"].length === 0 || value["nextCursor"].length > 512)) {
     throw new TypeError("Grid provider must return a bounded next cursor.");
   }
-  if (value.nextCursor !== undefined &&
-      (typeof value.nextCursor !== "string" || value.nextCursor.length > 512)) {
+  if (value["nextCursor"] !== undefined &&
+      (typeof value["nextCursor"] !== "string" || value["nextCursor"].length > 512)) {
     throw new TypeError("Grid provider returned an invalid cursor.");
   }
   return {
     rows,
-    ...(value.nextCursor === undefined ? {} : { nextCursor: value.nextCursor }),
-    hasMore: value.hasMore,
+    ...(value["nextCursor"] === undefined ? {} : { nextCursor: value["nextCursor"] }),
+    hasMore: value["hasMore"],
   };
 }
 
@@ -295,10 +295,10 @@ export function createEduErpQueryService(options: EduErpQueryServiceOptions) {
         values: input.values,
         locale: input.locale,
       });
-      if (!isRecord(result) || !Array.isArray(result.items)) {
+      if (!isRecord(result) || !Array.isArray(result["items"])) {
         throw new TypeError("LOV hydration provider returned an invalid result.");
       }
-      const items = result.items.map(validateOption);
+      const items = result["items"].map(validateOption);
       const requested = new Set(input.values);
       if (items.some((item) => !requested.has(item.value)) ||
           new Set(items.map((item) => item.value)).size !== items.length) {

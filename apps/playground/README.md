@@ -58,6 +58,13 @@ grid, and operations dashboard fixtures collectively cover the currently registe
 preview components. Play functions assert that preview controls remain disabled, so
 declarative server actions cannot execute in the documentation environment.
 
-The Radix-backed primitive wrappers remain host-provided. They are intentionally not
-mocked or described as integrated stories until the project supplies a real React/Radix
-adapter and browser-level interaction coverage.
+A real host adapter is available at `/radix.html`. It binds the workspace primitive
+catalog to the actual React and Radix packages selected by the host application. The
+Storybook catalog includes interactive Checkbox, Switch, Dialog, Select, DropdownMenu,
+and Tabs examples with keyboard-driven play assertions. Playwright also exercises these
+components in Chromium, including dialog Escape handling, selection, menu actions, RTL,
+and mobile layout.
+
+The host owns React and Radix versions; the framework package does not bundle either.
+These tests establish browser interaction coverage, not a WCAG conformance claim or a
+substitute for assistive-technology testing in each consuming application.

@@ -131,15 +131,18 @@
 - [x] Add a protocol fixture composing native controls, Dialog, Select, DropdownMenu, and Tabs; validate it in the playground test suite.
 - [x] Document the Storybook workspace boundary, dependency/lockfile requirements, and story acceptance matrix.
 - [x] Add a runnable Storybook catalog using the trusted React preview registry, with Arabic RTL and English LTR fixtures, light/dark token controls, and disabled-action interaction assertions.
-- [ ] Add real React/Radix host-adapter stories for the complete composite primitive catalog; do not substitute mocked Radix parts.
-- [x] Add Playwright browser tests for editing, invalid JSON, preview isolation, inert actions, and responsive desktop/mobile behavior.
-- [x] Integrate the production React renderer into the playground through an application-owned component registry; keep action descriptors inert.
-- [ ] Integrate the accessible Radix-backed primitives after browser-level interaction and accessibility coverage is available.
+- [x] Add real React/Radix host-adapter stories for Label, Checkbox, Switch, Dialog, Select, DropdownMenu, and Tabs; use actual Radix package exports, not mocks.
+- [x] Add a live `/radix.html` host-adapter showcase with Arabic RTL content and token-based responsive styling.
+- [x] Add Storybook play assertions for controlled form state, dialog focus/escape behavior, menu keyboard operation, and tab navigation.
+- [x] Add Playwright Chromium coverage for real Radix controls, dialog Escape, Select selection, menu and Tabs keyboard navigation, RTL, and mobile layout.
+- [x] Integrate the accessible Radix-backed primitives into the Playground using the application's installed React and Radix versions.
+- [x] Integrate the production React renderer into the playground through an application-owned component registry; keep server action descriptors inert.
 
 ## P13 — Security, accessibility, and performance hardening
 
 - [x] Add reduced-motion and forced-colors CSS fallbacks to the accessible primitive stylesheet; document browser-verification requirements.
-- [ ] Verify keyboard, screen-reader, contrast, and reduced-motion behavior in real browsers.
+- [x] Verify keyboard operation, controlled state, dialog Escape handling, RTL inheritance, and mobile layout for real Radix components in Chromium.
+- [ ] Complete manual screen-reader, contrast, and reduced-motion checks across supported browser/OS combinations before making any WCAG conformance claim.
 
 ## P14 — Edu-ERP integration
 

@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/react-vite";
 import "../packages/tokens/src/tokens.css";
 import "../apps/playground/src/style.css";
+import "../packages/primitives/src/primitives.css";
 import "./preview.css";
 
 const preview: Preview = {

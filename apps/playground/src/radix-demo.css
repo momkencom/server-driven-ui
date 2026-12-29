@@ -1,0 +1,27 @@
+.radix-demo {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+  color: var(--sdui-color-text);
+}
+.radix-demo-header { margin-block-end: 2rem; }
+.radix-demo-header h1 { margin: .25rem 0; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+.radix-demo-header p { max-width: 48rem; }
+.radix-back-link { color: var(--sdui-color-primary); font-weight: 600; text-decoration: none; }
+.radix-demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.radix-demo-card { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 1rem; border: 1px solid var(--sdui-color-border); border-radius: var(--sdui-radius-lg); padding: 1.25rem; background: var(--sdui-color-surface); }
+.radix-demo-card h2 { margin: 0; font-size: 1.1rem; }
+.radix-demo-field { display: flex; width: 100%; flex-direction: column; gap: .5rem; }
+.radix-demo-choice { display: flex; align-items: center; gap: .75rem; }
+.radix-demo-state { margin: 0; color: var(--sdui-color-text-muted); font-size: var(--sdui-font-size-sm); }
+.sdui-checkbox { display: inline-flex; width: 1.25rem; height: 1.25rem; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid var(--sdui-color-border); border-radius: .3rem; background: var(--sdui-color-surface); color: white; }
+.sdui-checkbox[data-state="checked"] { border-color: var(--sdui-color-primary); background: var(--sdui-color-primary); }
+.sdui-checkbox:focus-visible, .sdui-switch:focus-visible { outline: 2px solid var(--sdui-color-focus-ring); outline-offset: 3px; }
+.sdui-switch { position: relative; display: inline-flex; width: 2.6rem; height: 1.45rem; flex: 0 0 auto; align-items: center; border: 0; border-radius: 999px; padding: .15rem; background: var(--sdui-color-border); cursor: pointer; }
+.sdui-switch[data-state="checked"] { background: var(--sdui-color-primary); }
+.radix-switch-thumb { width: 1.15rem; height: 1.15rem; border-radius: 999px; background: white; transition: transform var(--sdui-motion-fast) var(--sdui-easing-standard); }
+.sdui-switch[data-state="checked"] .radix-switch-thumb { transform: translateX(-1.15rem); }
+.sdui-select-trigger { width: 100%; }
+.radix-dialog-actions { display: flex; justify-content: flex-start; margin-block-start: 1.5rem; }
+.radix-demo-footer { margin-block-start: 2rem; color: var(--sdui-color-text-muted); font-size: .875rem; }
+@media (max-width: 700px) { .radix-demo-grid { grid-template-columns: minmax(0, 1fr); } }

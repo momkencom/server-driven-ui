@@ -80,7 +80,9 @@ Every interactive story should cover default, keyboard focus, disabled, and
 validation/error states where applicable. Composite Radix stories should cover
 keyboard navigation, Escape dismissal, focus return, and accessible names.
 Run the same stories in LTR and RTL, at narrow and wide viewports, and with
-reduced motion enabled.
+reduced motion enabled. The primitive stylesheet suppresses nonessential motion
+and retains visible focus/boundary indicators in forced-colors (high-contrast)
+mode; these CSS fallbacks still require browser verification.
 
 The catalog is documentation of the package contract, not a claim of WCAG
 certification. Browser-level keyboard, screen-reader, contrast, and responsive

@@ -175,6 +175,7 @@ function updatePreview(documentValue: UiDocument): void {
 function validateAndRender(): void {
   const result = validateDocumentText(editor.value);
   if (!result.ok) {
+    lastValidDocument = undefined;
     status.className = "status status-error";
     status.textContent = "Invalid document";
     errorPanel.textContent = result.error;

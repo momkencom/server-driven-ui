@@ -59,68 +59,134 @@ export function RadixPrimitivesDemo(): React.ReactElement {
   return (
     <main className="radix-demo" lang="ar">
       <header className="radix-demo-header">
-        <a href="/" className="radix-back-link">العودة إلى Playground</a>
+        <a href="/" className="radix-back-link">
+          العودة إلى Playground
+        </a>
         <p className="eyebrow">MOMKEN · HOST ADAPTER</p>
         <h1>مكوّنات واجهة تفاعلية</h1>
-        <p className="muted">عرض حي لمكوّنات React المرتبطة بمكتبة Radix UI الفعلية، مع دعم لوحة المفاتيح واتجاه RTL.</p>
+        <p className="muted">
+          عرض حي لمكوّنات React المرتبطة بمكتبة Radix UI الفعلية، مع دعم لوحة
+          المفاتيح واتجاه RTL.
+        </p>
       </header>
 
       <section className="radix-demo-grid" aria-label="مكتبة المكونات">
         <article className="radix-demo-card">
           <h2>عناصر الإدخال</h2>
           <div className="radix-demo-field">
-            <primitives.FieldLabel htmlFor="demo-name">اسم المستخدم</primitives.FieldLabel>
-            <primitives.TextField id="demo-name" name="name" defaultValue="مستخدم تجريبي" />
+            <primitives.FieldLabel htmlFor="demo-name">
+              اسم المستخدم
+            </primitives.FieldLabel>
+            <primitives.TextField
+              id="demo-name"
+              name="name"
+              defaultValue="مستخدم تجريبي"
+            />
           </div>
           <div className="radix-demo-choice">
-            <primitives.Checkbox checked={updates} onCheckedChange={(value: boolean | "indeterminate") => setUpdates(value === true)} aria-labelledby="updates-label">
+            <primitives.Checkbox
+              checked={updates}
+              onCheckedChange={(value: boolean | "indeterminate") =>
+                setUpdates(value === true)
+              }
+              aria-labelledby="updates-label"
+            >
               <Checkbox.Indicator>✓</Checkbox.Indicator>
             </primitives.Checkbox>
-            <primitives.FieldLabel id="updates-label">استلام التحديثات</primitives.FieldLabel>
+            <primitives.FieldLabel id="updates-label">
+              استلام التحديثات
+            </primitives.FieldLabel>
           </div>
-          <p className="radix-demo-state" role="status">حالة التحديثات: {updates ? "مفعّلة" : "متوقفة"}</p>
+          <p className="radix-demo-state" role="status">
+            حالة التحديثات: {updates ? "مفعّلة" : "متوقفة"}
+          </p>
           <div className="radix-demo-choice">
-            <primitives.Switch checked={notifications} onCheckedChange={setNotifications} aria-labelledby="notifications-label">
+            <primitives.Switch
+              checked={notifications}
+              onCheckedChange={setNotifications}
+              aria-labelledby="notifications-label"
+            >
               <span className="radix-switch-thumb" aria-hidden="true" />
             </primitives.Switch>
-            <primitives.FieldLabel id="notifications-label">تفعيل الإشعارات</primitives.FieldLabel>
+            <primitives.FieldLabel id="notifications-label">
+              تفعيل الإشعارات
+            </primitives.FieldLabel>
           </div>
-          <p className="radix-demo-state" role="status">الإشعارات: {notifications ? "مفعّلة" : "متوقفة"}</p>
+          <p className="radix-demo-state" role="status">
+            الإشعارات: {notifications ? "مفعّلة" : "متوقفة"}
+          </p>
         </article>
 
         <article className="radix-demo-card">
           <h2>القوائم والإجراءات</h2>
           <div className="radix-demo-field">
-            <primitives.FieldLabel htmlFor="department-trigger">القسم</primitives.FieldLabel>
+            <primitives.FieldLabel htmlFor="department-trigger">
+              القسم
+            </primitives.FieldLabel>
             <primitives.Select value={department} onValueChange={setDepartment}>
-              <primitives.SelectTrigger id="department-trigger" aria-label="القسم">
+              <primitives.SelectTrigger
+                id="department-trigger"
+                aria-label="القسم"
+              >
                 <primitives.SelectValue placeholder="اختر القسم" />
               </primitives.SelectTrigger>
               <primitives.SelectContent>
-                <primitives.SelectItem value="finance">المالية</primitives.SelectItem>
-                <primitives.SelectItem value="hr">الموارد البشرية</primitives.SelectItem>
-                <primitives.SelectItem value="operations">العمليات</primitives.SelectItem>
+                <primitives.SelectItem value="finance">
+                  المالية
+                </primitives.SelectItem>
+                <primitives.SelectItem value="hr">
+                  الموارد البشرية
+                </primitives.SelectItem>
+                <primitives.SelectItem value="operations">
+                  العمليات
+                </primitives.SelectItem>
               </primitives.SelectContent>
             </primitives.Select>
-            <p className="radix-demo-state" role="status">القسم المحدد: {department === "finance" ? "المالية" : department === "hr" ? "الموارد البشرية" : "العمليات"}</p>
+            <p className="radix-demo-state" role="status">
+              القسم المحدد:{" "}
+              {department === "finance"
+                ? "المالية"
+                : department === "hr"
+                  ? "الموارد البشرية"
+                  : "العمليات"}
+            </p>
           </div>
           <primitives.DropdownMenu>
-            <primitives.DropdownMenuTrigger aria-label="الإجراءات" className="sdui-button">الإجراءات</primitives.DropdownMenuTrigger>
+            <primitives.DropdownMenuTrigger
+              aria-label="الإجراءات"
+              className="sdui-button"
+            >
+              الإجراءات
+            </primitives.DropdownMenuTrigger>
             <primitives.DropdownMenuContent align="start">
-              <primitives.DropdownMenuItem onSelect={() => setActionMessage("تم نسخ السجل")}>نسخ السجل</primitives.DropdownMenuItem>
+              <primitives.DropdownMenuItem
+                onSelect={() => setActionMessage("تم نسخ السجل")}
+              >
+                نسخ السجل
+              </primitives.DropdownMenuItem>
               <primitives.DropdownMenuSeparator />
-              <primitives.DropdownMenuItem onSelect={() => setActionMessage("تم تحديث السجل")}>تحديث السجل</primitives.DropdownMenuItem>
+              <primitives.DropdownMenuItem
+                onSelect={() => setActionMessage("تم تحديث السجل")}
+              >
+                تحديث السجل
+              </primitives.DropdownMenuItem>
             </primitives.DropdownMenuContent>
           </primitives.DropdownMenu>
-          <p className="radix-demo-state" role="status">{actionMessage}</p>
+          <p className="radix-demo-state" role="status">
+            {actionMessage}
+          </p>
         </article>
 
         <article className="radix-demo-card">
           <h2>التبويبات</h2>
           <primitives.Tabs defaultValue="profile">
             <primitives.TabsList aria-label="إعدادات الحساب">
-              <primitives.TabsTrigger value="profile">الملف الشخصي</primitives.TabsTrigger>
-              <primitives.TabsTrigger value="security">الأمان</primitives.TabsTrigger>
+              <primitives.TabsTrigger value="profile">
+                الملف الشخصي
+              </primitives.TabsTrigger>
+              <primitives.TabsTrigger value="security">
+                الأمان
+              </primitives.TabsTrigger>
             </primitives.TabsList>
             <primitives.TabsContent value="profile">
               <p>بيانات الملف الشخصي وإعدادات الحساب الأساسية.</p>
@@ -134,21 +200,33 @@ export function RadixPrimitivesDemo(): React.ReactElement {
         <article className="radix-demo-card">
           <h2>النوافذ المنبثقة</h2>
           <primitives.Dialog>
-            <primitives.DialogTrigger className="sdui-button">فتح نافذة الإعدادات</primitives.DialogTrigger>
+            <primitives.DialogTrigger className="sdui-button">
+              فتح نافذة الإعدادات
+            </primitives.DialogTrigger>
             <primitives.DialogPortal>
               <primitives.DialogOverlay />
               <primitives.DialogContent aria-describedby="settings-description">
                 <primitives.DialogTitle>إعدادات الحساب</primitives.DialogTitle>
-                <primitives.DialogDescription id="settings-description">هذه نافذة حقيقية تدير التركيز وتدعم الإغلاق بلوحة المفاتيح.</primitives.DialogDescription>
+                <primitives.DialogDescription id="settings-description">
+                  هذه نافذة حقيقية تدير التركيز وتدعم الإغلاق بلوحة المفاتيح.
+                </primitives.DialogDescription>
                 <div className="radix-dialog-actions">
-                  <primitives.DialogClose className="sdui-button" variant="secondary">إغلاق</primitives.DialogClose>
+                  <primitives.DialogClose
+                    className="sdui-button"
+                    variant="secondary"
+                  >
+                    إغلاق
+                  </primitives.DialogClose>
                 </div>
               </primitives.DialogContent>
             </primitives.DialogPortal>
           </primitives.Dialog>
         </article>
       </section>
-      <footer className="radix-demo-footer">هذه أمثلة تفاعلية باستخدام حزم Radix الفعلية، وليست بدائل وهمية. صلاحيات البيانات والإجراءات الحساسة تبقى لدى الخادم.</footer>
+      <footer className="radix-demo-footer">
+        هذه أمثلة تفاعلية باستخدام حزم Radix الفعلية، وليست بدائل وهمية. صلاحيات
+        البيانات والإجراءات الحساسة تبقى لدى الخادم.
+      </footer>
     </main>
   );
 }

@@ -6,11 +6,17 @@ test.beforeEach(async ({ page }) => {
 
 test("mounts the real Radix host adapter in Arabic RTL", async ({ page }) => {
   await expect(page.locator("main.radix-demo")).toHaveCSS("direction", "rtl");
-  await expect(page.getByRole("heading", { name: "مكوّنات واجهة تفاعلية" })).toBeVisible();
-  await expect(page.getByRole("textbox", { name: "اسم المستخدم" })).toHaveValue("مستخدم تجريبي");
+  await expect(
+    page.getByRole("heading", { name: "مكوّنات واجهة تفاعلية" }),
+  ).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "اسم المستخدم" })).toHaveValue(
+    "مستخدم تجريبي",
+  );
 });
 
-test("supports controlled checkbox and switch interaction", async ({ page }) => {
+test("supports controlled checkbox and switch interaction", async ({
+  page,
+}) => {
   const checkbox = page.getByRole("checkbox", { name: "استلام التحديثات" });
   await checkbox.check();
   await expect(checkbox).toBeChecked();
@@ -22,16 +28,23 @@ test("supports controlled checkbox and switch interaction", async ({ page }) => 
   await expect(page.getByText("الإشعارات: مفعّلة")).toBeVisible();
 });
 
-test("opens an accessible dialog and closes it with Escape", async ({ page }) => {
+test("opens an accessible dialog and closes it with Escape", async ({
+  page,
+}) => {
   await page.getByRole("button", { name: "فتح نافذة الإعدادات" }).click();
   const dialog = page.getByRole("dialog", { name: "إعدادات الحساب" });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toHaveAttribute("aria-describedby", "settings-description");
+  await expect(dialog).toHaveAttribute(
+    "aria-describedby",
+    "settings-description",
+  );
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
 
-test("selects a value from the Radix select using the keyboard", async ({ page }) => {
+test("selects a value from the Radix select using the keyboard", async ({
+  page,
+}) => {
   const trigger = page.getByRole("combobox", { name: "القسم" });
   await trigger.click();
   await page.keyboard.press("ArrowDown");
@@ -39,7 +52,9 @@ test("selects a value from the Radix select using the keyboard", async ({ page }
   await expect(page.getByText("القسم المحدد: الموارد البشرية")).toBeVisible();
 });
 
-test("supports keyboard navigation for dropdown menu and tabs", async ({ page }) => {
+test("supports keyboard navigation for dropdown menu and tabs", async ({
+  page,
+}) => {
   const menuTrigger = page.getByRole("button", { name: "الإجراءات" });
   await menuTrigger.focus();
   await page.keyboard.press("Enter");
@@ -51,11 +66,18 @@ test("supports keyboard navigation for dropdown menu and tabs", async ({ page })
   await profile.focus();
   await expect(profile).toHaveAttribute("data-state", "active");
   await page.keyboard.press("ArrowLeft");
-  await expect(page.getByRole("tab", { name: "الأمان" })).toHaveAttribute("data-state", "active");
-  await expect(page.getByText("إعدادات الأمان والتحقق من الهوية.")).toBeVisible();
+  await expect(page.getByRole("tab", { name: "الأمان" })).toHaveAttribute(
+    "data-state",
+    "active",
+  );
+  await expect(
+    page.getByText("إعدادات الأمان والتحقق من الهوية."),
+  ).toBeVisible();
 });
 
-test("adapts the primitive catalog to narrow mobile viewports", async ({ page }) => {
+test("adapts the primitive catalog to narrow mobile viewports", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const cards = await page.locator(".radix-demo-card").all();
   const first = await cards[0].boundingBox();

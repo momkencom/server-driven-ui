@@ -8,7 +8,8 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: "Real React and Radix UI packages are supplied by the host application. These stories do not mock Radix components.",
+        component:
+          "Real React and Radix UI packages are supplied by the host application. These stories do not mock Radix components.",
       },
     },
   },
@@ -28,8 +29,12 @@ export const InteractiveCatalog: Story = {
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute("data-state", "checked");
 
-    await userEvent.click(canvas.getByRole("button", { name: "فتح نافذة الإعدادات" }));
-    const dialog = within(document.body).getByRole("dialog", { name: "إعدادات الحساب" });
+    await userEvent.click(
+      canvas.getByRole("button", { name: "فتح نافذة الإعدادات" }),
+    );
+    const dialog = within(document.body).getByRole("dialog", {
+      name: "إعدادات الحساب",
+    });
     await expect(dialog).toBeVisible();
     await userEvent.keyboard("{Escape}");
     await expect(dialog).not.toBeInTheDocument();
@@ -50,6 +55,9 @@ export const KeyboardNavigation: Story = {
     const profile = canvas.getByRole("tab", { name: "الملف الشخصي" });
     profile.focus();
     await userEvent.keyboard("{ArrowLeft}");
-    await expect(canvas.getByRole("tab", { name: "الأمان" })).toHaveAttribute("data-state", "active");
+    await expect(canvas.getByRole("tab", { name: "الأمان" })).toHaveAttribute(
+      "data-state",
+      "active",
+    );
   },
 };

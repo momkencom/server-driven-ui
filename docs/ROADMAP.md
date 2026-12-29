@@ -1,6 +1,7 @@
 # Roadmap
 
 ## P0 — Repository foundation
+
 - [x] Create public GitHub repository.
 - [x] Establish pnpm workspace and Turborepo conventions.
 - [x] Establish strict TypeScript baseline and contribution rules.
@@ -8,6 +9,7 @@
 - [x] Verify GitHub Actions CI: frozen-lockfile install, formatting, typecheck, tests, and build.
 
 ## P1 — Core protocol
+
 - [x] Define the versioned UI document contract (protocol v1.0).
 - [x] Add Zod schemas and inferred TypeScript types.
 - [x] Validate recursive nodes and declarative action descriptors.
@@ -16,6 +18,7 @@
 - [ ] Add protocol compatibility fixtures and explicit unknown-field policy.
 
 ## P2 — React runtime registry and renderer
+
 - [x] Add an immutable application-owned component registry with safe identifier validation.
 - [x] Test explicit registration, inherited-property exclusion, reserved identifiers, and immutable metadata.
 - [x] Add the React-compatible runtime package and recursive renderer.
@@ -24,6 +27,7 @@
 - [x] Add renderer and dispatcher tests for recursive rendering, unknown components, reserved props, document context, allow-listed targets, and action types.
 
 ## P3 — Design token package
+
 - [x] Add framework-agnostic @momken/sdui-tokens package.
 - [x] Define semantic color, typography, spacing, radius, shadow, motion, and z-index tokens.
 - [x] Add light/dark token scopes and compact/comfortable/spacious density tokens.
@@ -31,12 +35,14 @@
 - [ ] Add automated CSS validation and visual token previews.
 
 ## P4 — Theme engine
+
 - [x] Resolve light/dark/system preferences with deterministic SSR fallback.
 - [x] Add scoped multi-brand and tenant theme configuration with tenant > brand > app precedence.
 - [x] Add runtime density and direction configuration through fixed root attributes.
 - [x] Define versioned safe persistence and SSR hydration behavior through injected adapters.
 
 ## P5 — Accessible primitives and component catalog
+
 - [x] Add @momken/sdui-primitives with an application-provided React adapter and Radix primitive bindings.
 - [x] Add semantic Button and TextField controls with safe defaults and token-based variants.
 - [x] Add Radix Label, Checkbox, Switch, Dialog, Select, DropdownMenu, and Tabs component parts.
@@ -45,6 +51,7 @@
 - [ ] Add browser-level keyboard, screen-reader, contrast, and responsive verification before claiming WCAG conformance.
 
 ## P6 — Dynamic forms and validation
+
 - [x] Add framework-agnostic @momken/sdui-forms package with versioned Zod form schema.
 - [x] Support localized Arabic/English labels and descriptions.
 - [x] Support Text, Number, Date, Select, and Checkbox field contracts.
@@ -55,6 +62,7 @@
 - [x] Verify frozen-lockfile install, Prettier, typecheck, tests (53 total), and build in CI run 52393463170.
 
 ## P7 — Server-side data grids and pagination
+
 - [x] Add framework-agnostic @momken/sdui-data-grid schema and engine.
 - [x] Define localized columns and safe field identifiers with strict Zod validation.
 - [x] Define one-based server-side pagination and allow-listed page sizes.
@@ -65,6 +73,7 @@
 - [x] Verify frozen-lockfile install, Prettier, typecheck, tests (69 total), and build in CI run 52394807822.
 
 ## P8 — LOV and reference fields
+
 - [x] Add framework-agnostic @momken/sdui-lov schema and engine package.
 - [x] Define static and remote source contracts with safe source identifiers (no arbitrary URLs or executable loaders).
 - [x] Add localized options, single/multiple selection, and selection cardinality validation.
@@ -74,6 +83,7 @@
 - [x] Verify frozen-lockfile install, Prettier, typecheck, tests (82 total, including 13 LOV tests), and build in CI run 52398062748.
 
 ## P9 — Actions, workflows, and authorization contracts
+
 - [x] Add framework-agnostic @momken/sdui-actions contracts and pure helpers.
 - [x] Define typed action inputs, permission identifiers, audit and idempotency policies.
 - [x] Validate action requests against action definitions and enforce declared idempotency-key policy.
@@ -85,6 +95,7 @@
 - [x] Verify frozen-lockfile install, Prettier, typecheck, tests (93 total, including 11 Actions tests), and build in CI run 52400768576.
 
 ## P10 — Layouts, dashboards, and master-detail
+
 - [x] Add framework-agnostic @momken/sdui-layout schemas and pure layout helpers.
 - [x] Define nested region, stack, responsive grid, tab, widget, and master-detail contracts.
 - [x] Validate stable node/widget IDs, active tabs, grid spans, breakpoint order, and widget registry references.
@@ -94,6 +105,7 @@
 - [x] Verify frozen-lockfile install, Prettier, typecheck, tests (106 total, including 13 Layout tests), and package builds in GitHub Actions.
 
 ## P11 — Optional NestJS adapter
+
 - [x] Add optional @momken/sdui-nestjs workspace package without introducing a NestJS runtime dependency into Core.
 - [x] Add a NestJS controller factory and ready-to-import module factory with host-provided decorators and guards.
 - [x] Add validated UI document and action endpoints using the shared Core and Actions contracts.
@@ -104,6 +116,7 @@
 - [ ] Add a real NestJS application integration test against supported NestJS versions.
 
 ## P12 — Storybook, playground, and documentation
+
 - [x] Define the playground workflow, security requirements, and acceptance criteria.
 - [x] Add protocol v1.0 JSON examples for an Arabic RTL employee form, English LTR data grid, and Arabic RTL dashboard.
 - [ ] Add a runnable browser-based JSON editor with live schema validation.

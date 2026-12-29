@@ -3,6 +3,7 @@
 The playground is the safe authoring and inspection surface for protocol v1.0 documents. It is a development tool, not a production authorization boundary.
 
 ## User workflow
+
 1. Select a maintained example or paste a JSON UI document.
 2. Edit the document as JSON; do not author JavaScript, JSX, expressions, imports, or event callbacks.
 3. Parse and validate with parseUiDocument from @momken/sdui-core.
@@ -12,6 +13,7 @@ The playground is the safe authoring and inspection surface for protocol v1.0 do
 7. Copy or export the validated JSON document.
 
 ## Security requirements
+
 - Never use eval, Function, dynamic imports derived from a document, HTML injection, or server-supplied component implementations.
 - Never create a component registry from document contents. The registry must be configured by trusted host code.
 - Never execute actions by default. Action descriptors remain data; execution requires an explicit mock handler supplied by the host.
@@ -20,11 +22,13 @@ The playground is the safe authoring and inspection surface for protocol v1.0 do
 - Preview visibility, disabled state, and client validation are not authorization controls.
 
 ## Planned workspace shape
+
 - apps/storybook: component catalog, usage guidance, RTL/LTR stories, keyboard interaction examples.
 - apps/playground: JSON editor, validation panel, safe preview, sample selector, locale/direction controls.
 - examples/documents: protocol fixtures shared by documentation, playground, and automated tests.
 
 ## Acceptance criteria
+
 - [x] Define the playground workflow and security boundary.
 - [x] Add reusable protocol v1.0 JSON examples for forms, data grids, and dashboards.
 - [ ] Add a runnable browser-based editor with live schema validation.

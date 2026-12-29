@@ -61,7 +61,8 @@ const status = app.querySelector<HTMLSpanElement>("#validation-status")!;
 const errorPanel = app.querySelector<HTMLPreElement>("#validation-error")!;
 const preview = app.querySelector<HTMLDivElement>("#preview")!;
 const meta = app.querySelector<HTMLSpanElement>("#document-meta")!;
-const previewDirection = app.querySelector<HTMLSpanElement>("#preview-direction")!;
+const previewDirection =
+  app.querySelector<HTMLSpanElement>("#preview-direction")!;
 let selectedSample = "employee-form";
 let lastValidDocument: UiDocument | undefined;
 
@@ -97,7 +98,9 @@ function renderNode(node: UiNode): HTMLElement {
     case "Form":
     case "Toolbar":
     case "Stack":
-      element.classList.add(node.component === "Toolbar" ? "preview-toolbar" : "preview-stack");
+      element.classList.add(
+        node.component === "Toolbar" ? "preview-toolbar" : "preview-stack",
+      );
       children.forEach((child) => element.append(renderNode(child)));
       return element;
     case "Grid":
@@ -120,7 +123,8 @@ function renderNode(node: UiNode): HTMLElement {
       appendText(label, props.label ?? props.name ?? "Field");
       const input = document.createElement("input");
       input.type = "text";
-      input.placeholder = typeof props.placeholder === "string" ? props.placeholder : "";
+      input.placeholder =
+        typeof props.placeholder === "string" ? props.placeholder : "";
       input.required = props.required === true;
       input.disabled = true;
       element.append(label, input);
@@ -166,7 +170,10 @@ function renderNode(node: UiNode): HTMLElement {
 }
 
 function updatePreview(documentValue: UiDocument): void {
-  const direction = directionSelect.value === "auto" ? documentValue.direction : directionSelect.value;
+  const direction =
+    directionSelect.value === "auto"
+      ? documentValue.direction
+      : directionSelect.value;
   preview.dir = direction === "auto" ? "ltr" : direction;
   preview.replaceChildren(renderNode(documentValue.root));
   previewDirection.textContent = direction.toUpperCase();
@@ -204,17 +211,21 @@ directionSelect.addEventListener("change", () => {
   if (lastValidDocument) updatePreview(lastValidDocument);
 });
 sampleSelect.addEventListener("change", () => loadSample(sampleSelect.value));
-app.querySelector<HTMLButtonElement>("#reset")?.addEventListener("click", () => loadSample(selectedSample));
-app.querySelector<HTMLButtonElement>("#copy")?.addEventListener("click", async (event) => {
-  const button = event.currentTarget as HTMLButtonElement;
-  try {
-    await navigator.clipboard.writeText(editor.value);
-    button.textContent = "Copied";
-    window.setTimeout(() => (button.textContent = "Copy JSON"), 1200);
-  } catch {
-    button.textContent = "Clipboard unavailable";
-    window.setTimeout(() => (button.textContent = "Copy JSON"), 1600);
-  }
-});
+app
+  .querySelector<HTMLButtonElement>("#reset")
+  ?.addEventListener("click", () => loadSample(selectedSample));
+app
+  .querySelector<HTMLButtonElement>("#copy")
+  ?.addEventListener("click", async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(editor.value);
+      button.textContent = "Copied";
+      window.setTimeout(() => (button.textContent = "Copy JSON"), 1200);
+    } catch {
+      button.textContent = "Clipboard unavailable";
+      window.setTimeout(() => (button.textContent = "Copy JSON"), 1600);
+    }
+  });
 
 loadSample(selectedSample);

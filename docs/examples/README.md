@@ -2,11 +2,11 @@
 
 These fixtures are protocol v1.0 documents intended for documentation, tests, and the future playground. They contain declarative JSON only. Component identifiers are illustrative and must be explicitly registered by each host application.
 
-| Fixture | Scenario | Direction |
-| --- | --- | --- |
-| employee-form.json | Localized employee form | RTL Arabic |
-| data-grid.json | Server-driven data grid shell | LTR English |
-| dashboard.json | Dashboard shell | RTL Arabic |
+| Fixture            | Scenario                      | Direction   |
+| ------------------ | ----------------------------- | ----------- |
+| employee-form.json | Localized employee form       | RTL Arabic  |
+| data-grid.json     | Server-driven data grid shell | LTR English |
+| dashboard.json     | Dashboard shell               | RTL Arabic  |
 
 ## Validation
 

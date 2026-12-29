@@ -7,7 +7,10 @@
   "root": {
     "id": "employee-page",
     "component": "Page",
-    "props": { "title": "إنشاء موظف", "description": "أدخل بيانات الموظف الأساسية" },
+    "props": {
+      "title": "إنشاء موظف",
+      "description": "أدخل بيانات الموظف الأساسية"
+    },
     "children": [
       {
         "id": "employee-form",
@@ -17,17 +20,31 @@
           {
             "id": "employee-name-field",
             "component": "TextField",
-            "props": { "name": "fullName", "label": "الاسم الكامل", "required": true, "placeholder": "أدخل الاسم الكامل" }
+            "props": {
+              "name": "fullName",
+              "label": "الاسم الكامل",
+              "required": true,
+              "placeholder": "أدخل الاسم الكامل"
+            }
           },
           {
             "id": "employee-code-field",
             "component": "TextField",
-            "props": { "name": "employeeCode", "label": "الرقم الوظيفي", "required": true, "maxLength": 30 }
+            "props": {
+              "name": "employeeCode",
+              "label": "الرقم الوظيفي",
+              "required": true,
+              "maxLength": 30
+            }
           },
           {
             "id": "employee-submit",
             "component": "Button",
-            "props": { "variant": "primary", "type": "submit", "label": "حفظ الموظف" },
+            "props": {
+              "variant": "primary",
+              "type": "submit",
+              "label": "حفظ الموظف"
+            },
             "actions": [
               {
                 "id": "employees.create.submit",

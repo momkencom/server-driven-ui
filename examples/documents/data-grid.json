@@ -7,7 +7,10 @@
   "root": {
     "id": "employees-page",
     "component": "Page",
-    "props": { "title": "Employees", "description": "Browse and manage employee records" },
+    "props": {
+      "title": "Employees",
+      "description": "Browse and manage employee records"
+    },
     "children": [
       {
         "id": "employees-toolbar",
@@ -16,14 +19,23 @@
           {
             "id": "employees-search",
             "component": "TextField",
-            "props": { "name": "search", "label": "Search employees", "placeholder": "Name or employee code" }
+            "props": {
+              "name": "search",
+              "label": "Search employees",
+              "placeholder": "Name or employee code"
+            }
           },
           {
             "id": "employees-refresh",
             "component": "Button",
             "props": { "label": "Refresh", "variant": "secondary" },
             "actions": [
-              { "id": "employees.refresh", "type": "refresh", "label": "Refresh employees", "target": "employees.list" }
+              {
+                "id": "employees.refresh",
+                "type": "refresh",
+                "label": "Refresh employees",
+                "target": "employees.list"
+              }
             ]
           }
         ]
@@ -43,7 +55,12 @@
           ]
         },
         "actions": [
-          { "id": "employees.open", "type": "navigate", "label": "Open employee", "target": "employees.detail" }
+          {
+            "id": "employees.open",
+            "type": "navigate",
+            "label": "Open employee",
+            "target": "employees.detail"
+          }
         ]
       }
     ]

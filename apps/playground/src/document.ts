@@ -5,11 +5,11 @@ export const MAX_DOCUMENT_DEPTH = 32;
 export const MAX_DOCUMENT_NODES = 500;
 
 export type DocumentValidation =
-  | { ok: true; document: UiDocument }
-  | { ok: false; error: string };
+  { ok: true; document: UiDocument } | { ok: false; error: string };
 
 function inspectInputTree(input: unknown): string | undefined {
-  if (!input || typeof input !== "object" || !("root" in input)) return undefined;
+  if (!input || typeof input !== "object" || !("root" in input))
+    return undefined;
 
   const stack: Array<{ value: unknown; depth: number }> = [
     { value: input.root, depth: 1 },

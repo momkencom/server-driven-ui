@@ -112,6 +112,30 @@ describe("Edu-ERP query service", () => {
     ).rejects.toThrow("not sortable");
   });
 
+  it("rejects provider rows containing fields outside the registered projection", async () => {
+    const unsafeProvider: EduErpQueryProvider = {
+      ...provider,
+      queryGrid: async () => ({
+        rows: [{ id: "row-1", name: "A", confidentialSalary: 999999 }],
+        hasMore: false,
+      }),
+    };
+    const unsafeService = createEduErpQueryService({
+      provider: unsafeProvider,
+      scope: { tenantId: "tenant-authenticated", actorId: "user-1" },
+      grids: [{
+        dataSourceId: "students.read",
+        rowIdField: "id",
+        columns: [{ field: "name", sortable: true, filterable: true }],
+        maxPageSize: 50,
+      }],
+    });
+    await expect(unsafeService.queryGrid({
+      dataSourceId: "students.read",
+      pageSize: 10,
+    })).rejects.toThrow("unregistered fields");
+  });
+
   it("rejects malformed provider responses and duplicate row IDs", async () => {
     const badProvider: EduErpQueryProvider = {
       ...provider,

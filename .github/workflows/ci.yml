@@ -16,7 +16,6 @@ concurrency:
 
 jobs:
   validate:
-    if: ${{ github.event_name != 'workflow_dispatch' }}
     name: Validate
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -34,29 +33,3 @@ jobs:
       - run: pnpm --filter @momken/sdui-playground exec playwright install --with-deps chromium
       - run: pnpm --filter @momken/sdui-playground test:e2e
       - run: pnpm build
-
-  format-browser-tests:
-    if: ${{ github.event_name == 'workflow_dispatch' }}
-    name: Format browser tests
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec prettier apps/playground/e2e/playground.spec.ts --write
-      - name: Commit formatted browser tests
-        run: |
-          if git diff --quiet -- apps/playground/e2e/playground.spec.ts; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/playground/e2e/playground.spec.ts
-          git commit -m "style(playground): format browser tests"
-          git push origin "HEAD:${GITHUB_REF_NAME}"

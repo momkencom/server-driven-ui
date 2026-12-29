@@ -13,9 +13,9 @@ describe("validateDocumentText", () => {
   it("accepts maintained protocol v1.0 fixtures", () => {
     expect(validateDocumentText(JSON.stringify(employeeForm)).ok).toBe(true);
     expect(validateDocumentText(JSON.stringify(dashboard)).ok).toBe(true);
-    expect(
-      validateDocumentText(JSON.stringify(componentCatalog)).ok,
-    ).toBe(true);
+    expect(validateDocumentText(JSON.stringify(componentCatalog)).ok).toBe(
+      true,
+    );
   });
 
   it("accepts the composite primitive catalog fixture", () => {
@@ -67,13 +67,10 @@ describe("validateDocumentText", () => {
   });
 
   it("rejects excessive node counts", () => {
-    const children = Array.from(
-      { length: MAX_DOCUMENT_NODES },
-      (_, index) => ({
-        id: `node-${index}`,
-        component: "Text",
-      }),
-    );
+    const children = Array.from({ length: MAX_DOCUMENT_NODES }, (_, index) => ({
+      id: `node-${index}`,
+      component: "Text",
+    }));
     const result = validateDocumentText(
       JSON.stringify({
         protocolVersion: "1.0",
@@ -92,7 +89,9 @@ describe("validateDocumentText", () => {
     const baseBytes = new TextEncoder().encode(base).byteLength;
     const source = base + " ".repeat(MAX_DOCUMENT_BYTES - baseBytes);
 
-    expect(new TextEncoder().encode(source).byteLength).toBe(MAX_DOCUMENT_BYTES);
+    expect(new TextEncoder().encode(source).byteLength).toBe(
+      MAX_DOCUMENT_BYTES,
+    );
     expect(validateDocumentText(source).ok).toBe(true);
   });
 

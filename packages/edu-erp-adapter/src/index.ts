@@ -267,7 +267,8 @@ function layoutNode(
           metrics: node.metrics.map((metric) => {
             const value = context.translateMetricExpression?.(metric.valueExpr);
             if (value === undefined) {
-              const message = `Unsupported Edu-ERP metric expression for "${metric.labelEn}".`;
+              const message =
+                "Unsupported Edu-ERP metric expression for " + metric.labelEn;
               throw new TypeError(message);
             }
             return {

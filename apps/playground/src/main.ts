@@ -1,9 +1,9 @@
-import { type UiDocument, type UiNode } from "@momken/sdui-core";
+import { type UiDocument } from "@momken/sdui-core";
 import dashboardFixture from "../../../examples/documents/dashboard.json";
 import dataGridFixture from "../../../examples/documents/data-grid.json";
 import employeeFormFixture from "../../../examples/documents/employee-form.json";
 import { derivePlaygroundState } from "./playground-state.js";
-import { appendText } from "./safe-text.js";
+import { mountTrustedPreview } from "./react-preview.js";
 import "./style.css";
 
 const samples: Record<string, UiDocument> = {
@@ -61,116 +61,18 @@ const directionSelect = app.querySelector<HTMLSelectElement>("#direction")!;
 const status = app.querySelector<HTMLSpanElement>("#validation-status")!;
 const errorPanel = app.querySelector<HTMLPreElement>("#validation-error")!;
 const preview = app.querySelector<HTMLDivElement>("#preview")!;
+const previewRenderer = mountTrustedPreview(preview);
 const meta = app.querySelector<HTMLSpanElement>("#document-meta")!;
 const previewDirection =
   app.querySelector<HTMLSpanElement>("#preview-direction")!;
 let selectedSample = "employee-form";
-
-function renderNode(node: UiNode): HTMLElement {
-  const props = node.props ?? {};
-  const children = node.children ?? [];
-  const element = document.createElement("div");
-  element.className = "preview-node";
-
-  switch (node.component) {
-    case "Page":
-    case "Dashboard":
-      element.classList.add("preview-page");
-      if (props["title"]) {
-        const heading = document.createElement("h3");
-        appendText(heading, props["title"]);
-        element.append(heading);
-      }
-      if (props["description"]) {
-        const description = document.createElement("p");
-        description.className = "preview-description";
-        appendText(description, props["description"]);
-        element.append(description);
-      }
-      children.forEach((child) => element.append(renderNode(child)));
-      return element;
-    case "Form":
-    case "Toolbar":
-    case "Stack":
-      element.classList.add(
-        node.component === "Toolbar" ? "preview-toolbar" : "preview-stack",
-      );
-      children.forEach((child) => element.append(renderNode(child)));
-      return element;
-    case "Grid":
-      element.classList.add("preview-grid");
-      children.forEach((child) => element.append(renderNode(child)));
-      return element;
-    case "MetricCard": {
-      element.classList.add("metric-card");
-      const label = document.createElement("span");
-      label.className = "metric-label";
-      appendText(label, props["title"] ?? "Metric");
-      const value = document.createElement("strong");
-      appendText(value, props["value"] ?? "—");
-      element.append(label, value);
-      return element;
-    }
-    case "TextField": {
-      element.classList.add("field-preview");
-      const label = document.createElement("label");
-      appendText(label, props["label"] ?? props["name"] ?? "Field");
-      const input = document.createElement("input");
-      input.type = "text";
-      input.placeholder =
-        typeof props["placeholder"] === "string" ? props["placeholder"] : "";
-      input.required = props["required"] === true;
-      input.disabled = true;
-      element.append(label, input);
-      return element;
-    }
-    case "Button": {
-      element.classList.add("button-preview");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.disabled = true;
-      appendText(button, props["label"] ?? "Button");
-      element.append(button);
-      if ((node.actions ?? []).length > 0) {
-        const note = document.createElement("small");
-        note.textContent = `Action descriptor · ${node.actions?.length ?? 0}`;
-        element.append(note);
-      }
-      return element;
-    }
-    case "DataGrid": {
-      element.classList.add("grid-preview");
-      const title = document.createElement("strong");
-      title.textContent = "Data grid";
-      const columns = Array.isArray(props["columns"]) ? props["columns"] : [];
-      const header = document.createElement("div");
-      header.className = "grid-columns";
-      columns.forEach((column) => {
-        if (column && typeof column === "object" && "header" in column) {
-          const cell = document.createElement("span");
-          appendText(cell, column["header"]);
-          header.append(cell);
-        }
-      });
-      element.append(title, header);
-      return element;
-    }
-    default:
-      element.classList.add("unknown-component");
-      element.textContent = `Unregistered component: ${node.component}`;
-      children.forEach((child) => element.append(renderNode(child)));
-      return element;
-  }
-}
 
 function updatePreview(
   documentValue: UiDocument,
   direction: "ltr" | "rtl",
   locale: string,
 ): void {
-  preview.dir = direction;
-  preview.lang = locale;
-  preview.replaceChildren(renderNode(documentValue.root));
+  previewRenderer.render(documentValue, direction, locale);
   previewDirection.textContent = direction.toUpperCase();
 }
 
@@ -184,7 +86,7 @@ function validateAndRender(): void {
     status.textContent = "Invalid document";
     errorPanel.textContent = state.validation.error;
     meta.textContent = "Document not rendered";
-    preview.replaceChildren();
+    previewRenderer.clear();
     previewDirection.textContent = "—";
     preview.lang = "en";
     return;

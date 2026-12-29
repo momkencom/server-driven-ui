@@ -49,4 +49,5 @@ See [the playground app guide](../../apps/playground/README.md) for feature and 
 - [x] Verify install, formatting, typecheck, tests, and builds in CI run `52413508205`.
 - [ ] Add browser-level interaction and responsive tests.
 - [ ] Add Storybook with documented stories for the complete component catalog.
-- [ ] Integrate the production React renderer and primitives into the preview.
+- [x] Integrate the production React renderer into the playground through an application-owned component registry; keep action descriptors inert.
+- [ ] Integrate the accessible Radix-backed primitives after browser-level interaction and accessibility coverage is available.

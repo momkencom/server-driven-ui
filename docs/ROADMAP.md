@@ -132,7 +132,8 @@
 - [x] Document the Storybook workspace boundary, dependency/lockfile requirements, and story acceptance matrix.
 - [ ] Add a runnable Storybook workspace with documented stories for the complete component catalog and accessibility interaction examples.
 - [ ] Add browser-level interaction tests for editing, invalid JSON, preview isolation, and responsive behavior.
-- [ ] Integrate the production React renderer and accessible primitives into a richer preview without weakening the fixed registry boundary.
+- [x] Integrate the production React renderer into the playground through an application-owned component registry; keep action descriptors inert.
+- [ ] Integrate the accessible Radix-backed primitives after browser-level interaction and accessibility coverage is available.
 
 ## P13 — Security, accessibility, and performance hardening
 

@@ -67,7 +67,6 @@ const previewDirection =
 let selectedSample = "employee-form";
 let lastValidDocument: UiDocument | undefined;
 
-
 function renderNode(node: UiNode): HTMLElement {
   const props = node.props ?? {};
   const children = node.children ?? [];

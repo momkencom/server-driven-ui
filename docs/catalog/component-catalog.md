@@ -70,6 +70,10 @@ Import `@momken/sdui-tokens/tokens.css` and
 semantic `--sdui-*` tokens and CSS logical properties. Set `dir="rtl"` or
 `dir="ltr"` on the application scope; do not reverse DOM order manually.
 
+## Runnable protocol fixture
+
+A protocol-level composition fixture is maintained at [`examples/documents/component-catalog.json`](../../examples/documents/component-catalog.json). It covers native controls and Dialog, Select, DropdownMenu, and Tabs composition. The playground validation suite loads this fixture to catch protocol drift. It is a data fixture, not a substitute for rendered React stories or browser interaction tests.
+
 ## Story and verification matrix
 
 Every interactive story should cover default, keyboard focus, disabled, and

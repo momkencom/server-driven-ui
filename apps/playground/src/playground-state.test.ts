@@ -45,11 +45,17 @@ describe("derivePlaygroundState", () => {
   );
 
   it("uses the document direction when the override is automatic", () => {
-    expect(resolvePreviewDirection({ direction: "rtl" }, "auto")).toBe("rtl");
-    expect(resolvePreviewDirection({ direction: "ltr" }, "auto")).toBe("ltr");
+    expect(resolvePreviewDirection({ direction: "rtl" }, "auto")).toBe(
+      "rtl",
+    );
+    expect(resolvePreviewDirection({ direction: "ltr" }, "auto")).toBe(
+      "ltr",
+    );
   });
 
   it("falls back to LTR when both document and override are automatic", () => {
-    expect(resolvePreviewDirection({ direction: "auto" }, "auto")).toBe("ltr");
+    expect(resolvePreviewDirection({ direction: "auto" }, "auto")).toBe(
+      "ltr",
+    );
   });
 });

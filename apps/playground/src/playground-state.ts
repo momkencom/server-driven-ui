@@ -1,5 +1,8 @@
 import type { UiDocument } from "@momken/sdui-core";
-import { validateDocumentText, type DocumentValidation } from "./document.js";
+import {
+  validateDocumentText,
+  type DocumentValidation,
+} from "./document.js";
 
 export type DirectionOverride = "auto" | "ltr" | "rtl";
 
@@ -26,7 +29,7 @@ export function derivePlaygroundState(
   const validation = validateDocumentText(source);
 
   if (!validation.ok) {
-    return { validation, direction: undefined };
+    return { validation, direction: undefined, locale: undefined };
   }
 
   return {

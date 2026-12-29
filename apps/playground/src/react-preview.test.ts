@@ -32,7 +32,7 @@ describe("trusted React preview", () => {
       lang: "ar",
       className: "preview-document",
     });
-    expect(React.isValidElement(element.props.children)).toBe(true);
+    expect(React.isValidElement(element.props["children"])).toBe(true);
   });
 
   it("does not resolve server-invented component implementations", () => {
@@ -49,7 +49,7 @@ describe("trusted React preview", () => {
       "en",
     ) as React.ReactElement<Record<string, unknown>>;
 
-    const fallback = element.props.children as React.ReactElement<
+    const fallback = element.props["children"] as React.ReactElement<
       Record<string, unknown>
     >;
     expect(React.isValidElement(fallback)).toBe(true);
@@ -58,7 +58,7 @@ describe("trusted React preview", () => {
       className: "unknown-component",
       "data-component": "ServerProvidedComponent",
     });
-    expect(fallback.props.dangerouslySetInnerHTML).toBeUndefined();
+    expect(fallback.props["dangerouslySetInnerHTML"]).toBeUndefined();
   });
 
   it("keeps action descriptors inert in the preview", () => {
@@ -73,12 +73,12 @@ describe("trusted React preview", () => {
       "en",
     ) as React.ReactElement<Record<string, unknown>>;
 
-    const buttonElement = element.props.children as React.ReactElement<
+    const buttonElement = element.props["children"] as React.ReactElement<
       Record<string, unknown>
     >;
     expect(React.isValidElement(buttonElement)).toBe(true);
     expect(typeof buttonElement.type).toBe("function");
-    expect(buttonElement.props.actions).toHaveLength(1);
-    expect(buttonElement.props.dispatchAction).toBeUndefined();
+    expect(buttonElement.props["actions"]).toHaveLength(1);
+    expect(buttonElement.props["dispatchAction"]).toBeUndefined();
   });
 });

@@ -190,7 +190,10 @@ function validateAndRender(): void {
   status.className = "status status-valid";
   status.textContent = "Valid protocol";
   errorPanel.textContent = "";
-  meta.textContent = `${state.validation.document.id} · ${state.validation.document.locale}`;
+  meta.textContent = [
+    state.validation.document.id,
+    state.validation.document.locale,
+  ].join(" · ");
   updatePreview(state.validation.document, state.direction);
 }
 

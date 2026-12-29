@@ -15,12 +15,12 @@ A reusable, framework-agnostic protocol and runtime for secure, accessible, serv
 - React as the first runtime adapter (not a Core dependency).
 - Zod for runtime protocol validation.
 - Framework-agnostic CSS design tokens; accessible Radix primitives through host-provided adapters.
-- Vitest for unit tests; Storybook and browser-level verification are planned.
+- Vite for the local browser playground; Vitest for unit tests. Storybook and browser-level accessibility verification remain planned.
 - pnpm workspaces and Turborepo for the monorepo.
 
 ## Repository status
 
-The repository contains the protocol foundation, React renderer, allow-listed action dispatcher, design tokens, theme engine, accessible primitives, dynamic forms, data-grid contracts, LOV/reference fields, actions/workflows, layouts/dashboards, and an optional NestJS adapter. P12 documentation and protocol examples are in progress. See [Architecture](docs/architecture/README.md), [Design Tokens](docs/design-system/design-tokens.md), [React Runtime](packages/react-runtime/README.md), [Primitives](packages/primitives/README.md), [Theme Engine](packages/theme/README.md), [Dynamic Forms](packages/forms/README.md), [Data Grid](packages/data-grid/README.md), [LOV & Reference Fields](packages/lov/README.md), [Actions & Workflows](packages/actions/README.md), [Layout Engine](packages/layout/README.md), [NestJS Adapter](packages/nestjs/README.md), [Playground brief](docs/playground/README.md), [Protocol examples](docs/examples/README.md), and [Roadmap](docs/ROADMAP.md).
+The repository contains the protocol foundation, React renderer, allow-listed action dispatcher, design tokens, theme engine, accessible primitives, dynamic forms, data-grid contracts, LOV/reference fields, actions/workflows, layouts/dashboards, and an optional NestJS adapter. P12 now includes a runnable local JSON playground with schema validation, sample documents, a trusted preview subset, and RTL/LTR controls. See [Architecture](docs/architecture/README.md), [Design Tokens](docs/design-system/design-tokens.md), [React Runtime](packages/react-runtime/README.md), [Primitives](packages/primitives/README.md), [Theme Engine](packages/theme/README.md), [Dynamic Forms](packages/forms/README.md), [Data Grid](packages/data-grid/README.md), [LOV & Reference Fields](packages/lov/README.md), [Actions & Workflows](packages/actions/README.md), [Layout Engine](packages/layout/README.md), [NestJS Adapter](packages/nestjs/README.md), [Playground app](apps/playground/README.md), [Playground security brief](docs/playground/README.md), [Protocol examples](docs/examples/README.md), and [Roadmap](docs/ROADMAP.md).
 
 ## Development
 
@@ -32,6 +32,12 @@ pnpm install
 pnpm test
 pnpm typecheck
 pnpm build
+```
+
+Run the playground:
+
+```bash
+pnpm --filter @momken/sdui-playground dev
 ```
 
 ## Security model

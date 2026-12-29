@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -26,30 +26,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      # TEMP_LOCKFILE_UPDATE_START
-      - name: Refresh Radix dependencies and remove this one-time step
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          pnpm add --filter @momken/sdui-playground @momken/sdui-primitives@workspace:* @radix-ui/react-label @radix-ui/react-checkbox @radix-ui/react-switch @radix-ui/react-dialog @radix-ui/react-select @radix-ui/react-dropdown-menu @radix-ui/react-tabs
-          pnpm exec prettier . --write
-          python - <<'PY'
-          from pathlib import Path
-          path = Path(".github/workflows/ci.yml")
-          content = path.read_text()
-          start = content.index("      # TEMP_LOCKFILE_UPDATE_START\n")
-          end_marker = "      # TEMP_LOCKFILE_UPDATE_END\n"
-          end = content.index(end_marker, start) + len(end_marker)
-          content = content[:start] + content[end:]
-          content = content.replace("  contents: write", "  contents: read", 1)
-          path.write_text(content)
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git reset -q .github/workflows/ci.yml
-          git commit -m "feat(playground): add real Radix host adapter"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-      # TEMP_LOCKFILE_UPDATE_END
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm typecheck

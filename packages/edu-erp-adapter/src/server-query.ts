@@ -8,7 +8,6 @@ export interface EduErpTenantScope {
 export interface EduErpLovSourceRegistration {
   readonly sourceId: string;
   readonly pageSize: number;
-  readonly cacheTtlMs?: number;
 }
 
 export interface EduErpGridColumnRegistration {
@@ -205,6 +204,7 @@ function validateGridPage(
   value: unknown,
   pageSize: number,
   rowIdField: string,
+  allowedFields: ReadonlySet<string>,
 ): { rows: Record<string, unknown>[]; nextCursor?: string; hasMore: boolean } {
   if (
     !isRecord(value) ||
@@ -432,7 +432,11 @@ export function createEduErpQueryService(options: EduErpQueryServiceOptions) {
         sort,
         filters,
       });
-      return validateGridPage(result, input.pageSize, grid.rowIdField);
+      const allowedFields = new Set([
+        grid.rowIdField,
+        ...grid.columns.map((column) => column.field),
+      ]);
+      return validateGridPage(result, input.pageSize, grid.rowIdField, allowedFields);
     },
   };
 }

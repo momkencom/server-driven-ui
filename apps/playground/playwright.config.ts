@@ -16,7 +16,7 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      "../../node_modules/.bin/vite --host 0.0.0.0 --port 4173 --strictPort --clearScreen false",
+      "./node_modules/.bin/vite --host 0.0.0.0 --port 4173 --strictPort --clearScreen false",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

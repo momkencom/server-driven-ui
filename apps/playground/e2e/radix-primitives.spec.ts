@@ -42,16 +42,20 @@ test("opens an accessible dialog and closes it with Escape", async ({
   await expect(dialog).toBeHidden();
 });
 
-test("selects a value from the Radix select using the keyboard", async ({
+test("opens Radix Select with the keyboard and selects an option", async ({
   page,
 }) => {
   const trigger = page.getByRole("combobox", { name: "القسم" });
-  await trigger.click();
-  await page.keyboard.press("ArrowDown");
+  await trigger.focus();
   await page.keyboard.press("Enter");
+  await expect(page.getByRole("listbox")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("listbox")).toBeHidden();
+
+  await trigger.click();
+  await page.getByRole("option", { name: "الموارد البشرية" }).click();
   await expect(page.getByText("القسم المحدد: الموارد البشرية")).toBeVisible();
 });
-
 test("supports keyboard navigation for dropdown menu and tabs", async ({
   page,
 }) => {

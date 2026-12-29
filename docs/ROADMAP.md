@@ -152,7 +152,8 @@
 - [x] Extend the reusable forms engine with declarative `requiredWhen` conditions and tests for conditional text and checkbox requirements.
 - [x] Document the compatibility map for existing `UiDocumentSchema`, `IrModelDef`, data tables, LOV fields, Detail Tabs, actions, and tenant authorization.
 - [x] Implement and test a typed Edu-ERP-to-SDUI protocol adapter against the existing Edu-ERP source contracts without duplicating metadata or business rules.
-- [ ] Add a real integration fixture for `detail_tabs`, remote LOV, and server-side data-grid pagination.
+- [x] Add tenant-scoped remote LOV search/hydration and cursor-based server-side grid provider contracts with strict request/response validation and tests.
+- [ ] Add a real Edu-ERP API/database integration fixture for `detail_tabs`, remote LOV, and server-side data-grid pagination.
 - [ ] Validate the adapter against Edu-ERP NestJS authorization and tenant-scope integration tests.
 
 ## P15 — Versioning and stable release

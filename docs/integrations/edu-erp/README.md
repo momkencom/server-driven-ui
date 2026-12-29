@@ -110,11 +110,13 @@ payloads, or implement school/business rules.
 2. Integrate the converter behind an optional Edu-ERP API adapter while
    keeping current routes available.
 3. Ship Detail Tabs and remote LOV as independently testable vertical slices.
-4. Move data tables to server-side query contracts with explicit
+4. Connect the query-service ports to Edu-ERP's authorized metadata and
+   provider services; preserve tenant and row-level scope in every provider.
+5. Move data tables to cursor-based server query execution with explicit
    pagination/sort/filter allowlists.
-5. Enable conditional required fields and compare behavior against the
+6. Enable conditional required fields and compare behavior against the
    current Edu-ERP expression engine.
-6. Validate tenant/RBAC/field ACL parity with Edu-ERP integration tests before
+7. Validate tenant/RBAC/field ACL parity with Edu-ERP integration tests before
    switching any production route.
 
 ## Acceptance criteria

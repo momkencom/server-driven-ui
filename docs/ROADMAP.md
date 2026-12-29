@@ -113,7 +113,8 @@
 - [x] Add action input validation, idempotency contract validation, trusted handler registration, and successful-action audit hooks.
 - [x] Add unit tests for document validation, authorization ordering, action execution, and NestJS route/module registration.
 - [x] Verify frozen-lockfile install, format check, typecheck, all tests (118 total; 12 NestJS adapter tests), and package builds in CI run 52410064294.
-- [ ] Add a real NestJS application integration test against supported NestJS versions.
+- [x] Add a real NestJS 11 HTTP integration test using @nestjs/testing and Supertest for route registration, guard execution, validated documents, actions, and error mapping.
+- [ ] Run the integration suite against NestJS 10 in a separate compatibility matrix before claiming cross-major integration coverage.
 
 ## P12 — Storybook, playground, and documentation
 

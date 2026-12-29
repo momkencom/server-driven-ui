@@ -65,6 +65,21 @@ export class AppModule {}
 
 The example is illustrative: replace the repository, user, authorization, audit, and guard references with the host application's real implementations.
 
+## Integration testing
+
+The package includes an HTTP integration test against a real NestJS 11 application
+using `@nestjs/testing` and Supertest. It exercises route registration, guard
+execution, validated document responses, action dispatch, and HTTP error mapping.
+NestJS 10 remains within the decorator adapter's intended compatibility range; run
+the same integration suite against the host application's exact NestJS major before
+upgrading a production service.
+
+Run the adapter tests from the repository root:
+
+```bash
+pnpm --filter @momken/sdui-nestjs test
+```
+
 ## Built-in endpoints
 
 | Method | Path                          | Purpose                                                                                                           |

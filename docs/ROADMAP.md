@@ -125,8 +125,10 @@
 - [x] Keep action descriptors inert, disable preview controls, render untrusted values as text, and enforce 256 KiB / 32-level / 500-node playground limits.
 - [x] Add validation tests for maintained fixtures, malformed JSON, unsupported protocol versions, and byte/depth/node limits (6 playground tests).
 - [x] Verify frozen-lockfile install, Prettier, typecheck, all tests, and builds in GitHub Actions CI run 52413508205.
+- [x] Publish a framework-agnostic accessible primitive catalog covering all exported controls and composite parts.
+- [x] Document the Storybook workspace boundary, dependency/lockfile requirements, and story acceptance matrix.
+- [ ] Add a runnable Storybook workspace with documented stories for the complete component catalog and accessibility interaction examples.
 - [ ] Add browser-level interaction tests for editing, invalid JSON, preview isolation, and responsive behavior.
-- [ ] Add Storybook with documented stories for the complete component catalog and accessibility interaction examples.
 - [ ] Integrate the production React renderer and accessible primitives into a richer preview without weakening the fixed registry boundary.
 
 ## P13 — Security, accessibility, and performance hardening

@@ -217,8 +217,12 @@ function validateGridPage(
     throw new RangeError("Grid provider exceeded the requested page size.");
   }
   const rows = value["rows"].map((row) => {
-    if (!isRecord(row))
+    if (!isRecord(row)) {
       throw new TypeError("Grid provider returned an invalid row.");
+    }
+    if (Object.keys(row).some((field) => !allowedFields.has(field))) {
+      throw new TypeError("Grid provider returned unregistered fields.");
+    }
     return row;
   });
   const ids = rows.map((row) => row[rowIdField]);

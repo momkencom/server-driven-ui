@@ -207,3 +207,46 @@
 [dir="rtl"] .sdui-dialog-content {
   text-align: start;
 }
+
+/* Respect user motion preferences, including composite control transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .sdui-button,
+  .sdui-text-field,
+  .sdui-checkbox,
+  .sdui-switch,
+  .sdui-select-trigger,
+  .sdui-dropdown-item,
+  .sdui-tabs-trigger {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+/* Keep focus and control boundaries visible in Windows High Contrast mode. */
+@media (forced-colors: active) {
+  .sdui-button,
+  .sdui-text-field,
+  .sdui-select-trigger,
+  .sdui-dialog-content,
+  .sdui-select-content,
+  .sdui-dropdown-content {
+    border: 1px solid ButtonText;
+  }
+
+  .sdui-button:focus-visible,
+  .sdui-text-field:focus-visible,
+  .sdui-checkbox:focus-visible,
+  .sdui-switch:focus-visible,
+  .sdui-select-trigger:focus-visible,
+  .sdui-dropdown-item:focus-visible,
+  .sdui-tabs-trigger:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .sdui-tabs-trigger[data-state="active"] {
+    border-block-end-color: Highlight;
+  }
+}

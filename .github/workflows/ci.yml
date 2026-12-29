@@ -30,7 +30,7 @@ jobs:
       - name: Temporary format and capture query bridge
         run: |
           pnpm exec prettier packages/edu-erp-adapter/src/server-query.ts packages/edu-erp-adapter/src/server-query.test.ts packages/edu-erp-adapter/src/index.ts docs/integrations/edu-erp/README.md docs/ROADMAP.md --write
-          for file in packages/edu-erp-adapter/src/server-query.ts packages/edu-erp-adapter/src/server-query.test.ts packages/edu-erp-adapter/src/index.ts docs/integrations/edu-erp/README.md docs/ROADMAP.md; do echo "FORMAT_BASE64:$file:$(base64 -w0 \"$file\")"; done
+          for file in packages/edu-erp-adapter/src/server-query.ts packages/edu-erp-adapter/src/server-query.test.ts packages/edu-erp-adapter/src/index.ts docs/integrations/edu-erp/README.md docs/ROADMAP.md; do echo "FORMAT_BASE64:$file:$(base64 -w0 $file)"; done
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

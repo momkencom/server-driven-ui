@@ -16,7 +16,8 @@ Server / Backend
   └─ Document validation
            │
            ▼
-Runtime adapter (React first)
+Client runtime (React first)
+  ├─ JSON / HTTP API document source adapters
   ├─ Explicit component registry
   ├─ Renderer and state lifecycle
   └─ Accessible interaction primitives
@@ -46,6 +47,8 @@ Design system (framework-agnostic tokens, React components)
 | Package                     | Responsibility                                       | Depends on               |
 | --------------------------- | ---------------------------------------------------- | ------------------------ |
 | @momken/sdui-core           | Protocol schema, types, parsing                      | Zod                      |
+| @momken/sdui-json           | Static JSON document parsing and registry             | Core                     |
+| @momken/sdui-api-client     | Framework-neutral HTTP API client                     | Core, Actions             |
 | @momken/sdui-react          | React renderer and registry                          | Core, React              |
 | @momken/sdui-tokens         | Semantic CSS tokens                                  | None                     |
 | @momken/sdui-theme          | Theme resolution, scoped brand/density configuration | Tokens                   |
@@ -57,7 +60,7 @@ Design system (framework-agnostic tokens, React components)
 | @momken/sdui-nestjs         | NestJS controllers and action adapter                | Core, Actions, NestJS    |
 | @momken/sdui-adapter-nestjs | NestJS integration                                   | Server contracts, NestJS |
 
-The token package exists as an initial implementation. Other listed packages are target boundaries, not a claim that they already exist.
+The JSON runtime and HTTP API client are implemented as framework-neutral adapters. The NestJS adapter is optional and can be used alongside either. Other listed packages are target boundaries, not a claim that they already exist.
 
 ## UI document safety
 

@@ -165,6 +165,15 @@
 - [x] Add service and controller registration tests for request scoping, authorization ordering, and all query routes.
 - [ ] Verify the NestJS query routes against Edu-ERP's real NestJS guards, metadata ACL, row rules, and provider implementation.
 
+## P14.2 — Framework-neutral JSON and HTTP adapters
+
+- [x] Add `@momken/sdui-json` for parsing, validating, and registering static protocol v1.0 JSON documents.
+- [x] Add `@momken/sdui-api-client` for framework-neutral document, action, LOV, and grid HTTP requests.
+- [x] Validate fetched documents and action route/body identity; support dynamic headers, credentials, request cancellation, and structured HTTP errors.
+- [x] Document a shared HTTP contract that can be implemented by NestJS, ASP.NET Core, Go, Java, Python, or another backend.
+- [x] Keep JSON documents declarative and preserve application-owned component/action registries.
+- [ ] Verify the new packages through the full frozen-lockfile CI pipeline and add an API contract integration fixture against a non-NestJS backend.
+
 ## P15 — Versioning and stable release
 
 A phase is complete only when its acceptance criteria, tests, documentation, and CI checks are verified. Items marked as partial or blocked must not be represented as complete.

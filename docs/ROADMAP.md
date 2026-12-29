@@ -134,6 +134,9 @@
 
 ## P13 — Security, accessibility, and performance hardening
 
+- [x] Add reduced-motion and forced-colors CSS fallbacks to the accessible primitive stylesheet; document browser-verification requirements.
+- [ ] Verify keyboard, screen-reader, contrast, and reduced-motion behavior in real browsers.
+
 ## P14 — Edu-ERP integration
 
 ## P15 — Versioning and stable release

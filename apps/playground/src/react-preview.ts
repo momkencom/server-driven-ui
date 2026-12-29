@@ -1,9 +1,6 @@
 import * as React from "react";
 import { createRoot, type Root } from "react-dom/client";
-import {
-  createComponentRegistry,
-  type UiDocument,
-} from "@momken/sdui-core";
+import { createComponentRegistry, type UiDocument } from "@momken/sdui-core";
 import {
   createReactRenderer,
   type ReactElementFactory,
@@ -23,9 +20,7 @@ function Page({ title, description, children }: PreviewProps) {
   return React.createElement(
     "section",
     { className: "preview-page" },
-    title
-      ? React.createElement("h3", null, displayValue(title, ""))
-      : null,
+    title ? React.createElement("h3", null, displayValue(title, "")) : null,
     description
       ? React.createElement(
           "p",
@@ -46,11 +41,7 @@ function Form({ children }: PreviewProps) {
 }
 
 function Toolbar({ children }: PreviewProps) {
-  return React.createElement(
-    "div",
-    { className: "preview-toolbar" },
-    children,
-  );
+  return React.createElement("div", { className: "preview-toolbar" }, children);
 }
 
 function Stack({ children }: PreviewProps) {
@@ -100,11 +91,7 @@ function Button({ label, actions }: PreviewProps) {
       displayValue(label, "Button"),
     ),
     count > 0
-      ? React.createElement(
-          "small",
-          null,
-          `Action descriptor · ${count}`,
-        )
+      ? React.createElement("small", null, `Action descriptor · ${count}`)
       : null,
   );
 }
@@ -146,15 +133,13 @@ const registry = createComponentRegistry({
   DataGrid,
 });
 
-const reactAdapter: ReactElementFactory<
-  React.ElementType,
-  React.ReactElement
-> = {
-  Fragment: React.Fragment,
-  createElement(type, props, ...children) {
-    return React.createElement(type, props, ...children);
-  },
-};
+const reactAdapter: ReactElementFactory<React.ElementType, React.ReactElement> =
+  {
+    Fragment: React.Fragment,
+    createElement(type, props, ...children) {
+      return React.createElement(type, props, ...children);
+    },
+  };
 
 const renderDocument = createReactRenderer(reactAdapter, registry, {
   renderUnknownComponent: ({ componentId, children }) =>
@@ -182,11 +167,7 @@ export function createTrustedPreviewElement(
 }
 
 export interface TrustedPreviewMount {
-  render(
-    document: UiDocument,
-    direction: "ltr" | "rtl",
-    locale: string,
-  ): void;
+  render(document: UiDocument, direction: "ltr" | "rtl", locale: string): void;
   clear(): void;
   unmount(): void;
 }

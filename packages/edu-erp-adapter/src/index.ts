@@ -1,4 +1,9 @@
-import type { JsonValue, UiAction, UiDocument, UiNode } from "@momken/sdui-core";
+import type {
+  JsonValue,
+  UiAction,
+  UiDocument,
+  UiNode,
+} from "@momken/sdui-core";
 
 export interface EduErpFieldBinding {
   readonly field: string;
@@ -127,12 +132,19 @@ export interface EduErpAdapterContext {
   /** Locale and direction are selected by the authenticated host request. */
   readonly locale: "ar" | "en";
   readonly direction: "rtl" | "ltr";
-  /** A host-owned logical source identifier; the document endpoint is discarded. */
+  /**
+   * A host-owned logical source identifier; the document endpoint is discarded.
+   */
   readonly dataSourceId: string;
   /** Unsupported or unsafe expressions must return undefined. */
   readonly translateCondition?: (expression: string) => JsonValue | undefined;
-  /** Metric expressions must be translated by a trusted host; never eval document strings. */
-  readonly translateMetricExpression?: (expression: string) => JsonValue | undefined;
+  /**
+   * Metric expressions must be translated by a trusted host; never eval
+   * document strings.
+   */
+  readonly translateMetricExpression?: (
+    expression: string,
+  ) => JsonValue | undefined;
 }
 
 const IDENTIFIER = /^[A-Za-z][A-Za-z0-9_.:-]{0,95}$/;

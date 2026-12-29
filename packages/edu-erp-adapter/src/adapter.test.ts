@@ -89,7 +89,9 @@ describe("convertEduErpDocument", () => {
     expect(result.direction).toBe("rtl");
     expect(result.root.props?.title).toBe("الطالب");
     expect(result.root.props?.documentVersion).toBe(7);
-    expect(result.root.children?.[0]?.children?.[0]?.props?.requiredWhen).toEqual({
+    expect(
+      result.root.children?.[0]?.children?.[0]?.props?.requiredWhen,
+    ).toEqual({
       field: "status",
       operator: "equals",
       value: true,
@@ -98,7 +100,9 @@ describe("convertEduErpDocument", () => {
     expect(result.root.children?.[1]?.children?.[0]?.component).toBe(
       "TabsList",
     );
-    expect(result.root.children?.[1]?.children?.[0]?.children?.[0]?.component).toBe(
+    expect(
+      result.root.children?.[1]?.children?.[0]?.children?.[0]?.component,
+    ).toBe(
       "TabsTrigger",
     );
     expect(result.root.children?.[1]?.children?.[1]?.component).toBe(
@@ -132,7 +136,7 @@ describe("convertEduErpDocument", () => {
     ).toThrow("Unsupported Edu-ERP condition");
   });
 
-  it("does not accept arbitrary endpoint strings as data source identifiers", () => {
+  it("rejects arbitrary endpoint strings as data source identifiers", () => {
     expect(() =>
       convertEduErpDocument(base, {
         locale: "en",

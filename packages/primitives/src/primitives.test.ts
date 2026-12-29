@@ -67,10 +67,13 @@ describe("createAccessiblePrimitives", () => {
     expect(result.children).toEqual(["Save"]);
   });
 
-  it("defaults buttons to type button to prevent accidental form submission", () => {
+  it(
+    "defaults buttons to type button to prevent accidental form submission",
+    () => {
     const result = primitives().Button({ children: "Cancel" }) as ElementNode;
     expect(result.props?.type).toBe("button");
-  });
+    },
+  );
 
   it("renders a labeled text field with native input semantics", () => {
     const result = primitives().TextField({
@@ -167,7 +170,9 @@ describe("createAccessiblePrimitives", () => {
     );
   });
 
-  it("exposes every Dialog, Select, DropdownMenu, and Tabs part from the host adapter", () => {
+  it(
+    "exposes every Dialog, Select, DropdownMenu, and Tabs part from the host adapter",
+    () => {
     const catalog = primitives();
     const bindings = [
       ["Dialog", "Dialog.Root", catalog.Dialog],
@@ -216,7 +221,8 @@ describe("createAccessiblePrimitives", () => {
       expect(rendered.props?.["data-sdui-primitive"], name).toBeDefined();
       expect(rendered.children, name).toEqual([name]);
     }
-  });
+    },
+  );
 
   it("flattens nested children while preserving explicit class names", () => {
     const result = primitives().DialogContent({

@@ -34,16 +34,20 @@ export const ArabicEmployeeForm: Story = {
 };
 
 export const EnglishEmployeeGrid: Story = {
-  render: () => createTrustedPreviewElement(dataGrid as UiDocument, "ltr", "en"),
+  render: () =>
+    createTrustedPreviewElement(dataGrid as UiDocument, "ltr", "en"),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Employees")).toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: "Refresh" })).toBeDisabled();
+    await expect(
+      canvas.getByRole("button", { name: "Refresh" }),
+    ).toBeDisabled();
   },
 };
 
 export const ArabicOperationsDashboard: Story = {
-  render: () => createTrustedPreviewElement(dashboard as UiDocument, "rtl", "ar"),
+  render: () =>
+    createTrustedPreviewElement(dashboard as UiDocument, "rtl", "ar"),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("لوحة العمليات")).toBeInTheDocument();
@@ -55,7 +59,8 @@ export const ArabicOperationsDashboard: Story = {
 };
 
 export const ComponentCoverage: Story = {
-  render: () => createTrustedPreviewElement(dashboard as UiDocument, "rtl", "ar"),
+  render: () =>
+    createTrustedPreviewElement(dashboard as UiDocument, "rtl", "ar"),
   parameters: {
     docs: {
       description: {

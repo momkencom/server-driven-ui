@@ -38,7 +38,6 @@ pnpm --filter @momken/sdui-playground typecheck
 pnpm --filter @momken/sdui-playground build
 ```
 
-
 ## Storybook
 
 Run the trusted component/document catalog from the repository root:

@@ -267,9 +267,8 @@ function layoutNode(
           metrics: node.metrics.map((metric) => {
             const value = context.translateMetricExpression?.(metric.valueExpr);
             if (value === undefined) {
-              throw new TypeError(
-                `Unsupported Edu-ERP metric expression for "${metric.labelEn}".`,
-              );
+              const message = `Unsupported Edu-ERP metric expression for "${metric.labelEn}".`;
+              throw new TypeError(message);
             }
             return {
               label: context.locale === "ar" ? metric.labelAr : metric.labelEn,
@@ -340,7 +339,7 @@ function layoutNode(
       };
     case "kanban_board":
       throw new TypeError(
-        "Edu-ERP kanban_board conversion is not supported by protocol v1.0 adapter.",
+        "Edu-ERP kanban conversion is not supported yet.",
       );
   }
 }

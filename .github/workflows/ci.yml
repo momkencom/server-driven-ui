@@ -2,12 +2,6 @@ name: CI
 
 on:
   workflow_dispatch:
-    inputs:
-      refresh_lockfile:
-        description: Temporarily regenerate and commit pnpm-lock.yaml
-        required: false
-        default: false
-        type: boolean
   push:
     branches: [main]
   pull_request:
@@ -23,7 +17,7 @@ concurrency:
 
 jobs:
   validate:
-    if: ${{ !inputs.refresh_lockfile }}
+    if: ${{ github.event_name != 'workflow_dispatch' }}
     name: Validate
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -41,7 +35,7 @@ jobs:
       - run: pnpm build
 
   refresh-lockfile:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_lockfile }}
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     name: Refresh dependency lockfile
     runs-on: ubuntu-latest
     permissions:

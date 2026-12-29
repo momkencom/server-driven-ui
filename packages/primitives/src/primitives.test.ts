@@ -219,7 +219,7 @@ describe("createAccessiblePrimitives", () => {
   it("flattens nested children while preserving explicit class names", () => {
     const result = primitives().DialogContent({
       className: "custom-content",
-      children: ["First", ["Second", null, false, ["Third"]]],
+      children: ["First", ["Second", null, false, undefined, ["Third"]]],
     }) as ElementNode;
 
     expect(result.props?.className).toContain("sdui-dialog-content");

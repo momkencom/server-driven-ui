@@ -82,7 +82,11 @@ function childrenOf(children: unknown): unknown[] {
     return [];
   }
 
-  return Array.isArray(children) ? children.flat(Infinity) : [children];
+  const flattened = Array.isArray(children) ? children.flat(Infinity) : [children];
+  return flattened.filter(
+    (child) =>
+      child !== undefined && child !== null && typeof child !== "boolean",
+  );
 }
 
 /**

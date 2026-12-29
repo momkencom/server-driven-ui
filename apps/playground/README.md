@@ -37,3 +37,28 @@ pnpm --filter @momken/sdui-playground test
 pnpm --filter @momken/sdui-playground typecheck
 pnpm --filter @momken/sdui-playground build
 ```
+
+
+## Storybook
+
+Run the trusted component/document catalog from the repository root:
+
+```bash
+pnpm --filter @momken/sdui-playground storybook
+```
+
+Create the static catalog:
+
+```bash
+pnpm --filter @momken/sdui-playground build-storybook
+```
+
+The Storybook stories render the same fixed React registry as the Playground. The toolbar
+switches semantic light/dark tokens and LTR/RTL direction. The employee form, employee
+grid, and operations dashboard fixtures collectively cover the currently registered
+preview components. Play functions assert that preview controls remain disabled, so
+declarative server actions cannot execute in the documentation environment.
+
+The Radix-backed primitive wrappers remain host-provided. They are intentionally not
+mocked or described as integrated stories until the project supplies a real React/Radix
+adapter and browser-level interaction coverage.

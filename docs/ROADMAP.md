@@ -130,7 +130,8 @@
 - [x] Publish a framework-agnostic accessible primitive catalog covering all exported controls and composite parts.
 - [x] Add a protocol fixture composing native controls, Dialog, Select, DropdownMenu, and Tabs; validate it in the playground test suite.
 - [x] Document the Storybook workspace boundary, dependency/lockfile requirements, and story acceptance matrix.
-- [ ] Add a runnable Storybook workspace with documented stories for the complete component catalog and accessibility interaction examples.
+- [x] Add a runnable Storybook catalog using the trusted React preview registry, with Arabic RTL and English LTR fixtures, light/dark token controls, and disabled-action interaction assertions.
+- [ ] Add real React/Radix host-adapter stories for the complete composite primitive catalog; do not substitute mocked Radix parts.
 - [x] Add Playwright browser tests for editing, invalid JSON, preview isolation, inert actions, and responsive desktop/mobile behavior.
 - [x] Integrate the production React renderer into the playground through an application-owned component registry; keep action descriptors inert.
 - [ ] Integrate the accessible Radix-backed primitives after browser-level interaction and accessibility coverage is available.

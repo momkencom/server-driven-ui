@@ -9,7 +9,9 @@
     "lint": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run src",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test:e2e": "playwright test --config playwright.config.ts"
+    "test:e2e": "playwright test --config playwright.config.ts",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build --output-dir storybook-static"
   },
   "dependencies": {
     "@momken/sdui-core": "workspace:*",
@@ -23,6 +25,8 @@
     "vitest": "^3.2.4",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@playwright/test": "^1.58.0"
+    "@playwright/test": "^1.58.0",
+    "@storybook/react-vite": "^11.1.1",
+    "storybook": "^11.1.1"
   }
 }

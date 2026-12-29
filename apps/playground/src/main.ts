@@ -163,14 +163,20 @@ function renderNode(node: UiNode): HTMLElement {
   }
 }
 
-function updatePreview(documentValue: UiDocument, direction: "ltr" | "rtl"): void {
+function updatePreview(
+  documentValue: UiDocument,
+  direction: "ltr" | "rtl",
+): void {
   preview.dir = direction;
   preview.replaceChildren(renderNode(documentValue.root));
   previewDirection.textContent = direction.toUpperCase();
 }
 
 function validateAndRender(): void {
-  const state = derivePlaygroundState(editor.value, directionSelect.value as "auto" | "ltr" | "rtl");
+  const state = derivePlaygroundState(
+    editor.value,
+    directionSelect.value as "auto" | "ltr" | "rtl",
+  );
   if (!state.validation.ok) {
     status.className = "status status-error";
     status.textContent = "Invalid document";

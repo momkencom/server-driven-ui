@@ -97,13 +97,15 @@ The planned adapter should expose four narrow host-provided ports:
   and invoke the existing Edu-ERP authorization, idempotency, transaction,
   and audit services.
 
-The conversion should be a pure function over already-authorized inputs. It
-must not query Prisma, infer tenant identity from client payloads, or implement
-school/business rules.
+The conversion is implemented as the pure `@momken/sdui-edu-erp-adapter`
+package. It accepts an already-authorized published document, host-selected
+locale/direction, a logical data-source ID, and an optional safe-condition
+translator. It must not query Prisma, infer tenant identity from client
+payloads, or implement school/business rules.
 
 ## Rollout sequence
 
-1. Add the typed conversion contract and fixture tests in the reusable
+1. [x] Add the typed conversion contract and fixture tests in the reusable
    framework repository.
 2. Integrate the converter behind an optional Edu-ERP API adapter while
    keeping current routes available.
@@ -118,6 +120,8 @@ school/business rules.
 ## Acceptance criteria
 
 - No duplicate model metadata or document registry is introduced.
+- The adapter accepts published documents only and discards arbitrary source endpoints.
+- Unsupported expression translations fail closed; action descriptors remain inert.
 - Arabic/English labels and RTL/LTR direction are preserved.
 - Published document versions remain immutable and tenant-scoped.
 - No raw HTML, JavaScript, event handlers, or arbitrary network URLs enter the

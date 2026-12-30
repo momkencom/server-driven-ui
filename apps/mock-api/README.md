@@ -54,7 +54,7 @@ deterministic demo data and are not persisted.
 ## Programmatic use
 
 ```js
-import { createMockApiServer } from "@momken/sdui-mock-api";
+import { createMockApiServer } from "./server.mjs";
 
 const server = createMockApiServer({
   allowedOrigins: ["http://localhost:5173"],

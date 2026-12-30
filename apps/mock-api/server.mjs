@@ -220,7 +220,7 @@ export function createMockApiServer(options = {}) {
       const origin = request.headers.origin;
       const corsHeaders = {};
       const send = (status, payload, headers = corsHeaders) =>
-        send(status, payload, headers);
+        sendJson(response, status, payload, headers);
       if (origin) {
         if (!allowedOrigins.has(origin)) {
           send(403, {

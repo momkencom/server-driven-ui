@@ -119,17 +119,38 @@ describe("SDUI mock API", () => {
     assert.equal((await hydrate.json()).items[0].label.ar, "العلوم");
   });
 
-  it("serves a bounded employee grid page", async () => {
-    const response = await fetch(`${baseUrl}/v1/sdui/queries/grid`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ dataSourceId: "employees.list", pageSize: 25 }),
-    });
-    const page = await response.json();
-    assert.equal(response.status, 200);
-    assert.ok(page.rows.length > 0);
-    assert.equal(page.hasMore, false);
-    assert.ok(page.rows.every((row) => typeof row.id === "string"));
+  it("serves cursor-paginated employee grid pages", async () => {
+    const firstResponse = await fetch(
+      `${baseUrl}/v1/sdui/queries/grid`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ dataSourceId: "employees.list", pageSize: 2 }),
+      },
+    );
+    const firstPage = await firstResponse.json();
+    assert.equal(firstResponse.status, 200);
+    assert.equal(firstPage.rows.length, 2);
+    assert.equal(firstPage.hasMore, true);
+    assert.equal(typeof firstPage.nextCursor, "string");
+
+    const secondResponse = await fetch(
+      `${baseUrl}/v1/sdui/queries/grid`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          dataSourceId: "employees.list",
+          pageSize: 2,
+          cursor: firstPage.nextCursor,
+        }),
+      },
+    );
+    const secondPage = await secondResponse.json();
+    assert.equal(secondResponse.status, 200);
+    assert.equal(secondPage.rows.length, 2);
+    assert.notEqual(firstPage.rows[0].id, secondPage.rows[0].id);
+    assert.equal(secondPage.hasMore, true);
   });
 
   it("rejects malformed JSON and oversized request bodies", async () => {
@@ -148,6 +169,15 @@ describe("SDUI mock API", () => {
     });
     assert.equal(oversized.status, 413);
     assert.equal((await oversized.json()).code, "BODY_TOO_LARGE");
+  });
+
+  it("rejects CORS preflight from an untrusted origin", async () => {
+    const response = await fetch(`${baseUrl}/v1/sdui/documents/employees.create`, {
+      method: "OPTIONS",
+      headers: { origin: "https://untrusted.example" },
+    });
+    assert.equal(response.status, 403);
+    assert.equal((await response.json()).code, "CORS_ORIGIN_DENIED");
   });
 
   it("handles CORS preflight for the local Playground origin", async () => {

@@ -67,3 +67,10 @@ Successful responses use JSON. Return standard HTTP status codes and, when possi
 - Register components and action handlers in application code. Server JSON contains no executable JavaScript, imports, event handlers, or raw HTML.
 - Use HTTPS in production. Never hard-code access tokens; provide short-lived credentials through the header callback.
 - The JSON registry is suitable for trusted, bundled or deployment-managed static documents. Do not accept arbitrary user-uploaded JSON as trusted application configuration without validation and governance.
+
+
+## One source contract for every runtime
+
+The Core package exports `DocumentSource`, an asynchronous document lookup contract. The JSON package adapts an immutable local registry with `createJsonDocumentSource`; the HTTP package adapts `SduiApiClient` with `createApiDocumentSource`. Both return the same validated `UiDocument` type and accept an optional `AbortSignal`.
+
+The React runtime exports `createReactDocumentLoader(source, render)`. It loads a document and passes it to the existing synchronous renderer. Consequently, the rendering path and trusted component registry remain unchanged when an application switches between local JSON and HTTP. Select the source in trusted application configuration; never allow a server document to choose arbitrary network origins or executable loaders.

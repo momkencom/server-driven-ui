@@ -177,3 +177,13 @@
 ## P15 — Versioning and stable release
 
 A phase is complete only when its acceptance criteria, tests, documentation, and CI checks are verified. Items marked as partial or blocked must not be represented as complete.
+
+
+## P14.3 — Unified runtime document sources
+
+- [x] Define a Core `DocumentSource` contract with optional request cancellation.
+- [x] Adapt validated JSON registries and the HTTP API client to the same source contract.
+- [x] Add a React document loader that feeds either source into the existing synchronous renderer.
+- [x] Add adapter and loader tests for successful resolution, missing documents, cancellation forwarding, and load failures.
+- [x] Document trusted application-level source selection and preserve the component registry security boundary.
+- [ ] Verify frozen-lockfile install, formatting, typecheck, full tests, browser E2E, package builds, and Storybook in CI.

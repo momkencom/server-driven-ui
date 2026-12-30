@@ -414,13 +414,18 @@ export function createMockApiServer(options = {}) {
       });
     })().catch((error) => {
       if (response.headersSent || response.destroyed) return;
-      sendJson(response, Number.isInteger(error.status) ? error.status : 500, {
-        code: error.code ?? "INTERNAL_ERROR",
-        message:
-          error.status === 500
-            ? "The mock API encountered an unexpected error."
-            : error.message,
-      });
+      sendJson(
+        response,
+        Number.isInteger(error.status) ? error.status : 500,
+        {
+          code: error.code ?? "INTERNAL_ERROR",
+          message:
+            error.status === 500
+              ? "The mock API encountered an unexpected error."
+              : error.message,
+        },
+        corsHeaders,
+      );
     });
   });
 }

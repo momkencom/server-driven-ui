@@ -73,7 +73,7 @@ function loadExampleDocuments() {
   );
 }
 
-function send(status, payload, extraHeaders = {}) {
+function sendJson(response, status, payload, extraHeaders = {}) {
   response.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",

@@ -75,7 +75,7 @@ function loadExampleDocuments() {
   );
 }
 
-function sendJson(response, status, payload, extraHeaders = {}) {
+function send(status, payload, extraHeaders = {}) {
   response.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
@@ -219,9 +219,11 @@ export function createMockApiServer(options = {}) {
     void (async () => {
       const origin = request.headers.origin;
       const corsHeaders = {};
+      const send = (status, payload, headers = corsHeaders) =>
+        send(status, payload, headers);
       if (origin) {
         if (!allowedOrigins.has(origin)) {
-          sendJson(response, 403, {
+          send(403, {
             code: "CORS_ORIGIN_DENIED",
             message: "This origin is not allowed by the local mock API.",
           });
@@ -244,11 +246,11 @@ export function createMockApiServer(options = {}) {
 
       const url = new URL(request.url ?? "/", "http://127.0.0.1");
       if (request.method === "GET" && url.pathname === "/health") {
-        sendJson(response, 200, {
+        send(200, {
           status: "ok",
           service: "momken-sdui-mock-api",
           protocolVersion: "1.0",
-        }, corsHeaders);
+        });
         return;
       }
 
@@ -259,13 +261,13 @@ export function createMockApiServer(options = {}) {
         const documentId = decodeRouteSegment(documentMatch[1]);
         const document = documentId ? documents[documentId] : undefined;
         if (!document) {
-          sendJson(response, 404, {
+          send(404, {
             code: "DOCUMENT_NOT_FOUND",
             message: "The requested UI document does not exist.",
-          }, corsHeaders);
+          });
           return;
         }
-        sendJson(response, 200, document, corsHeaders);
+        send(200, document);
         return;
       }
 
@@ -273,36 +275,36 @@ export function createMockApiServer(options = {}) {
       if (request.method === "POST" && actionMatch) {
         const actionId = decodeRouteSegment(actionMatch[1]);
         if (!actionId || !/^[A-Za-z][A-Za-z0-9_.:-]{0,95}$/.test(actionId)) {
-          sendJson(response, 400, {
+          send(400, {
             code: "INVALID_ACTION_ID",
             message: "The action identifier is invalid.",
-          }, corsHeaders);
+          });
           return;
         }
         const body = await readJsonBody(request, maxBodyBytes);
         if (body.actionId !== actionId) {
-          sendJson(response, 400, {
+          send(400, {
             code: "ACTION_ID_MISMATCH",
             message: "The action route ID must match the request actionId.",
-          }, corsHeaders);
+          });
           return;
         }
         if (typeof body.requestId !== "string" || !isRecord(body.input ?? {})) {
-          sendJson(response, 400, {
+          send(400, {
             code: "INVALID_ACTION_REQUEST",
             message:
               "The action request is missing requestId or has an invalid input.",
-          }, corsHeaders);
+          });
           return;
         }
-        sendJson(response, 200, {
+        send(200, {
           requestId: body.requestId,
           status: "completed",
           result: {
             message: "Mock action completed",
             recordId: "mock-employee-001",
           },
-        }, corsHeaders);
+        });
         return;
       }
 
@@ -316,17 +318,17 @@ export function createMockApiServer(options = {}) {
           (body.locale !== "ar" && body.locale !== "en") ||
           typeof body.query !== "string"
         ) {
-          sendJson(response, 400, {
+          send(400, {
             code: "INVALID_QUERY",
             message:
               "The LOV search request is invalid or uses an unknown source.",
-          }, corsHeaders);
+          });
           return;
         }
-        sendJson(response, 200, {
+        send(200, {
           items: filterLovOptions(departments, body.query, body.locale),
           hasMore: false,
-        }, corsHeaders);
+        });
         return;
       }
 
@@ -341,18 +343,18 @@ export function createMockApiServer(options = {}) {
           !Array.isArray(body.values) ||
           body.values.some((value) => typeof value !== "string")
         ) {
-          sendJson(response, 400, {
+          send(400, {
             code: "INVALID_QUERY",
             message:
               "The LOV hydration request is invalid or uses an unknown source.",
-          }, corsHeaders);
+          });
           return;
         }
         const requested = new Set(body.values);
-        sendJson(response, 200, {
+        send(200, {
           items: departments.filter((option) => requested.has(option.value)),
           hasMore: false,
-        }, corsHeaders);
+        });
         return;
       }
 
@@ -367,25 +369,25 @@ export function createMockApiServer(options = {}) {
           body.pageSize < 1 ||
           body.pageSize > 100
         ) {
-          sendJson(response, 400, {
+          send(400, {
             code: "INVALID_QUERY",
             message: "The grid query is invalid or uses an unknown source.",
-          }, corsHeaders);
+          });
           return;
         }
         const offset = getOffset(body.cursor);
         if (offset === undefined) {
-          sendJson(response, 400, {
+          send(400, {
             code: "INVALID_CURSOR",
             message: "The grid cursor is invalid.",
-          }, corsHeaders);
+          });
           return;
         }
         const filtered = filterGridRows(employees, body);
         const rows = filtered.slice(offset, offset + body.pageSize);
         const nextOffset = offset + rows.length;
         const hasMore = nextOffset < filtered.length;
-        sendJson(response, 200, {
+        send(200, {
           rows,
           hasMore,
           ...(hasMore
@@ -393,22 +395,22 @@ export function createMockApiServer(options = {}) {
                 nextCursor: Buffer.from(String(nextOffset)).toString("base64url"),
               }
             : {}),
-        }, corsHeaders);
+        });
         return;
       }
 
       if (url.pathname.startsWith("/v1/sdui/")) {
-        sendJson(response, 405, {
+        send(405, {
           code: "METHOD_NOT_ALLOWED",
           message: "The HTTP method is not supported for this SDUI route.",
-        }, corsHeaders);
+        });
         return;
       }
 
-      sendJson(response, 404, {
+      send(404, {
         code: "ROUTE_NOT_FOUND",
         message: "The requested mock API route does not exist.",
-      }, corsHeaders);
+      });
     })().catch((error) => {
       if (response.headersSent || response.destroyed) return;
       sendJson(

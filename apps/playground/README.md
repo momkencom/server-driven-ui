@@ -71,11 +71,21 @@ substitute for assistive-technology testing in each consuming application.
 
 ## Document sources
 
-The Playground can load the selected document from either the local JSON registry or an HTTP API:
+The Playground can load the selected document from either the local JSON registry or
+an HTTP API:
 
 - **Local JSON** resolves the bundled employee form, data grid, and dashboard documents.
-- **HTTP API** calls the configured base URL using the shared `@momken/sdui-api-client` contract. The default document endpoint is `GET {baseUrl}/sdui/documents/{documentId}`.
+- **HTTP API** calls the configured base URL using the shared
+  `@momken/sdui-api-client` contract. The default document endpoint is
+  `GET {baseUrl}/sdui/documents/{documentId}`.
 
-The HTTP service must return a protocol v1.0 document whose `id` matches the requested document ID. The browser must be able to reach the API and the API must allow the Playground origin through CORS. Configure authentication on the API client in a trusted host integration; this public demo intentionally does not collect or persist credentials.
+The HTTP service must return a protocol v1.0 document whose `id` matches the
+requested document ID. The browser must be able to reach the API and the API must
+allow the Playground origin through CORS. Configure authentication on the API
+client in a trusted host integration; this public demo intentionally does not
+collect or persist credentials.
 
-Both source modes use `DocumentSource` and `createReactDocumentLoader`, then pass the validated result through the same fixed React component registry. The Playground aborts an in-flight request when a new sample or source load supersedes it. Remote documents cannot select component implementations or execute code.
+Both source modes use `DocumentSource` and `createReactDocumentLoader`, then pass
+the validated result through the same fixed React component registry. The
+Playground aborts an in-flight request when a new sample or source load supersedes
+it. Remote documents cannot select component implementations or execute code.

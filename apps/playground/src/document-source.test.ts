@@ -30,28 +30,29 @@ describe("createPlaygroundDocumentSource", () => {
   it(
     "loads and validates HTTP documents through the API client",
     async () => {
-    const registry = createJsonDocumentRegistry([]);
-    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
-      new Response(JSON.stringify(documentValue), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      }),
-    );
-    const source = createPlaygroundDocumentSource({
-      mode: "http",
-      registry,
-      baseUrl: "https://example.test/v1",
-      fetch: fetcher,
-    });
+      const registry = createJsonDocumentRegistry([]);
+      const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
+        new Response(JSON.stringify(documentValue), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+      const source = createPlaygroundDocumentSource({
+        mode: "http",
+        registry,
+        baseUrl: "https://example.test/v1",
+        fetch: fetcher,
+      });
 
-    await expect(source.getDocument("profile")).resolves.toEqual(
-      documentValue,
-    );
-    expect(fetcher).toHaveBeenCalledWith(
-      "https://example.test/v1/sdui/documents/profile",
-      expect.objectContaining({ method: "GET" }),
-    );
-  });
+      await expect(source.getDocument("profile")).resolves.toEqual(
+        documentValue,
+      );
+      expect(fetcher).toHaveBeenCalledWith(
+        "https://example.test/v1/sdui/documents/profile",
+        expect.objectContaining({ method: "GET" }),
+      );
+    },
+  );
 
   it("rejects HTTP mode without a configured base URL", () => {
     expect(() =>

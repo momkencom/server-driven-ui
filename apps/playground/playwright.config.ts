@@ -14,11 +14,19 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  webServer: {
-    command:
-      "./node_modules/.bin/vite --host 0.0.0.0 --port 4173 --strictPort --clearScreen false",
-    url: "http://127.0.0.1:4173",
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: "node ../mock-api/server.mjs",
+      url: "http://127.0.0.1:3000/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+    },
+    {
+      command:
+        "./node_modules/.bin/vite --host 0.0.0.0 --port 4173 --strictPort --clearScreen false",
+      url: "http://127.0.0.1:4173",
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+  ],
 });

@@ -179,3 +179,22 @@ test("loads an HTTP API document into the same trusted React preview", async ({
     "https://mock-api.test/v1/sdui/documents/employees.create",
   );
 });
+
+test("loads a document from the running local mock API without network stubs", async ({
+  page,
+}) => {
+  await page.locator("#source-mode").selectOption("http");
+  await page.getByLabel("API base URL").fill("http://127.0.0.1:3000/v1");
+  await page.getByLabel("Document ID").fill("employees.create");
+  await page.getByRole("button", { name: "Load document" }).click();
+
+  await expect(page.locator("#source-status")).toHaveText("Loaded from HTTP API");
+  await expect(page.locator("#validation-status")).toHaveText("Valid protocol");
+  await expect(page.locator("#preview .preview-page h3")).toHaveText(
+    "إنشاء موظف",
+  );
+  await expect(page.locator("#preview .preview-document")).toHaveAttribute(
+    "dir",
+    "rtl",
+  );
+});

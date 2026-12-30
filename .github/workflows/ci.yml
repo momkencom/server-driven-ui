@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -27,16 +27,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Apply repository formatting to the new mock API files
-        run: |
-          pnpm exec prettier --write apps/mock-api/README.md apps/mock-api/server.mjs apps/mock-api/server.test.mjs apps/playground/e2e/playground.spec.ts
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/mock-api/README.md apps/mock-api/server.mjs apps/mock-api/server.test.mjs apps/playground/e2e/playground.spec.ts
-          if ! git diff --cached --quiet; then
-            git commit -m "style(mock-api): apply Prettier formatting"
-            git push origin HEAD:feat/core-protocol-foundation
-          fi
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test

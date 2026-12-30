@@ -21,6 +21,8 @@ importers:
         specifier: ^3.2.4
         version: 3.2.7(@types/node@26.6.12)
 
+  apps/mock-api: {}
+
   apps/playground:
     dependencies:
       '@momken/sdui-api-client':

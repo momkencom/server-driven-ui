@@ -27,7 +27,9 @@ describe("createPlaygroundDocumentSource", () => {
     );
   });
 
-  it(\n    "loads and validates HTTP documents through the API client",\n    async () => {
+  it(
+    "loads and validates HTTP documents through the API client",
+    async () => {
     const registry = createJsonDocumentRegistry([]);
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(JSON.stringify(documentValue), {

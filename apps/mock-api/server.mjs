@@ -68,9 +68,7 @@ function loadExampleDocuments() {
   return Object.fromEntries(
     Object.entries(DOCUMENT_FILES).map(([id, relativePath]) => [
       id,
-      JSON.parse(
-        readFileSync(new URL(relativePath, import.meta.url), "utf8"),
-      ),
+      JSON.parse(readFileSync(new URL(relativePath, import.meta.url), "utf8")),
     ]),
   );
 }
@@ -198,8 +196,9 @@ function filterGridRows(rows, input) {
     );
     if (sort) {
       const factor = sort.direction === "desc" ? -1 : 1;
-      result.sort((left, right) =>
-        left[sort.field].localeCompare(right[sort.field]) * factor,
+      result.sort(
+        (left, right) =>
+          left[sort.field].localeCompare(right[sort.field]) * factor,
       );
     }
   }
@@ -392,7 +391,9 @@ export function createMockApiServer(options = {}) {
           hasMore,
           ...(hasMore
             ? {
-                nextCursor: Buffer.from(String(nextOffset)).toString("base64url"),
+                nextCursor: Buffer.from(String(nextOffset)).toString(
+                  "base64url",
+                ),
               }
             : {}),
         });
@@ -413,17 +414,13 @@ export function createMockApiServer(options = {}) {
       });
     })().catch((error) => {
       if (response.headersSent || response.destroyed) return;
-      sendJson(
-        response,
-        Number.isInteger(error.status) ? error.status : 500,
-        {
-          code: error.code ?? "INTERNAL_ERROR",
-          message:
-            error.status === 500
-              ? "The mock API encountered an unexpected error."
-              : error.message,
-        },
-      );
+      sendJson(response, Number.isInteger(error.status) ? error.status : 500, {
+        code: error.code ?? "INTERNAL_ERROR",
+        message:
+          error.status === 500
+            ? "The mock API encountered an unexpected error."
+            : error.message,
+      });
     });
   });
 }

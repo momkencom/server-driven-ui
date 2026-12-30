@@ -39,40 +39,35 @@ describe("SDUI mock API", () => {
   });
 
   it("returns a stable 404 for unknown documents", async () => {
-    const response = await fetch(
-      `${baseUrl}/v1/sdui/documents/does.not.exist`,
-    );
+    const response = await fetch(`${baseUrl}/v1/sdui/documents/does.not.exist`);
     assert.equal(response.status, 404);
     assert.equal((await response.json()).code, "DOCUMENT_NOT_FOUND");
   });
 
-  it(
-    "accepts a matching action request and returns an ActionResult",
-    async () => {
-      const response = await fetch(
-        `${baseUrl}/v1/sdui/actions/employees.create`,
-        {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            requestId: "request-001",
-            actionId: "employees.create",
-            idempotencyKey: "mock-idempotency-0001",
-            input: { fullName: "Mona" },
-          }),
-        },
-      );
-      assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), {
-        requestId: "request-001",
-        status: "completed",
-        result: {
-          message: "Mock action completed",
-          recordId: "mock-employee-001",
-        },
-      });
-    },
-  );
+  it("accepts a matching action request and returns an ActionResult", async () => {
+    const response = await fetch(
+      `${baseUrl}/v1/sdui/actions/employees.create`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          requestId: "request-001",
+          actionId: "employees.create",
+          idempotencyKey: "mock-idempotency-0001",
+          input: { fullName: "Mona" },
+        }),
+      },
+    );
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      requestId: "request-001",
+      status: "completed",
+      result: {
+        message: "Mock action completed",
+        recordId: "mock-employee-001",
+      },
+    });
+  });
 
   it("rejects an action route/body ID mismatch", async () => {
     const response = await fetch(
@@ -120,32 +115,26 @@ describe("SDUI mock API", () => {
   });
 
   it("serves cursor-paginated employee grid pages", async () => {
-    const firstResponse = await fetch(
-      `${baseUrl}/v1/sdui/queries/grid`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ dataSourceId: "employees.list", pageSize: 2 }),
-      },
-    );
+    const firstResponse = await fetch(`${baseUrl}/v1/sdui/queries/grid`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ dataSourceId: "employees.list", pageSize: 2 }),
+    });
     const firstPage = await firstResponse.json();
     assert.equal(firstResponse.status, 200);
     assert.equal(firstPage.rows.length, 2);
     assert.equal(firstPage.hasMore, true);
     assert.equal(typeof firstPage.nextCursor, "string");
 
-    const secondResponse = await fetch(
-      `${baseUrl}/v1/sdui/queries/grid`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          dataSourceId: "employees.list",
-          pageSize: 2,
-          cursor: firstPage.nextCursor,
-        }),
-      },
-    );
+    const secondResponse = await fetch(`${baseUrl}/v1/sdui/queries/grid`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        dataSourceId: "employees.list",
+        pageSize: 2,
+        cursor: firstPage.nextCursor,
+      }),
+    });
     const secondPage = await secondResponse.json();
     assert.equal(secondResponse.status, 200);
     assert.equal(secondPage.rows.length, 2);
@@ -172,10 +161,13 @@ describe("SDUI mock API", () => {
   });
 
   it("rejects CORS preflight from an untrusted origin", async () => {
-    const response = await fetch(`${baseUrl}/v1/sdui/documents/employees.create`, {
-      method: "OPTIONS",
-      headers: { origin: "https://untrusted.example" },
-    });
+    const response = await fetch(
+      `${baseUrl}/v1/sdui/documents/employees.create`,
+      {
+        method: "OPTIONS",
+        headers: { origin: "https://untrusted.example" },
+      },
+    );
     assert.equal(response.status, 403);
     assert.equal((await response.json()).code, "CORS_ORIGIN_DENIED");
   });

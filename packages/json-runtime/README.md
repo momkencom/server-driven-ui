@@ -1,20 +1,17 @@
 # @momken/sdui-json
 
-Load and validate protocol v1.0 UI documents from JSON without requiring a backend or a network connection.
+Parse and validate declarative SDUI documents from JSON text or decoded JSON values, then register them in an immutable in-memory registry.
+
+## Async document source
+
+Use `createJsonDocumentSource(registry)` to expose the registry through the shared `DocumentSource` contract from `@momken/sdui-core`. Missing IDs reject with `DocumentSourceNotFoundError`.
 
 ```ts
-import {
-  createJsonDocumentRegistry,
-  parseJsonDocument,
-} from "@momken/sdui-json";
-
-const document = parseJsonDocument(
-  await readFile("./employees.sdui.json", "utf8"),
-);
-const registry = createJsonDocumentRegistry([{ id: document.id, document }]);
-const selected = registry.get("employees");
+const registry = createJsonDocumentRegistry([
+  { id: "profile", document: profileJson },
+]);
+const source = createJsonDocumentSource(registry);
+const document = await source.getDocument("profile");
 ```
 
-The package accepts JSON text or an already decoded JSON value and always validates it through `@momken/sdui-core`. The registry rejects duplicate IDs and mismatches between registry keys and document IDs.
-
-JSON documents are declarative only. They cannot supply executable component implementations or action handlers. Static JSON alone does not provide remote queries, authorization, or mutations; use `@momken/sdui-api-client` when those capabilities are required.
+This source is local and does not perform network requests. Use `@momken/sdui-api-client` for HTTP-backed documents.

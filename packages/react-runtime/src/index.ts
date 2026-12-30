@@ -14,3 +14,5 @@ export type {
   ReactRendererOptions,
   UnknownComponentContext,
 } from "./react-runtime.js";
+
+export { createReactDocumentLoader } from "./document-loader.js";

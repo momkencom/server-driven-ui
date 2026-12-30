@@ -1,52 +1,27 @@
 # @momken/sdui-react
 
-A React-compatible renderer for validated Server-Driven UI documents.
+A React-compatible renderer for the Momken Server-Driven UI protocol. React itself remains application-owned: pass a React element factory and a trusted component registry to `createReactRenderer`.
 
-## Design
+## Document sources
 
-Core stays framework-agnostic. This package accepts an application-owned
-component registry and a small adapter around the application's installed
-React `createElement` and `Fragment`; it does not bundle React.
+The renderer stays synchronous and accepts validated `UiDocument` values. For asynchronous loading, use `createReactDocumentLoader` with any `DocumentSource`. The loader resolves the document and then invokes the same renderer, so the component tree does not depend on whether data came from bundled JSON or HTTP.
 
-Only explicitly registered components can render. Unknown component IDs use an
-application-provided fallback, or a Fragment that preserves their children.
-Server props cannot provide event handlers, React keys or refs, children, or
-HTML injection properties. The renderer derives React keys from node IDs.
+```ts
+import { createReactRenderer, createReactDocumentLoader } from "@momken/sdui-react";
+import { createJsonDocumentRegistry, createJsonDocumentSource } from "@momken/sdui-json";
 
-The renderer does not execute server-provided actions. It exposes declarative
-action descriptors and a host-owned dispatch callback. The exported dispatcher
-matches each target and action type against a closed application allow-list.
+const registry = createJsonDocumentRegistry([
+  { id: "profile", document: profileJson },
+]);
+const source = createJsonDocumentSource(registry);
+const render = createReactRenderer(React, componentRegistry);
+const loadAndRender = createReactDocumentLoader(source, render);
 
-## Usage
-
-Validate untrusted data with `parseUiDocument` from `@momken/sdui-core`.
-Create a `ReactElementFactory` adapter using the React version already
-installed by your application. Register action handlers in application code;
-the server can select only an explicitly allowed target and action type.
-
-```tsx
-const registry = createComponentRegistry({ Page, Heading, Button });
-const dispatch = createActionDispatcher({
-  "student.save": { submit: saveStudent },
-});
-const renderDocument = createReactRenderer(reactAdapter, registry, {
-  onAction: dispatch,
-  renderUnknownComponent: ({ componentId, children }) =>
-    React.createElement(
-      "div",
-      { role: "status", "data-component": componentId },
-      ...children,
-    ),
-});
-
-const document = parseUiDocument(serverResponse);
-const element = renderDocument(document);
+const element = await loadAndRender("profile");
 ```
 
-## Security notes
+For HTTP, create an API client with `createSduiApiClient` and wrap it with `createApiDocumentSource` from `@momken/sdui-api-client`. Both adapters implement the same core `DocumentSource` contract. The source is selected by trusted application configuration, never by untrusted document payloads.
 
-- Construct the component registry in trusted application code.
-- Validate the server document before rendering it.
-- Components must enforce their own prop contracts.
-- The server remains authoritative for tenant, record, field, and action
-  authorization.
+## Security
+
+Documents are validated at the source boundary. Components still resolve only through the application-owned registry; server payloads cannot supply executable code, component implementations, or event callbacks.

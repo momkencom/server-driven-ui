@@ -7,3 +7,5 @@ export type {
   SduiApiClientOptions,
   SduiApiRequestOptions,
 } from "./client.js";
+
+export { createApiDocumentSource } from "./document-source.js";

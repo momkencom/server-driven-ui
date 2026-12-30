@@ -8,3 +8,5 @@ export type {
   JsonDocumentInput,
   JsonDocumentRegistry,
 } from "./json-document.js";
+
+export { createJsonDocumentSource } from "./document-source.js";

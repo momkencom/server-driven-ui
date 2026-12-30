@@ -149,10 +149,17 @@ describe("SDUI mock API", () => {
   test("rejects malformed JSON and oversized request bodies", async () => {
     const malformed = await fetch(`${baseUrl}/v1/sdui/queries/grid`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+        origin: "http://127.0.0.1:4173",
+      },
       body: "{",
     });
     assert.equal(malformed.status, 400);
+    assert.equal(
+      malformed.headers.get("access-control-allow-origin"),
+      "http://127.0.0.1:4173",
+    );
     assert.equal((await malformed.json()).code, "INVALID_JSON");
 
     const oversized = await fetch(`${baseUrl}/v1/sdui/queries/grid`, {

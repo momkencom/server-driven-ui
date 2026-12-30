@@ -215,9 +215,9 @@ export function createMockApiServer(options = {}) {
   const maxBodyBytes = options.maxBodyBytes ?? MAX_BODY_BYTES;
 
   return createServer((request, response) => {
+    const corsHeaders = {};
     void (async () => {
       const origin = request.headers.origin;
-      const corsHeaders = {};
       const send = (status, payload, headers = corsHeaders) =>
         sendJson(response, status, payload, headers);
       if (origin) {

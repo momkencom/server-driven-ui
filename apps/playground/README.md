@@ -69,7 +69,6 @@ The host owns React and Radix versions; the framework package does not bundle ei
 These tests establish browser interaction coverage, not a WCAG conformance claim or a
 substitute for assistive-technology testing in each consuming application.
 
-
 ## Document sources
 
 The Playground can load the selected document from either the local JSON registry or an HTTP API:

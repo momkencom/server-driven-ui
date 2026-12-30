@@ -1,0 +1,252 @@
+/*
+ * Accessible primitive styling. All color, spacing, and motion values come
+ * from @momken/sdui-tokens; direction is inherited from the nearest dir scope.
+ */
+.sdui-button,
+.sdui-text-field,
+.sdui-field-label,
+.sdui-checkbox,
+.sdui-switch,
+.sdui-dialog-content,
+.sdui-select-trigger,
+.sdui-dropdown-item,
+.sdui-tabs-trigger {
+  font-family: var(--sdui-font-sans);
+}
+
+.sdui-button {
+  display: inline-flex;
+  min-height: var(--sdui-control-height);
+  align-items: center;
+  justify-content: center;
+  gap: var(--sdui-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--sdui-radius-md);
+  padding-inline: var(--sdui-space-4);
+  background: var(--sdui-color-primary);
+  color: var(--sdui-color-primary-foreground);
+  font-size: var(--sdui-font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--sdui-motion-fast) var(--sdui-easing-standard),
+    border-color var(--sdui-motion-fast) var(--sdui-easing-standard);
+}
+
+.sdui-button[data-variant="secondary"] {
+  border-color: var(--sdui-color-border);
+  background: var(--sdui-color-surface);
+  color: var(--sdui-color-text);
+}
+
+.sdui-button[data-variant="ghost"] {
+  background: transparent;
+  color: var(--sdui-color-text);
+}
+
+.sdui-button[data-variant="danger"] {
+  background: var(--sdui-color-danger);
+  color: var(--sdui-color-surface);
+}
+
+.sdui-button[data-size="sm"] {
+  min-height: var(--sdui-control-height-sm);
+  padding-inline: var(--sdui-space-3);
+}
+
+.sdui-button[data-size="lg"] {
+  min-height: var(--sdui-control-height-lg);
+  padding-inline: var(--sdui-space-5);
+}
+
+.sdui-button:focus-visible,
+.sdui-text-field:focus-visible,
+.sdui-checkbox:focus-visible,
+.sdui-switch:focus-visible,
+.sdui-select-trigger:focus-visible,
+.sdui-dropdown-item:focus-visible,
+.sdui-tabs-trigger:focus-visible {
+  outline: 2px solid var(--sdui-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.sdui-button:disabled,
+.sdui-text-field:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.sdui-text-field {
+  width: 100%;
+  min-height: var(--sdui-control-height);
+  border: 1px solid var(--sdui-color-border);
+  border-radius: var(--sdui-radius-md);
+  padding-inline: var(--sdui-space-3);
+  background: var(--sdui-color-surface);
+  color: var(--sdui-color-text);
+  font-size: var(--sdui-font-size-md);
+}
+
+.sdui-field-label {
+  display: inline-block;
+  color: var(--sdui-color-text);
+  font-size: var(--sdui-font-size-sm);
+  font-weight: 600;
+}
+
+.sdui-dialog-overlay {
+  position: fixed;
+  z-index: var(--sdui-z-overlay);
+  inset: 0;
+  background: oklch(0 0 0 / 0.55);
+}
+
+.sdui-dialog-content,
+.sdui-select-content,
+.sdui-dropdown-content {
+  z-index: var(--sdui-z-modal);
+  border: 1px solid var(--sdui-color-border);
+  border-radius: var(--sdui-radius-lg);
+  background: var(--sdui-color-surface);
+  color: var(--sdui-color-text);
+  box-shadow: var(--sdui-shadow-lg);
+}
+
+.sdui-dialog-content {
+  position: fixed;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: var(--sdui-space-6);
+  transform: translate(-50%, -50%);
+}
+
+.sdui-dialog-title {
+  margin: 0;
+  font-size: var(--sdui-font-size-lg);
+  font-weight: 700;
+}
+
+.sdui-dialog-description {
+  color: var(--sdui-color-text-muted);
+  font-size: var(--sdui-font-size-sm);
+  line-height: var(--sdui-line-height-relaxed);
+}
+
+.sdui-select-trigger {
+  display: inline-flex;
+  min-height: var(--sdui-control-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sdui-space-2);
+  border: 1px solid var(--sdui-color-border);
+  border-radius: var(--sdui-radius-md);
+  padding-inline: var(--sdui-space-3);
+  background: var(--sdui-color-surface);
+  color: var(--sdui-color-text);
+}
+
+.sdui-select-content,
+.sdui-dropdown-content {
+  max-height: min(20rem, var(--radix-popper-available-height, 20rem));
+  overflow: auto;
+  padding: var(--sdui-space-1);
+}
+
+.sdui-select-item,
+.sdui-dropdown-item {
+  display: flex;
+  min-height: var(--sdui-control-height-sm);
+  align-items: center;
+  border-radius: var(--sdui-radius-sm);
+  padding-inline: var(--sdui-space-2);
+  color: var(--sdui-color-text);
+  cursor: pointer;
+  outline: none;
+}
+
+.sdui-select-item[data-highlighted],
+.sdui-dropdown-item[data-highlighted] {
+  background: var(--sdui-color-surface-muted);
+}
+
+.sdui-dropdown-separator {
+  height: 1px;
+  margin-block: var(--sdui-space-1);
+  background: var(--sdui-color-border);
+}
+
+.sdui-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sdui-space-1);
+  border-block-end: 1px solid var(--sdui-color-border);
+}
+
+.sdui-tabs-trigger {
+  min-height: var(--sdui-control-height);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  padding-inline: var(--sdui-space-3);
+  background: transparent;
+  color: var(--sdui-color-text-muted);
+  cursor: pointer;
+}
+
+.sdui-tabs-trigger[data-state="active"] {
+  border-block-end-color: var(--sdui-color-primary);
+  color: var(--sdui-color-text);
+}
+
+.sdui-tabs-content {
+  padding-block: var(--sdui-space-3);
+}
+
+[dir="rtl"] .sdui-dialog-content {
+  text-align: start;
+}
+
+/* Respect user motion preferences, including composite control transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .sdui-button,
+  .sdui-text-field,
+  .sdui-checkbox,
+  .sdui-switch,
+  .sdui-select-trigger,
+  .sdui-dropdown-item,
+  .sdui-tabs-trigger {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+/* Keep focus and control boundaries visible in Windows High Contrast mode. */
+@media (forced-colors: active) {
+  .sdui-button,
+  .sdui-text-field,
+  .sdui-select-trigger,
+  .sdui-dialog-content,
+  .sdui-select-content,
+  .sdui-dropdown-content {
+    border: 1px solid ButtonText;
+  }
+
+  .sdui-button:focus-visible,
+  .sdui-text-field:focus-visible,
+  .sdui-checkbox:focus-visible,
+  .sdui-switch:focus-visible,
+  .sdui-select-trigger:focus-visible,
+  .sdui-dropdown-item:focus-visible,
+  .sdui-tabs-trigger:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .sdui-tabs-trigger[data-state="active"] {
+    border-block-end-color: Highlight;
+  }
+}

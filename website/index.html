@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090d18" />
+    <meta
+      name="description"
+      content="Momken Server-Driven UI — a secure, declarative framework for building adaptive enterprise interfaces from server-owned schemas."
+    />
+    <title>Server-Driven UI — Momken</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Momken SDUI home"
+        ><span class="brand-mark">M</span
+        ><span
+          >momken<span class="brand-dot">.</span
+          ><small>SERVER-DRIVEN UI</small></span
+        ></a
+      >
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#capabilities">Capabilities</a
+        ><a href="#architecture">Architecture</a><a href="#packages">Packages</a
+        ><a href="#security">Security</a>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="text-button"
+          id="language-toggle"
+          aria-label="Switch language"
+        >
+          العربية</button
+        ><a
+          class="github-link"
+          href="https://github.com/momkencom/server-driven-ui"
+          target="_blank"
+          rel="noreferrer"
+          >GitHub <span>↗</span></a
+        ><button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse"></span> OPEN FRAMEWORK <i></i> BUILT FOR
+            ENTERPRISE
+          </div>
+          <h1>
+            Interfaces that<br /><span class="gradient-text"
+              >evolve at the speed</span
+            ><br />of your business.
+          </h1>
+          <p class="hero-lead">
+            A reusable, secure Server-Driven UI framework. Ship adaptive
+            enterprise experiences from declarative server schemas — without
+            shipping executable UI code.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#get-started"
+              >Explore the framework <span>→</span></a
+            ><a
+              class="button button-secondary"
+              href="https://github.com/momkencom/server-driven-ui"
+              target="_blank"
+              rel="noreferrer"
+              >View source <span>↗</span></a
+            >
+          </div>
+          <div class="hero-meta">
+            <span><b></b> TypeScript-first</span
+            ><span><b></b> React runtime</span
+            ><span><b></b> NestJS adapter</span>
+          </div>
+        </div>
+        <div
+          class="hero-visual"
+          aria-label="Illustration of server schema rendered into an interface"
+        >
+          <div class="visual-top">
+            <span class="window-dots"><i></i><i></i><i></i></span
+            ><span>LIVE SCHEMA / V1</span
+            ><span class="live-pill">● VALIDATED</span>
+          </div>
+          <div class="visual-body">
+            <div class="schema-panel">
+              <div class="panel-label">SERVER DOCUMENT</div>
+              <div class="code-line">
+                <em>01</em> <span class="syntax-purple">"type"</span>:
+                <span class="syntax-green">"form"</span>,
+              </div>
+              <div class="code-line">
+                <em>02</em> <span class="syntax-purple">"id"</span>:
+                <span class="syntax-green">"employee"</span>,
+              </div>
+              <div class="code-line">
+                <em>03</em> <span class="syntax-purple">"fields"</span>: [
+              </div>
+              <div class="code-line indent">
+                <em>04</em> { <span class="syntax-purple">"type"</span>:
+                <span class="syntax-green">"text"</span> },
+              </div>
+              <div class="code-line indent">
+                <em>05</em> { <span class="syntax-purple">"type"</span>:
+                <span class="syntax-green">"select"</span> }
+              </div>
+              <div class="code-line"><em>06</em> ]</div>
+              <div class="schema-foot">
+                <span>JSON · DECLARATIVE</span><span>↗</span>
+              </div>
+            </div>
+            <div class="connector"><span></span><i>→</i><span></span></div>
+            <div class="render-panel">
+              <div class="panel-label">TRUSTED RUNTIME</div>
+              <div class="mini-app">
+                <div class="mini-app-head">
+                  <span class="mini-avatar">E</span>
+                  <div><b>Employee profile</b><small>New record</small></div>
+                  <span class="mini-status">DRAFT</span>
+                </div>
+                <label>Full name</label>
+                <div class="fake-input">Enter full name</div>
+                <label>Department</label>
+                <div class="fake-input">Choose department <span>⌄</span></div>
+                <div class="fake-submit">Save record <span>→</span></div>
+              </div>
+              <div class="schema-foot">
+                <span>ALLOW-LISTED COMPONENTS</span
+                ><span class="safe">● SAFE</span>
+              </div>
+            </div>
+          </div>
+          <div class="visual-caption">
+            <span class="caption-icon">✳</span
+            ><span>One schema. Multiple experiences.</span
+            ><span class="caption-tail">ADAPTIVE BY DESIGN</span>
+          </div>
+        </div>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+      </section>
+      <section class="trust-strip">
+        <div class="section-wrap trust-inner">
+          <span>ENGINEERED FOR COMPLEX PRODUCTS</span>
+          <div><b>01</b> Declarative protocol</div>
+          <div><b>02</b> Host-owned security</div>
+          <div><b>03</b> Modular packages</div>
+          <div><b>04</b> RTL & localization</div>
+        </div>
+      </section>
+      <section class="section-wrap section-block" id="capabilities">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">WHY SERVER-DRIVEN UI</div>
+            <h2>
+              Build once.<br /><span class="muted-gradient"
+                >Adapt everywhere.</span
+              >
+            </h2>
+          </div>
+          <p>
+            Move interface composition closer to your domain — while keeping
+            rendering, permissions, and execution under application control.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-large">
+            <div class="feature-icon violet">⌘</div>
+            <div class="feature-number">01 / PROTOCOL</div>
+            <h3>Declarative by default</h3>
+            <p>
+              Versioned JSON schemas describe components, layouts, forms, data
+              grids, and actions. No server-supplied JavaScript, functions, or
+              executable code.
+            </p>
+            <div class="mini-tags">
+              <span>JSON Schema</span><span>Versioned</span
+              ><span>Validated</span>
+            </div>
+            <div class="card-decoration code-decoration">
+              <span>{</span><span> }</span>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon cyan">◈</div>
+            <div class="feature-number">02 / RUNTIME</div>
+            <h3>Trusted component registry</h3>
+            <p>
+              Resolve only application-registered components. Unknown nodes fail
+              safely and preserve a controlled fallback.
+            </p>
+            <div class="mini-tags">
+              <span>React</span><span>Allow-list</span>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon green">⛨</div>
+            <div class="feature-number">03 / SECURITY</div>
+            <h3>Server-owned authority</h3>
+            <p>
+              Authentication, tenant isolation, field access, row filtering, and
+              action authorization stay on the host server.
+            </p>
+            <div class="mini-tags">
+              <span>RBAC</span><span>Tenant scope</span>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon orange">▦</div>
+            <div class="feature-number">04 / EXPERIENCE</div>
+            <h3>Enterprise building blocks</h3>
+            <p>
+              Compose dynamic forms, data grids, reference fields, dashboards,
+              responsive layouts, and workflows.
+            </p>
+            <div class="mini-tags">
+              <span>Forms</span><span>Data grids</span><span>LOV</span>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon pink">文</div>
+            <div class="feature-number">05 / GLOBAL</div>
+            <h3>Localization-ready</h3>
+            <p>
+              Localized labels and validation, RTL/LTR direction, semantic
+              design tokens, and adaptable density.
+            </p>
+            <div class="mini-tags">
+              <span>Arabic</span><span>RTL</span><span>i18n</span>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon blue">⬡</div>
+            <div class="feature-number">06 / INTEGRATION</div>
+            <h3>Fits your stack</h3>
+            <p>
+              Framework-agnostic contracts with React rendering and a NestJS
+              host adapter. Keep your data layer and UI system.
+            </p>
+            <div class="mini-tags">
+              <span>TypeScript</span><span>NestJS</span>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="architecture-section" id="architecture">
+        <div class="section-wrap section-block">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">SYSTEM DESIGN</div>
+              <h2>
+                Clear boundaries.<br /><span class="muted-gradient"
+                  >Connected layers.</span
+                >
+              </h2>
+            </div>
+            <p>
+              Server owns the document and decisions. The client owns trusted
+              rendering and interaction. The framework connects them through a
+              validated contract.
+            </p>
+          </div>
+          <div class="architecture-flow">
+            <div class="arch-node server-node">
+              <div class="arch-node-top">
+                <span class="arch-symbol">⌘</span
+                ><span class="arch-kicker">01 · APPLICATION</span>
+              </div>
+              <h3>Your backend</h3>
+              <p>Domain services · Auth · RBAC · Tenant scope</p>
+              <div class="arch-chip-row">
+                <span>NestJS</span><span>REST / RPC</span><span>Any DB</span>
+              </div>
+            </div>
+            <div class="flow-arrow"><span>SCHEMA JSON</span><i>↓</i></div>
+            <div class="arch-node core-node">
+              <div class="arch-node-top">
+                <span class="arch-symbol">◇</span
+                ><span class="arch-kicker">02 · FRAMEWORK</span>
+              </div>
+              <h3>SDUI protocol</h3>
+              <p>Versioning · Validation · Safe node contracts</p>
+              <div class="arch-chip-row">
+                <span>Core</span><span>Forms</span><span>Grid</span
+                ><span>Actions</span>
+              </div>
+            </div>
+            <div class="flow-arrow">
+              <span>VALIDATED DOCUMENT</span><i>↓</i>
+            </div>
+            <div class="arch-node client-node">
+              <div class="arch-node-top">
+                <span class="arch-symbol">▣</span
+                ><span class="arch-kicker">03 · EXPERIENCE</span>
+              </div>
+              <h3>Trusted UI runtime</h3>
+              <p>Registry · Theme · Components · Action dispatcher</p>
+              <div class="arch-chip-row">
+                <span>React</span><span>Tokens</span><span>Primitives</span>
+              </div>
+            </div>
+          </div>
+          <div class="architecture-note">
+            <span>↳</span>
+            <p>
+              <b>Important:</b> Client-side validation improves UX; it never
+              replaces server-side authorization. The host remains the source of
+              truth.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section-wrap section-block" id="packages">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MODULAR TOOLKIT</div>
+            <h2>
+              Use the pieces<br /><span class="muted-gradient"
+                >you actually need.</span
+              >
+            </h2>
+          </div>
+          <p>
+            Adopt incrementally. Each package has a focused contract and can be
+            integrated into an existing enterprise application.
+          </p>
+        </div>
+        <div class="package-grid">
+          <a
+            class="package-card"
+            href="https://github.com/momkencom/server-driven-ui/tree/feat/core-protocol-foundation/packages/core"
+            ><span class="pkg-icon">◇</span
+            ><span class="pkg-name">@momken/sdui-core</span>
+            <p>
+              Protocol types, schema validation, and safe document contracts.
+            </p>
+            <span class="pkg-link">Explore package ↗</span></a
+          >
+          <a
+            class="package-card"
+            href="https://github.com/momkencom/server-driven-ui/tree/feat/core-protocol-foundation/packages/react-runtime"
+            ><span class="pkg-icon">⚛</span
+            ><span class="pkg-name">@momken/sdui-react</span>
+            <p>
+              Recursive React renderer with application-owned component
+              registry.
+            </p>
+            <span class="pkg-link">Explore package ↗</span></a
+          >
+          <a
+            class="package-card"
+            href="https://github.com/momkencom/server-driven-ui/tree/feat/core-protocol-foundation/packages/nestjs"
+            ><span class="pkg-icon">⬡</span
+            ><span class="pkg-name">@momken/sdui-nestjs</span>
+            <p>NestJS integration contracts and server-side runtime adapter.</p>
+            <span class="pkg-link">Explore package ↗</span></a
+          >
+          <a
+            class="package-card"
+            href="https://github.com/momkencom/server-driven-ui/tree/feat/core-protocol-foundation/packages/forms"
+            ><span class="pkg-icon">▤</span
+            ><span class="pkg-name">@momken/sdui-forms</span>
+            <p>
+              Dynamic form schema, validation, conditions, and normalization.
+            </p>
+            <span class="pkg-link">Explore package ↗</span></a
+          >
+          <a
+            class="package-card"
+            href="https://github.com/momkencom/server-driven-ui/tree/feat/core-protocol-foundation/packages/data-grid"
+            ><span class="pkg-icon">▦</span
+            ><span class="pkg-name">@momken/sdui-data-grid</span>
+            <p>
+              Typed grid contracts, sorting, filtering, pagination, and
+              selection.
+            </p>
+            <span class="pkg-link">Explore package ↗</span></a
+          >
+          <a
+            class="package-card"
+            href="https://github.com/momkencom/server-driven-ui/tree/feat/core-protocol-foundation/packages/lov"
+            ><span class="pkg-icon">⌕</span
+            ><span class="pkg-name">@momken/sdui-lov</span>
+            <p>
+              Static and remote lists of values with cascading dependencies.
+            </p>
+            <span class="pkg-link">Explore package ↗</span></a
+          >
+          <a
+            class="package-card"
+            href="https://github.com/momkencom/server-driven-ui/tree/feat/core-protocol-foundation/packages/actions"
+            ><span class="pkg-icon">⇢</span
+            ><span class="pkg-name">@momken/sdui-actions</span>
+            <p>
+              Declarative actions, typed requests, workflows, and approval
+              gates.
+            </p>
+            <span class="pkg-link">Explore package ↗</span></a
+          >
+          <a
+            class="package-card"
+            href="https://github.com/momkencom/server-driven-ui/tree/feat/core-protocol-foundation/packages/theme"
+            ><span class="pkg-icon">◐</span
+            ><span class="pkg-name">@momken/sdui-theme</span>
+            <p>Theme resolution, direction, density, and safe preferences.</p>
+            <span class="pkg-link">Explore package ↗</span></a
+          >
+        </div>
+      </section>
+      <section class="code-section" id="get-started">
+        <div class="section-wrap section-block">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">START BUILDING</div>
+              <h2>
+                A small contract.<br /><span class="muted-gradient"
+                  >A powerful runtime.</span
+                >
+              </h2>
+            </div>
+            <p>
+              Start with the protocol and trusted registry. Add enterprise
+              capabilities as your product needs them.
+            </p>
+          </div>
+          <div class="code-layout">
+            <div class="code-intro">
+              <div class="step-list">
+                <div class="step active">
+                  <span>01</span>
+                  <div>
+                    <b>Install the workspace</b
+                    ><small>Clone and install dependencies</small>
+                  </div>
+                </div>
+                <div class="step">
+                  <span>02</span>
+                  <div>
+                    <b>Define your schema</b
+                    ><small>Describe your UI as JSON</small>
+                  </div>
+                </div>
+                <div class="step">
+                  <span>03</span>
+                  <div>
+                    <b>Register trusted components</b
+                    ><small>Map schema types to app components</small>
+                  </div>
+                </div>
+                <div class="step">
+                  <span>04</span>
+                  <div>
+                    <b>Render and authorize</b
+                    ><small>Keep authorization on the server</small>
+                  </div>
+                </div>
+              </div>
+              <a
+                class="docs-link"
+                href="https://github.com/momkencom/server-driven-ui#readme"
+                >Read repository documentation ↗</a
+              >
+            </div>
+            <div class="code-window">
+              <div class="code-window-head">
+                <div>
+                  <span class="window-dots"><i></i><i></i><i></i></span
+                  ><span>TERMINAL</span>
+                </div>
+                <button id="copy-command" class="copy-button">
+                  Copy <span>▢</span>
+                </button>
+              </div>
+              <pre><code><span class="term-muted"># Get the framework</span>
+git clone https://github.com/momkencom/server-driven-ui.git
+cd server-driven-ui
+
+<span class="term-muted"># Install dependencies</span>
+corepack enable
+pnpm install
+
+<span class="term-muted"># Validate the workspace</span>
+pnpm typecheck
+pnpm test
+pnpm build</code></pre>
+              <div class="terminal-status">
+                <span>●</span> Commands reflect the current monorepo workflow.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-wrap section-block security-block" id="security">
+        <div class="security-card">
+          <div class="security-art">
+            <div class="shield-ring"><span>⛨</span></div>
+            <div class="orbit-label label-a">TRUSTED REGISTRY</div>
+            <div class="orbit-label label-b">SERVER AUTHORITY</div>
+            <div class="orbit-label label-c">DECLARATIVE ONLY</div>
+          </div>
+          <div class="security-copy">
+            <div class="eyebrow">SECURITY IS AN ARCHITECTURAL PROPERTY</div>
+            <h2>
+              Render data.<br /><span class="muted-gradient"
+                >Never execute it.</span
+              >
+            </h2>
+            <p>
+              Server-driven does not mean server-controlled code execution. SDUI
+              payloads are validated JSON documents. The client resolves only
+              trusted components and registered actions.
+            </p>
+            <ul>
+              <li>Strict schema validation and bounded identifiers</li>
+              <li>Allow-listed components and action handlers</li>
+              <li>No arbitrary URLs, functions, or injected event handlers</li>
+              <li>Host-enforced tenant, record, and field authorization</li>
+            </ul>
+            <a
+              class="docs-link"
+              href="https://github.com/momkencom/server-driven-ui#security-model"
+              >Explore security model ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="final-cta">
+        <div class="section-wrap cta-inner">
+          <div class="eyebrow">BUILD THE NEXT INTERFACE</div>
+          <h2>Make your UI a capability<br />of your platform.</h2>
+          <p>
+            Open source framework by Momken. Designed for reusable, secure
+            enterprise experiences.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button button-primary"
+              href="https://github.com/momkencom/server-driven-ui"
+              target="_blank"
+              rel="noreferrer"
+              >Explore on GitHub ↗</a
+            ><a
+              class="button button-secondary"
+              href="https://github.com/momkencom/server-driven-ui/issues"
+              target="_blank"
+              rel="noreferrer"
+              >Discuss an idea</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="section-wrap footer-inner">
+        <a class="brand" href="#top"
+          ><span class="brand-mark">M</span
+          ><span
+            >momken<span class="brand-dot">.</span
+            ><small>SERVER-DRIVEN UI</small></span
+          ></a
+        ><span
+          >© <span id="year"></span> Momken. Built for adaptable enterprise
+          software.</span
+        >
+        <div>
+          <a href="https://github.com/momkencom/server-driven-ui">GitHub</a
+          ><a href="https://github.com/momkencom">Momken</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

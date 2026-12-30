@@ -1,0 +1,68 @@
+{
+  "protocolVersion": "1.0",
+  "id": "employees.list",
+  "locale": "en",
+  "direction": "ltr",
+  "theme": { "mode": "light", "density": "comfortable" },
+  "root": {
+    "id": "employees-page",
+    "component": "Page",
+    "props": {
+      "title": "Employees",
+      "description": "Browse and manage employee records"
+    },
+    "children": [
+      {
+        "id": "employees-toolbar",
+        "component": "Toolbar",
+        "children": [
+          {
+            "id": "employees-search",
+            "component": "TextField",
+            "props": {
+              "name": "search",
+              "label": "Search employees",
+              "placeholder": "Name or employee code"
+            }
+          },
+          {
+            "id": "employees-refresh",
+            "component": "Button",
+            "props": { "label": "Refresh", "variant": "secondary" },
+            "actions": [
+              {
+                "id": "employees.refresh",
+                "type": "refresh",
+                "label": "Refresh employees",
+                "target": "employees.list"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "employees-grid",
+        "component": "DataGrid",
+        "props": {
+          "dataSource": "employees.list",
+          "rowKey": "id",
+          "pageSize": 25,
+          "columns": [
+            { "field": "employeeCode", "header": "Employee code" },
+            { "field": "fullName", "header": "Full name" },
+            { "field": "departmentName", "header": "Department" },
+            { "field": "status", "header": "Status" }
+          ]
+        },
+        "actions": [
+          {
+            "id": "employees.open",
+            "type": "navigate",
+            "label": "Open employee",
+            "target": "employees.detail"
+          }
+        ]
+      }
+    ]
+  }
+}

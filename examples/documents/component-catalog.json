@@ -1,0 +1,256 @@
+{
+  "protocolVersion": "1.0",
+  "id": "catalog.primitives",
+  "locale": "en",
+  "direction": "ltr",
+  "theme": {
+    "mode": "system",
+    "density": "comfortable"
+  },
+  "root": {
+    "id": "catalog-page",
+    "component": "Page",
+    "props": {
+      "title": "Primitive component catalog",
+      "description": "Protocol fixture covering the current accessible primitive surface."
+    },
+    "children": [
+      {
+        "id": "native-controls",
+        "component": "Stack",
+        "children": [
+          {
+            "id": "button-primary",
+            "component": "Button",
+            "props": {
+              "label": "Save",
+              "variant": "primary",
+              "size": "md"
+            }
+          },
+          {
+            "id": "button-secondary",
+            "component": "Button",
+            "props": {
+              "label": "Cancel",
+              "variant": "secondary",
+              "size": "sm"
+            }
+          },
+          {
+            "id": "text-field",
+            "component": "TextField",
+            "props": {
+              "label": "Display name",
+              "name": "displayName",
+              "required": true,
+              "placeholder": "Enter a name"
+            }
+          },
+          {
+            "id": "field-label",
+            "component": "FieldLabel",
+            "props": {
+              "label": "Accessible field label"
+            }
+          },
+          {
+            "id": "checkbox",
+            "component": "Checkbox",
+            "props": {
+              "label": "Enable notifications",
+              "checked": true
+            }
+          },
+          {
+            "id": "switch",
+            "component": "Switch",
+            "props": {
+              "label": "Active",
+              "checked": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "dialog-composition",
+        "component": "Dialog",
+        "children": [
+          {
+            "id": "dialog-trigger",
+            "component": "DialogTrigger",
+            "props": {
+              "label": "Open details"
+            }
+          },
+          {
+            "id": "dialog-content",
+            "component": "DialogContent",
+            "children": [
+              {
+                "id": "dialog-title",
+                "component": "DialogTitle",
+                "props": {
+                  "text": "Confirm changes"
+                }
+              },
+              {
+                "id": "dialog-description",
+                "component": "DialogDescription",
+                "props": {
+                  "text": "Review the changes before continuing."
+                }
+              },
+              {
+                "id": "dialog-close",
+                "component": "DialogClose",
+                "props": {
+                  "label": "Close"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "select-composition",
+        "component": "Select",
+        "children": [
+          {
+            "id": "select-trigger",
+            "component": "SelectTrigger",
+            "children": [
+              {
+                "id": "select-value",
+                "component": "SelectValue",
+                "props": {
+                  "placeholder": "Choose a status"
+                }
+              }
+            ]
+          },
+          {
+            "id": "select-content",
+            "component": "SelectContent",
+            "children": [
+              {
+                "id": "select-active",
+                "component": "SelectItem",
+                "props": {
+                  "value": "active",
+                  "label": "Active"
+                }
+              },
+              {
+                "id": "select-inactive",
+                "component": "SelectItem",
+                "props": {
+                  "value": "inactive",
+                  "label": "Inactive"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "menu-composition",
+        "component": "DropdownMenu",
+        "children": [
+          {
+            "id": "menu-trigger",
+            "component": "DropdownMenuTrigger",
+            "props": {
+              "label": "More actions"
+            }
+          },
+          {
+            "id": "menu-content",
+            "component": "DropdownMenuContent",
+            "children": [
+              {
+                "id": "menu-edit",
+                "component": "DropdownMenuItem",
+                "props": {
+                  "label": "Edit"
+                }
+              },
+              {
+                "id": "menu-separator",
+                "component": "DropdownMenuSeparator"
+              },
+              {
+                "id": "menu-delete",
+                "component": "DropdownMenuItem",
+                "props": {
+                  "label": "Delete",
+                  "disabled": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tabs-composition",
+        "component": "Tabs",
+        "children": [
+          {
+            "id": "tabs-list",
+            "component": "TabsList",
+            "children": [
+              {
+                "id": "tab-overview",
+                "component": "TabsTrigger",
+                "props": {
+                  "value": "overview",
+                  "label": "Overview"
+                }
+              },
+              {
+                "id": "tab-settings",
+                "component": "TabsTrigger",
+                "props": {
+                  "value": "settings",
+                  "label": "Settings"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel-overview",
+            "component": "TabsContent",
+            "props": {
+              "value": "overview"
+            },
+            "children": [
+              {
+                "id": "overview-text",
+                "component": "Text",
+                "props": {
+                  "value": "Overview panel"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel-settings",
+            "component": "TabsContent",
+            "props": {
+              "value": "settings"
+            },
+            "children": [
+              {
+                "id": "settings-text",
+                "component": "Text",
+                "props": {
+                  "value": "Settings panel"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

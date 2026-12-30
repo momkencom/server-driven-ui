@@ -1,0 +1,118 @@
+body {
+  margin: 0;
+  background: var(--sdui-color-canvas);
+  color: var(--sdui-color-text);
+  font-family: var(--sdui-font-sans);
+}
+
+.sdui-story-frame {
+  min-height: 100%;
+  padding: 1.5rem;
+  color: var(--sdui-color-text);
+  background: var(--sdui-color-canvas);
+}
+
+.sdui-story-frame .preview-page {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.sdui-story-frame .preview-page h3 {
+  margin-block: 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.sdui-story-frame .preview-description {
+  color: var(--sdui-color-text-muted);
+}
+
+.sdui-story-frame .preview-stack,
+.sdui-story-frame .preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.sdui-story-frame .field-preview {
+  display: grid;
+  gap: 0.4rem;
+  min-width: min(100%, 16rem);
+  color: var(--sdui-color-text);
+}
+
+.sdui-story-frame input,
+.sdui-story-frame button {
+  min-height: var(--sdui-control-height);
+  padding-inline: 0.8rem;
+  border: 1px solid var(--sdui-color-border-strong);
+  border-radius: var(--sdui-radius-md);
+  color: var(--sdui-color-text);
+  background: var(--sdui-color-surface);
+  font: inherit;
+}
+
+.sdui-story-frame button {
+  color: var(--sdui-color-primary-foreground);
+  background: var(--sdui-color-primary);
+  border-color: transparent;
+}
+
+.sdui-story-frame :disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.sdui-story-frame :focus-visible {
+  outline: 3px solid var(--sdui-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.sdui-story-frame .preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.sdui-story-frame .metric-card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--sdui-color-border);
+  border-radius: var(--sdui-radius-lg);
+  background: var(--sdui-color-surface);
+}
+
+.sdui-story-frame .metric-label {
+  color: var(--sdui-color-text-muted);
+}
+
+.sdui-story-frame .metric-card strong {
+  font-size: 1.5rem;
+}
+
+.sdui-story-frame .grid-preview {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--sdui-color-border);
+  border-radius: var(--sdui-radius-lg);
+  background: var(--sdui-color-surface);
+}
+
+.sdui-story-frame .grid-columns {
+  display: flex;
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+
+.sdui-story-frame .grid-columns span {
+  min-width: 9rem;
+  padding: 0.5rem;
+  background: var(--sdui-color-surface-muted);
+}
+
+@media (max-width: 640px) {
+  .sdui-story-frame {
+    padding: 0.75rem;
+  }
+}

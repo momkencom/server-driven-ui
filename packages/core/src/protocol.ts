@@ -5,12 +5,7 @@ import { z } from "zod";
  * Functions, symbols, bigint, and other executable/runtime values are rejected.
  */
 export type JsonValue =
-  | string
-  | number
-  | boolean
-  | null
-  | JsonValue[]
-  | { [key: string]: JsonValue };
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
 export const JsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
   z.union([
@@ -26,9 +21,9 @@ export const JsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
 export interface UiNode {
   id: string;
   component: string;
-  props?: Record<string, JsonValue>;
-  children?: UiNode[];
-  actions?: UiAction[];
+  props?: Record<string, JsonValue> | undefined;
+  children?: UiNode[] | undefined;
+  actions?: UiAction[] | undefined;
 }
 
 export const UiActionSchema = z.object({
@@ -56,11 +51,15 @@ export const UiDocumentSchema = z.object({
   id: z.string().min(1),
   locale: z.string().min(2),
   direction: z.enum(["ltr", "rtl", "auto"]),
-  theme: z.object({
-    mode: z.enum(["light", "dark", "system"]).default("system"),
-    brand: z.string().optional(),
-    density: z.enum(["compact", "comfortable", "spacious"]).default("comfortable"),
-  }).default({}),
+  theme: z
+    .object({
+      mode: z.enum(["light", "dark", "system"]).default("system"),
+      brand: z.string().optional(),
+      density: z
+        .enum(["compact", "comfortable", "spacious"])
+        .default("comfortable"),
+    })
+    .default({ mode: "system", density: "comfortable" }),
   root: UiNodeSchema,
 });
 

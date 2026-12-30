@@ -5,6 +5,10 @@ import { createMockApiServer } from "./server.mjs";
 const server = createMockApiServer();
 let baseUrl;
 
+function test(name, fn) {
+  return it(name, { timeout: 10_000 }, fn);
+}
+
 before(async () => {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
@@ -18,7 +22,7 @@ after(() => {
 });
 
 describe("SDUI mock API", () => {
-  it("exposes a health endpoint with protocol metadata", async () => {
+  test("exposes a health endpoint with protocol metadata", async () => {
     const response = await fetch(`${baseUrl}/health`);
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), {
@@ -28,7 +32,7 @@ describe("SDUI mock API", () => {
     });
   });
 
-  it("serves a known protocol document by ID", async () => {
+  test("serves a known protocol document by ID", async () => {
     const response = await fetch(
       `${baseUrl}/v1/sdui/documents/employees.create`,
     );
@@ -38,13 +42,13 @@ describe("SDUI mock API", () => {
     assert.equal(document.protocolVersion, "1.0");
   });
 
-  it("returns a stable 404 for unknown documents", async () => {
+  test("returns a stable 404 for unknown documents", async () => {
     const response = await fetch(`${baseUrl}/v1/sdui/documents/does.not.exist`);
     assert.equal(response.status, 404);
     assert.equal((await response.json()).code, "DOCUMENT_NOT_FOUND");
   });
 
-  it("accepts a matching action request and returns an ActionResult", async () => {
+  test("accepts a matching action request and returns an ActionResult", async () => {
     const response = await fetch(
       `${baseUrl}/v1/sdui/actions/employees.create`,
       {
@@ -69,7 +73,7 @@ describe("SDUI mock API", () => {
     });
   });
 
-  it("rejects an action route/body ID mismatch", async () => {
+  test("rejects an action route/body ID mismatch", async () => {
     const response = await fetch(
       `${baseUrl}/v1/sdui/actions/employees.create`,
       {
@@ -86,7 +90,7 @@ describe("SDUI mock API", () => {
     assert.equal((await response.json()).code, "ACTION_ID_MISMATCH");
   });
 
-  it("serves localized LOV search and hydration pages", async () => {
+  test("serves localized LOV search and hydration pages", async () => {
     const search = await fetch(`${baseUrl}/v1/sdui/queries/lov/search`, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -114,7 +118,7 @@ describe("SDUI mock API", () => {
     assert.equal((await hydrate.json()).items[0].label.ar, "العلوم");
   });
 
-  it("serves cursor-paginated employee grid pages", async () => {
+  test("serves cursor-paginated employee grid pages", async () => {
     const firstResponse = await fetch(`${baseUrl}/v1/sdui/queries/grid`, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -142,7 +146,7 @@ describe("SDUI mock API", () => {
     assert.equal(secondPage.hasMore, true);
   });
 
-  it("rejects malformed JSON and oversized request bodies", async () => {
+  test("rejects malformed JSON and oversized request bodies", async () => {
     const malformed = await fetch(`${baseUrl}/v1/sdui/queries/grid`, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -160,7 +164,7 @@ describe("SDUI mock API", () => {
     assert.equal((await oversized.json()).code, "BODY_TOO_LARGE");
   });
 
-  it("rejects CORS preflight from an untrusted origin", async () => {
+  test("rejects CORS preflight from an untrusted origin", async () => {
     const response = await fetch(
       `${baseUrl}/v1/sdui/documents/employees.create`,
       {
@@ -172,7 +176,7 @@ describe("SDUI mock API", () => {
     assert.equal((await response.json()).code, "CORS_ORIGIN_DENIED");
   });
 
-  it("handles CORS preflight for the local Playground origin", async () => {
+  test("handles CORS preflight for the local Playground origin", async () => {
     const response = await fetch(
       `${baseUrl}/v1/sdui/documents/employees.create`,
       {

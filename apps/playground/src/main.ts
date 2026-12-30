@@ -96,9 +96,8 @@ const errorPanel = app.querySelector<HTMLPreElement>("#validation-error")!;
 const preview = app.querySelector<HTMLDivElement>("#preview")!;
 const previewRenderer = mountTrustedPreview(preview);
 const meta = app.querySelector<HTMLSpanElement>("#document-meta")!;
-const previewDirection = app.querySelector<HTMLSpanElement>(
-  "#preview-direction",
-)!;
+const previewDirection =
+  app.querySelector<HTMLSpanElement>("#preview-direction")!;
 let selectedSample = "employee-form";
 let activeLoadController: AbortController | undefined;
 let loadSequence = 0;
@@ -167,15 +166,12 @@ async function loadFromSelectedSource(): Promise<void> {
       registry: documentRegistry,
       baseUrl: apiBaseUrl.value,
     });
-    const loadAndRender = createReactDocumentLoader(
-      source,
-      (documentValue) => {
-        editor.value = JSON.stringify(documentValue, null, 2);
-        documentIdInput.value = documentValue.id;
-        directionSelect.value = "auto";
-        validateAndRender();
-      },
-    );
+    const loadAndRender = createReactDocumentLoader(source, (documentValue) => {
+      editor.value = JSON.stringify(documentValue, null, 2);
+      documentIdInput.value = documentValue.id;
+      directionSelect.value = "auto";
+      validateAndRender();
+    });
     await loadAndRender(documentIdInput.value.trim(), {
       signal: controller.signal,
     });

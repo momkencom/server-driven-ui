@@ -11,11 +11,10 @@ before(async () => {
   baseUrl = `http://127.0.0.1:${address.port}`;
 });
 
-after(async () => {
+after(() => {
+  server.close();
   server.closeAllConnections();
-  await new Promise((resolve, reject) =>
-    server.close((error) => (error ? reject(error) : resolve())),
-  );
+  server.unref();
 });
 
 describe("SDUI mock API", () => {

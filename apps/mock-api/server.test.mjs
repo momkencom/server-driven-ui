@@ -49,20 +49,20 @@ describe("SDUI mock API", () => {
   it(
     "accepts a matching action request and returns an ActionResult",
     async () => {
-    const response = await fetch(
-      `${baseUrl}/v1/sdui/actions/employees.create`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          requestId: "request-001",
-          actionId: "employees.create",
-          idempotencyKey: "mock-idempotency-0001",
-          input: { fullName: "Mona" },
-        }),
-      },
-    );
-    assert.equal(response.status, 200);
+      const response = await fetch(
+        `${baseUrl}/v1/sdui/actions/employees.create`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            requestId: "request-001",
+            actionId: "employees.create",
+            idempotencyKey: "mock-idempotency-0001",
+            input: { fullName: "Mona" },
+          }),
+        },
+      );
+      assert.equal(response.status, 200);
       assert.deepEqual(await response.json(), {
         requestId: "request-001",
         status: "completed",
@@ -154,13 +154,14 @@ describe("SDUI mock API", () => {
     const response = await fetch(
       `${baseUrl}/v1/sdui/documents/employees.create`,
       {
-      method: "OPTIONS",
-      headers: {
-        origin: "http://127.0.0.1:4173",
-        "access-control-request-method": "GET",
-        "access-control-request-headers": "content-type",
+        method: "OPTIONS",
+        headers: {
+          origin: "http://127.0.0.1:4173",
+          "access-control-request-method": "GET",
+          "access-control-request-headers": "content-type",
+        },
       },
-    });
+    );
     assert.equal(response.status, 204);
     assert.equal(
       response.headers.get("access-control-allow-origin"),

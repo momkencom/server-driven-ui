@@ -20,15 +20,48 @@ const DEFAULT_DEPARTMENTS = [
   { value: "engineering", label: { en: "Engineering", ar: "الهندسة" } },
   { value: "finance", label: { en: "Finance", ar: "المالية" } },
   { value: "science", label: { en: "Science", ar: "العلوم" } },
-  { value: "human-resources", label: { en: "Human Resources", ar: "الموارد البشرية" } },
+  {
+    value: "human-resources",
+    label: { en: "Human Resources", ar: "الموارد البشرية" },
+  },
 ];
 
 const DEFAULT_EMPLOYEES = [
-  { id: "emp-001", employeeCode: "EMP-001", fullName: "Mona Ali", departmentName: "Science", status: "Active" },
-  { id: "emp-002", employeeCode: "EMP-002", fullName: "Omar Saleh", departmentName: "Engineering", status: "Active" },
-  { id: "emp-003", employeeCode: "EMP-003", fullName: "Sara Ahmed", departmentName: "Finance", status: "On leave" },
-  { id: "emp-004", employeeCode: "EMP-004", fullName: "Khaled Nasser", departmentName: "Human Resources", status: "Active" },
-  { id: "emp-005", employeeCode: "EMP-005", fullName: "Aisha Mohammed", departmentName: "Science", status: "Inactive" },
+  {
+    id: "emp-001",
+    employeeCode: "EMP-001",
+    fullName: "Mona Ali",
+    departmentName: "Science",
+    status: "Active",
+  },
+  {
+    id: "emp-002",
+    employeeCode: "EMP-002",
+    fullName: "Omar Saleh",
+    departmentName: "Engineering",
+    status: "Active",
+  },
+  {
+    id: "emp-003",
+    employeeCode: "EMP-003",
+    fullName: "Sara Ahmed",
+    departmentName: "Finance",
+    status: "On leave",
+  },
+  {
+    id: "emp-004",
+    employeeCode: "EMP-004",
+    fullName: "Khaled Nasser",
+    departmentName: "Human Resources",
+    status: "Active",
+  },
+  {
+    id: "emp-005",
+    employeeCode: "EMP-005",
+    fullName: "Aisha Mohammed",
+    departmentName: "Science",
+    status: "Inactive",
+  },
 ];
 
 function loadExampleDocuments() {
@@ -134,13 +167,19 @@ function filterGridRows(rows, input) {
   if (Array.isArray(input.filters)) {
     for (const filter of input.filters) {
       if (!isRecord(filter) || typeof filter.field !== "string") continue;
-      if (!["employeeCode", "fullName", "departmentName", "status"].includes(filter.field)) {
+      if (
+        !["employeeCode", "fullName", "departmentName", "status"].includes(
+          filter.field,
+        )
+      ) {
         continue;
       }
       const value = filter.value;
       if (filter.operator === "contains" && typeof value === "string") {
         result = result.filter((row) =>
-          row[filter.field].toLocaleLowerCase("en").includes(value.toLocaleLowerCase("en")),
+          row[filter.field]
+            .toLocaleLowerCase("en")
+            .includes(value.toLocaleLowerCase("en")),
         );
       } else if (filter.operator === "eq" && typeof value === "string") {
         result = result.filter((row) => row[filter.field] === value);
@@ -152,7 +191,9 @@ function filterGridRows(rows, input) {
     const sort = input.sort.find(
       (item) =>
         isRecord(item) &&
-        ["employeeCode", "fullName", "departmentName", "status"].includes(item.field) &&
+        ["employeeCode", "fullName", "departmentName", "status"].includes(
+          item.field,
+        ) &&
         (item.direction === "asc" || item.direction === "desc"),
     );
     if (sort) {
@@ -211,7 +252,9 @@ export function createMockApiServer(options = {}) {
         return;
       }
 
-      const documentMatch = url.pathname.match(/^\/v1\/sdui\/documents\/([^/]+)$/);
+      const documentMatch = url.pathname.match(
+        /^\/v1\/sdui\/documents\/([^/]+)$/,
+      );
       if (request.method === "GET" && documentMatch) {
         const documentId = decodeRouteSegment(documentMatch[1]);
         const document = documentId ? documents[documentId] : undefined;
@@ -247,7 +290,8 @@ export function createMockApiServer(options = {}) {
         if (typeof body.requestId !== "string" || !isRecord(body.input ?? {})) {
           sendJson(response, 400, {
             code: "INVALID_ACTION_REQUEST",
-            message: "The action request is missing requestId or has an invalid input.",
+            message:
+              "The action request is missing requestId or has an invalid input.",
           }, corsHeaders);
           return;
         }
@@ -262,7 +306,10 @@ export function createMockApiServer(options = {}) {
         return;
       }
 
-      if (request.method === "POST" && url.pathname === "/v1/sdui/queries/lov/search") {
+      if (
+        request.method === "POST" &&
+        url.pathname === "/v1/sdui/queries/lov/search"
+      ) {
         const body = await readJsonBody(request, maxBodyBytes);
         if (
           body.sourceId !== "departments" ||
@@ -271,7 +318,8 @@ export function createMockApiServer(options = {}) {
         ) {
           sendJson(response, 400, {
             code: "INVALID_QUERY",
-            message: "The LOV search request is invalid or uses an unknown source.",
+            message:
+              "The LOV search request is invalid or uses an unknown source.",
           }, corsHeaders);
           return;
         }
@@ -282,7 +330,10 @@ export function createMockApiServer(options = {}) {
         return;
       }
 
-      if (request.method === "POST" && url.pathname === "/v1/sdui/queries/lov/hydrate") {
+      if (
+        request.method === "POST" &&
+        url.pathname === "/v1/sdui/queries/lov/hydrate"
+      ) {
         const body = await readJsonBody(request, maxBodyBytes);
         if (
           body.sourceId !== "departments" ||
@@ -292,7 +343,8 @@ export function createMockApiServer(options = {}) {
         ) {
           sendJson(response, 400, {
             code: "INVALID_QUERY",
-            message: "The LOV hydration request is invalid or uses an unknown source.",
+            message:
+              "The LOV hydration request is invalid or uses an unknown source.",
           }, corsHeaders);
           return;
         }
@@ -304,7 +356,10 @@ export function createMockApiServer(options = {}) {
         return;
       }
 
-      if (request.method === "POST" && url.pathname === "/v1/sdui/queries/grid") {
+      if (
+        request.method === "POST" &&
+        url.pathname === "/v1/sdui/queries/grid"
+      ) {
         const body = await readJsonBody(request, maxBodyBytes);
         if (
           body.dataSourceId !== "employees.list" ||
@@ -334,7 +389,9 @@ export function createMockApiServer(options = {}) {
           rows,
           hasMore,
           ...(hasMore
-            ? { nextCursor: Buffer.from(String(nextOffset)).toString("base64url") }
+            ? {
+                nextCursor: Buffer.from(String(nextOffset)).toString("base64url"),
+              }
             : {}),
         }, corsHeaders);
         return;
@@ -375,12 +432,18 @@ export function startMockApiServer(options = {}) {
   const port = Number(options.port ?? process.env.PORT ?? 3000);
   server.listen(port, host, () => {
     const address = server.address();
-    const actualPort = typeof address === "object" && address ? address.port : port;
-    process.stdout.write(`Momken SDUI Mock API listening on http://${host}:${actualPort}\n`);
+    const actualPort =
+      typeof address === "object" && address ? address.port : port;
+    process.stdout.write(
+      `Momken SDUI Mock API listening on http://${host}:${actualPort}\n`,
+    );
   });
   return server;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   startMockApiServer();
 }

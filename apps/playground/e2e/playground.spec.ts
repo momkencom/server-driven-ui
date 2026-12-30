@@ -113,3 +113,69 @@ test("keeps editor and preview side by side on desktop widths", async ({
   expect(preview!.x).toBeGreaterThan(editor!.x);
   expect(Math.abs(preview!.y - editor!.y)).toBeLessThan(2);
 });
+
+test("loads a bundled JSON document through the source selector", async ({
+  page,
+}) => {
+  await page.getByLabel("Document source").selectOption("json");
+  await page.getByLabel("Document ID").fill("employees.create");
+  await page.getByRole("button", { name: "Load document" }).click();
+
+  await expect(page.locator("#source-status")).toHaveText(
+    "Loaded from local JSON",
+  );
+  await expect(page.locator("#validation-status")).toHaveText("Valid protocol");
+  await expect(page.locator("#preview .preview-document")).toHaveAttribute(
+    "dir",
+    "rtl",
+  );
+});
+
+test("loads an HTTP API document into the same trusted React preview", async ({
+  page,
+}) => {
+  const remoteDocument = {
+    protocolVersion: "1.0",
+    id: "employees.create",
+    locale: "en",
+    direction: "ltr",
+    theme: { mode: "light", density: "comfortable" },
+    root: {
+      id: "remote-root",
+      component: "Page",
+      props: { title: "Remote API document" },
+    },
+  };
+  let requestedUrl = "";
+  await page.route(
+    "https://mock-api.test/v1/sdui/documents/employees.create",
+    async (route) => {
+      requestedUrl = route.request().url();
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(remoteDocument),
+      });
+    },
+  );
+
+  await page.getByLabel("Document source").selectOption("http");
+  await page.getByLabel("API base URL").fill("https://mock-api.test/v1");
+  await page.getByLabel("Document ID").fill("employees.create");
+  await page.getByRole("button", { name: "Load document" }).click();
+
+  await expect(page.locator("#source-status")).toHaveText(
+    "Loaded from HTTP API",
+  );
+  await expect(page.locator("#validation-status")).toHaveText("Valid protocol");
+  await expect(page.locator("#preview .preview-page h3")).toHaveText(
+    "Remote API document",
+  );
+  await expect(page.locator("#preview .preview-document")).toHaveAttribute(
+    "dir",
+    "ltr",
+  );
+  expect(requestedUrl).toBe(
+    "https://mock-api.test/v1/sdui/documents/employees.create",
+  );
+});

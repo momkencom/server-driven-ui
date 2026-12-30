@@ -96,7 +96,7 @@ const errorPanel = app.querySelector<HTMLPreElement>("#validation-error")!;
 const preview = app.querySelector<HTMLDivElement>("#preview")!;
 const previewRenderer = mountTrustedPreview(preview);
 const meta = app.querySelector<HTMLSpanElement>("#document-meta")!;
-const previewDirection = app.querySelector<HTMLSpanElement>("#preview-direction")!;
+const previewDirection = app.querySelector<HTMLSpanElement>(\n  "#preview-direction",\n)!;
 let selectedSample = "employee-form";
 let activeLoadController: AbortController | undefined;
 let loadSequence = 0;
@@ -177,7 +177,7 @@ async function loadFromSelectedSource(): Promise<void> {
     if (requestId === loadSequence) {
       sourceStatus.className = "source-status source-status-success";
       sourceStatus.textContent =
-        sourceMode.value === "json" ? "Loaded from local JSON" : "Loaded from HTTP API";
+        sourceMode.value === "json"\n          ? "Loaded from local JSON"\n          : "Loaded from HTTP API";
     }
   } catch (error) {
     if (controller.signal.aborted || requestId !== loadSequence) return;

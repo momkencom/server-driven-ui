@@ -14,7 +14,9 @@
     "build-storybook": "storybook build --config-dir ../../.storybook --output-dir storybook-static"
   },
   "dependencies": {
+    "@momken/sdui-api-client": "workspace:*",
     "@momken/sdui-core": "workspace:*",
+    "@momken/sdui-json": "workspace:*",
     "@momken/sdui-primitives": "workspace:^",
     "@momken/sdui-react": "workspace:*",
     "@radix-ui/react-checkbox": "^1.4.8",
@@ -37,4 +39,4 @@
     "vite": "^7.3.8",
     "vitest": "^3.2.4"
   }
-}
+}\n

@@ -23,9 +23,15 @@ importers:
 
   apps/playground:
     dependencies:
+      '@momken/sdui-api-client':
+        specifier: workspace:*
+        version: link:../../packages/api-client
       '@momken/sdui-core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@momken/sdui-json':
+        specifier: workspace:*
+        version: link:../../packages/json-runtime
       '@momken/sdui-primitives':
         specifier: workspace:^
         version: link:../../packages/primitives

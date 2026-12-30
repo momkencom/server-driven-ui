@@ -39,7 +39,10 @@ describe("createReactDocumentLoader", () => {
   it("forwards request options to the source", async () => {
     const controller = new AbortController();
     const getDocument = vi.fn().mockResolvedValue(sample);
-    const load = createReactDocumentLoader({ getDocument }, (document) => document);
+    const load = createReactDocumentLoader(
+      { getDocument },
+      (document) => document,
+    );
 
     await load("profile", { signal: controller.signal });
     expect(getDocument).toHaveBeenCalledWith("profile", {

@@ -7,8 +7,14 @@ A React-compatible renderer for the Momken Server-Driven UI protocol. React itse
 The renderer stays synchronous and accepts validated `UiDocument` values. For asynchronous loading, use `createReactDocumentLoader` with any `DocumentSource`. The loader resolves the document and then invokes the same renderer, so the component tree does not depend on whether data came from bundled JSON or HTTP.
 
 ```ts
-import { createReactRenderer, createReactDocumentLoader } from "@momken/sdui-react";
-import { createJsonDocumentRegistry, createJsonDocumentSource } from "@momken/sdui-json";
+import {
+  createReactRenderer,
+  createReactDocumentLoader,
+} from "@momken/sdui-react";
+import {
+  createJsonDocumentRegistry,
+  createJsonDocumentSource,
+} from "@momken/sdui-json";
 
 const registry = createJsonDocumentRegistry([
   { id: "profile", document: profileJson },

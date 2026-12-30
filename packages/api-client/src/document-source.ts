@@ -9,10 +9,7 @@ export function createApiDocumentSource(
   client: Pick<SduiApiClient, "getDocument">,
 ): DocumentSource {
   return Object.freeze({
-    getDocument(
-      documentId: string,
-      options?: DocumentSourceRequestOptions,
-    ) {
+    getDocument(documentId: string, options?: DocumentSourceRequestOptions) {
       return client.getDocument(documentId, options);
     },
   });

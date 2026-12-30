@@ -16,17 +16,17 @@ describe("createPlaygroundDocumentSource", () => {
   it(
     "loads local JSON documents through the shared source contract",
     async () => {
-    const registry = createJsonDocumentRegistry([
-      { id: "profile", document: documentValue },
-    ]);
-    const source = createPlaygroundDocumentSource({
-      mode: "json",
-      registry,
-    });
+      const registry = createJsonDocumentRegistry([
+        { id: "profile", document: documentValue },
+      ]);
+      const source = createPlaygroundDocumentSource({
+        mode: "json",
+        registry,
+      });
 
-    await expect(source.getDocument("profile")).resolves.toEqual(
-      documentValue,
-    );
+      await expect(source.getDocument("profile")).resolves.toEqual(
+        documentValue,
+      );
     },
   );
 

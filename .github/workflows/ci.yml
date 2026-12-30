@@ -29,8 +29,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm typecheck
-      - name: Diagnose mock API HTTP tests
-        run: cd apps/mock-api && timeout --foreground 30s node --test --test-reporter=spec
       - run: pnpm test
       - run: pnpm --filter @momken/sdui-playground exec playwright install --with-deps chromium
       - run: pnpm --filter @momken/sdui-playground test:e2e

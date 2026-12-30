@@ -194,4 +194,4 @@ A phase is complete only when its acceptance criteria, tests, documentation, and
 - [x] Add bounded JSON request parsing, stable error responses, loopback binding, and an explicit local CORS allow-list.
 - [x] Add Node.js HTTP contract tests for health, documents, actions, LOV, grid pagination, malformed/oversized payloads, and CORS.
 - [x] Start the mock API alongside Vite in Playwright and verify a real browser request against the running server.
-- [ ] Verify the final frozen-lockfile CI pipeline and document the mock server's non-production security boundary.
+- [x] Verify the final frozen-lockfile CI pipeline and document the mock server's non-production security boundary.

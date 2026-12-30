@@ -30,7 +30,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - name: Diagnose mock API HTTP tests
-        run: timeout 30s pnpm --filter @momken/sdui-mock-api test -- --test-reporter=spec
+        run: timeout 30s pnpm --filter @momken/sdui-mock-api exec node --test --test-reporter=spec
       - run: pnpm test
       - run: pnpm --filter @momken/sdui-playground exec playwright install --with-deps chromium
       - run: pnpm --filter @momken/sdui-playground test:e2e

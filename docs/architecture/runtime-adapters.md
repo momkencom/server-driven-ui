@@ -68,7 +68,6 @@ Successful responses use JSON. Return standard HTTP status codes and, when possi
 - Use HTTPS in production. Never hard-code access tokens; provide short-lived credentials through the header callback.
 - The JSON registry is suitable for trusted, bundled or deployment-managed static documents. Do not accept arbitrary user-uploaded JSON as trusted application configuration without validation and governance.
 
-
 ## One source contract for every runtime
 
 The Core package exports `DocumentSource`, an asynchronous document lookup contract. The JSON package adapts an immutable local registry with `createJsonDocumentSource`; the HTTP package adapts `SduiApiClient` with `createApiDocumentSource`. Both return the same validated `UiDocument` type and accept an optional `AbortSignal`.

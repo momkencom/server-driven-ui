@@ -178,7 +178,6 @@
 
 A phase is complete only when its acceptance criteria, tests, documentation, and CI checks are verified. Items marked as partial or blocked must not be represented as complete.
 
-
 ## P14.3 — Unified runtime document sources
 
 - [x] Define a Core `DocumentSource` contract with optional request cancellation.

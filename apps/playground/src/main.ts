@@ -141,6 +141,9 @@ function loadSample(id: string): void {
   activeLoadController?.abort();
   selectedSample = id;
   const documentValue = samples[id];
+  if (!documentValue) {
+    throw new Error(`Unknown Playground sample: ${id}`);
+  }
   editor.value = JSON.stringify(documentValue, null, 2);
   documentIdInput.value = documentValue.id;
   sampleSelect.value = id;

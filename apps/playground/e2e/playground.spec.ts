@@ -117,7 +117,7 @@ test("keeps editor and preview side by side on desktop widths", async ({
 test("loads a bundled JSON document through the source selector", async ({
   page,
 }) => {
-  await page.getByLabel("Document source").selectOption("json");
+  await page.locator("#source-mode").selectOption("json");
   await page.getByLabel("Document ID").fill("employees.create");
   await page.getByRole("button", { name: "Load document" }).click();
 
@@ -159,7 +159,7 @@ test("loads an HTTP API document into the same trusted React preview", async ({
     },
   );
 
-  await page.getByLabel("Document source").selectOption("http");
+  await page.locator("#source-mode").selectOption("http");
   await page.getByLabel("API base URL").fill("https://mock-api.test/v1");
   await page.getByLabel("Document ID").fill("employees.create");
   await page.getByRole("button", { name: "Load document" }).click();

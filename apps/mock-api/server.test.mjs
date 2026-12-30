@@ -46,7 +46,9 @@ describe("SDUI mock API", () => {
     assert.equal((await response.json()).code, "DOCUMENT_NOT_FOUND");
   });
 
-  it("accepts a matching action request and returns an ActionResult", async () => {
+  it(
+    "accepts a matching action request and returns an ActionResult",
+    async () => {
     const response = await fetch(
       `${baseUrl}/v1/sdui/actions/employees.create`,
       {
@@ -61,12 +63,16 @@ describe("SDUI mock API", () => {
       },
     );
     assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), {
-      requestId: "request-001",
-      status: "completed",
-      result: { message: "Mock action completed", recordId: "mock-employee-001" },
-    });
-  });
+      assert.deepEqual(await response.json(), {
+        requestId: "request-001",
+        status: "completed",
+        result: {
+          message: "Mock action completed",
+          recordId: "mock-employee-001",
+        },
+      });
+    },
+  );
 
   it("rejects an action route/body ID mismatch", async () => {
     const response = await fetch(
@@ -145,7 +151,9 @@ describe("SDUI mock API", () => {
   });
 
   it("handles CORS preflight for the local Playground origin", async () => {
-    const response = await fetch(`${baseUrl}/v1/sdui/documents/employees.create`, {
+    const response = await fetch(
+      `${baseUrl}/v1/sdui/documents/employees.create`,
+      {
       method: "OPTIONS",
       headers: {
         origin: "http://127.0.0.1:4173",

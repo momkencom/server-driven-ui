@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 
 const DEFAULT_ALLOWED_ORIGINS = [
   "http://127.0.0.1:4173",
@@ -66,15 +66,20 @@ async function readJsonBody(request, maxBodyBytes) {
 
   const chunks = [];
   let size = 0;
+  let tooLarge = false;
   for await (const chunk of request) {
     size += chunk.length;
     if (size > maxBodyBytes) {
-      const error = new Error("Request body exceeds the configured size limit.");
-      error.status = 413;
-      error.code = "BODY_TOO_LARGE";
-      throw error;
+      tooLarge = true;
+      continue;
     }
     chunks.push(chunk);
+  }
+  if (tooLarge) {
+    const error = new Error("Request body exceeds the configured size limit.");
+    error.status = 413;
+    error.code = "BODY_TOO_LARGE";
+    throw error;
   }
 
   try {
@@ -376,6 +381,6 @@ export function startMockApiServer(options = {}) {
   return server;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(fileURLToPath(process.argv[1])).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   startMockApiServer();
 }

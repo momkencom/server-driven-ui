@@ -34,11 +34,17 @@ pnpm typecheck
 pnpm build
 ```
 
-Run the playground:
+Run the Playground and its standalone mock HTTP API in separate terminals:
 
 ```bash
+pnpm --filter @momken/sdui-mock-api dev
 pnpm --filter @momken/sdui-playground dev
 ```
+
+The Playground can load bundled JSON or connect to the mock API at
+`http://127.0.0.1:3000/v1`. The mock server is local development infrastructure
+only; it does not implement production authentication, authorization, tenant
+isolation, or persistence. See [Mock API](apps/mock-api/README.md).
 
 ## Security model
 

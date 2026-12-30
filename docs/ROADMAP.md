@@ -186,3 +186,12 @@ A phase is complete only when its acceptance criteria, tests, documentation, and
 - [x] Add adapter and loader tests for successful resolution, missing documents, cancellation forwarding, and load failures.
 - [x] Document trusted application-level source selection and preserve the component registry security boundary.
 - [ ] Verify frozen-lockfile install, formatting, typecheck, full tests, browser E2E, package builds, and Storybook in CI.
+
+## P14.4 — Local HTTP mock API
+
+- [x] Add a zero-dependency Node.js mock server implementing the shared SDUI document, action, LOV, and grid routes.
+- [x] Reuse the maintained protocol JSON fixtures and provide deterministic demo query/action data.
+- [x] Add bounded JSON request parsing, stable error responses, loopback binding, and an explicit local CORS allow-list.
+- [x] Add Node.js HTTP contract tests for health, documents, actions, LOV, grid pagination, malformed/oversized payloads, and CORS.
+- [x] Start the mock API alongside Vite in Playwright and verify a real browser request against the running server.
+- [ ] Verify the final frozen-lockfile CI pipeline and document the mock server's non-production security boundary.

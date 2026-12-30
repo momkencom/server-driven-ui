@@ -167,12 +167,15 @@ async function loadFromSelectedSource(): Promise<void> {
       registry: documentRegistry,
       baseUrl: apiBaseUrl.value,
     });
-    const loadAndRender = createReactDocumentLoader(source, (documentValue) => {
-      editor.value = JSON.stringify(documentValue, null, 2);
-      documentIdInput.value = documentValue.id;
-      directionSelect.value = "auto";
-      validateAndRender();
-    });
+    const loadAndRender = createReactDocumentLoader(
+      source,
+      (documentValue) => {
+        editor.value = JSON.stringify(documentValue, null, 2);
+        documentIdInput.value = documentValue.id;
+        directionSelect.value = "auto";
+        validateAndRender();
+      },
+    );
     await loadAndRender(documentIdInput.value.trim(), {
       signal: controller.signal,
     });

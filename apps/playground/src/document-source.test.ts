@@ -13,7 +13,9 @@ const documentValue: UiDocument = {
 };
 
 describe("createPlaygroundDocumentSource", () => {
-  it("loads local JSON documents through the shared source contract", async () => {
+  it(
+    "loads local JSON documents through the shared source contract",
+    async () => {
     const registry = createJsonDocumentRegistry([
       { id: "profile", document: documentValue },
     ]);
@@ -25,7 +27,8 @@ describe("createPlaygroundDocumentSource", () => {
     await expect(source.getDocument("profile")).resolves.toEqual(
       documentValue,
     );
-  });
+    },
+  );
 
   it(
     "loads and validates HTTP documents through the API client",
